@@ -1,6 +1,6 @@
 import { getPresence } from '../domain/permissions';
 import type { Presence } from '../domain/types';
-import { useCurrentUser } from '../store/useBookingStore';
+import { useCurrentUser } from './useCurrentUser';
 
 export function usePresence(): Presence {
   const user = useCurrentUser();

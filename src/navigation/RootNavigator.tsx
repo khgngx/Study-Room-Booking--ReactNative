@@ -18,7 +18,7 @@ import { RoomDetailScreen } from '../screens/student/RoomDetailScreen';
 import { RoomListScreen } from '../screens/student/RoomListScreen';
 import { can } from '../domain/permissions';
 import { translate } from '../i18n';
-import { useCurrentUser } from '../store/useBookingStore';
+import { useCurrentUser } from '../hooks/useCurrentUser';
 import { colors, fonts } from '../theme/tokens';
 import type { AuthStackParams, ExploreStackParams, ProfileStackParams, RoomAdminStackParams, ShiftStackParams } from './types';
 
@@ -43,9 +43,12 @@ const tabOptions = (): BottomTabNavigationOptions => ({
 });
 
 type IconName = keyof typeof Ionicons.glyphMap;
-const tabIcon =
-  (name: IconName) =>
-  ({ color, size }: { color: string; size: number }) => <Ionicons name={name} size={size} color={color} />;
+function tabIcon(name: IconName) {
+  function TabBarIcon({ color, size }: { color: string; size: number }) {
+    return <Ionicons name={name} size={size} color={color} />;
+  }
+  return TabBarIcon;
+}
 
 const AuthStack = createNativeStackNavigator<AuthStackParams>();
 const ExploreStack = createNativeStackNavigator<ExploreStackParams>();

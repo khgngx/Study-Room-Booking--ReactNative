@@ -1,33 +1,31 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
 
-import { DEFAULT_POLICY } from '../data/seed';
+import { repositories } from '../di/container';
 import type { Policy } from '../domain/types';
-import { jsonStorage } from './storage';
 
 interface PolicyState {
   policy: Policy;
   updatePolicy: (changes: Partial<Policy>) => void;
 }
 
-const LEGACY_DAILY_LIMIT = 2;
+const initial = repositories.policies.getSnapshot();
+let syncingFromRepo = false;
 
-export const usePolicyStore = create<PolicyState>()(
-  persist(
-    (set) => ({
-      policy: DEFAULT_POLICY,
-      updatePolicy: (changes) => set((state) => ({ policy: { ...state.policy, ...changes } })),
-    }),
-    {
-      name: 'vku-policy',
-      storage: jsonStorage,
-      version: 1,
-      // Version 0 shipped a default of 2 bookings a day; students may now hold up to 4.
-      migrate: (persisted) => {
-        const state = persisted as Pick<PolicyState, 'policy'>;
-        if (state.policy.maxBookingsPerDay !== LEGACY_DAILY_LIMIT) return state;
-        return { policy: { ...state.policy, maxBookingsPerDay: DEFAULT_POLICY.maxBookingsPerDay } };
-      },
-    },
-  ),
-);
+export const usePolicyStore = create<PolicyState>()(() => ({
+  policy: initial.policy,
+
+  updatePolicy: (changes) => {
+    void repositories.policies.update(changes);
+  },
+}));
+
+repositories.policies.subscribe((snapshot) => {
+  syncingFromRepo = true;
+  usePolicyStore.setState({ policy: snapshot.policy });
+  syncingFromRepo = false;
+});
+
+usePolicyStore.subscribe((state, prev) => {
+  if (syncingFromRepo || state.policy === prev.policy) return;
+  void repositories.policies.replaceSnapshot({ policy: state.policy });
+});

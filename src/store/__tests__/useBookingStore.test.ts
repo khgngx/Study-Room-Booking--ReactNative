@@ -131,14 +131,14 @@ describe('staff actions', () => {
   it('lets lab staff check in a booking in their building, once', async () => {
     const id = await bookToday(roomA.id);
     useBookingStore.getState().signIn('user-staff');
-    expect(useBookingStore.getState().checkIn(id)).toEqual({ ok: true });
+    expect(await useBookingStore.getState().checkIn(id)).toEqual({ ok: true });
     expect(useBookingStore.getState().bookings[0].status).toBe('checked_in');
-    expect(useBookingStore.getState().checkIn(id)).toEqual({ ok: false, reason: 'already_checked_in' });
+    expect(await useBookingStore.getState().checkIn(id)).toEqual({ ok: false, reason: 'already_checked_in' });
   });
 
   it('blocks students from checking themselves in', async () => {
     const id = await bookToday(roomA.id);
-    expect(useBookingStore.getState().checkIn(id)).toEqual({ ok: false, reason: 'forbidden' });
+    expect(await useBookingStore.getState().checkIn(id)).toEqual({ ok: false, reason: 'forbidden' });
   });
 
   it('blocks lab staff outside their area but not the facility manager', async () => {
@@ -146,17 +146,17 @@ describe('staff actions', () => {
     if (!outside) throw new Error('seed has no room in building V');
     const id = await bookToday(outside.id);
     useBookingStore.getState().signIn('user-staff');
-    expect(useBookingStore.getState().checkIn(id)).toEqual({ ok: false, reason: 'out_of_area' });
+    expect(await useBookingStore.getState().checkIn(id)).toEqual({ ok: false, reason: 'out_of_area' });
     useBookingStore.getState().signIn('user-manager');
-    expect(useBookingStore.getState().checkIn(id)).toEqual({ ok: true });
+    expect(await useBookingStore.getState().checkIn(id)).toEqual({ ok: true });
   });
 
   it('only marks a no-show after the slot has started', async () => {
     const id = await bookToday(roomA.id);
     useBookingStore.getState().signIn('user-staff');
-    expect(useBookingStore.getState().markNoShow(id)).toEqual({ ok: false, reason: 'not_started' });
+    expect(await useBookingStore.getState().markNoShow(id)).toEqual({ ok: false, reason: 'not_started' });
     jest.setSystemTime(new Date(2026, 9, 12, 7, 45));
-    expect(useBookingStore.getState().markNoShow(id)).toEqual({ ok: true });
+    expect(await useBookingStore.getState().markNoShow(id)).toEqual({ ok: true });
     expect(useBookingStore.getState().bookings[0].status).toBe('no_show');
   });
 });
@@ -199,11 +199,11 @@ describe('presence', () => {
     if (!result.ok) throw new Error('setup booking failed');
     useBookingStore.getState().signIn('user-staff');
     await setPresence('inactive');
-    expect(useBookingStore.getState().checkIn(result.booking.id)).toEqual({ ok: false, reason: 'inactive' });
-    expect(useBookingStore.getState().markNoShow(result.booking.id)).toEqual({ ok: false, reason: 'inactive' });
+    expect(await useBookingStore.getState().checkIn(result.booking.id)).toEqual({ ok: false, reason: 'inactive' });
+    expect(await useBookingStore.getState().markNoShow(result.booking.id)).toEqual({ ok: false, reason: 'inactive' });
 
     await setPresence('online');
-    expect(useBookingStore.getState().checkIn(result.booking.id)).toEqual({ ok: true });
+    expect(await useBookingStore.getState().checkIn(result.booking.id)).toEqual({ ok: true });
   });
 
   it('only touches the signed-in user’s presence', async () => {

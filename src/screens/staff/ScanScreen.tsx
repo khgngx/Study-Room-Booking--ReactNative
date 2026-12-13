@@ -9,8 +9,9 @@ import { TextField } from '../../components/TextField';
 import { parseBookingQr, validateCheckIn } from '../../domain/checkin';
 import { formatDateKey, formatRange } from '../../domain/time';
 import type { Booking, Room, User } from '../../domain/types';
+import { useCurrentUser } from '../../hooks/useCurrentUser';
 import { useAccountStore } from '../../store/useAccountStore';
-import { useBookingStore, useCurrentUser, type StaffActionResult } from '../../store/useBookingStore';
+import { useBookingStore, type StaffActionResult } from '../../store/useBookingStore';
 import { useRoomStore } from '../../store/useRoomStore';
 import { themed } from '../../theme/themed';
 import { colors, radius, spacing } from '../../theme/tokens';
@@ -60,9 +61,9 @@ export function ScanScreen() {
     scanLocked.current = false;
   };
 
-  const confirm = () => {
+  const confirm = async () => {
     if (!lookup?.booking) return;
-    const result = checkIn(lookup.booking.id);
+    const result = await checkIn(lookup.booking.id);
     setLookup({ ...lookup, validation: result, checkedIn: result.ok });
   };
 
@@ -112,7 +113,7 @@ export function ScanScreen() {
                 </AppText>
               </>
             ) : null}
-            {lookup.validation.ok && !lookup.checkedIn ? <Button label="Xác nhận check-in" onPress={confirm} /> : null}
+            {lookup.validation.ok && !lookup.checkedIn ? <Button label="Xác nhận check-in" onPress={() => void confirm()} /> : null}
             <Button label="Quét mã khác" variant="secondary" onPress={reset} />
           </View>
         ) : (

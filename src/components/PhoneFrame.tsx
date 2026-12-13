@@ -1,19 +1,15 @@
 import { useEffect } from 'react';
 import { View } from 'react-native';
 
+import { rehydrateRepositories } from '../di/container';
 import { framedUrl, PHONE_FRAME } from '../services/frame';
-import { useAccountStore } from '../store/useAccountStore';
-import { useBookingStore } from '../store/useBookingStore';
-import { usePolicyStore } from '../store/usePolicyStore';
 import { usePreferencesStore } from '../store/usePreferencesStore';
-import { useRoomStore } from '../store/useRoomStore';
 import { themed } from '../theme/themed';
 import { colors, fixed, spacing } from '../theme/tokens';
 import { PreferencesBar } from './PreferencesBar';
 
 const FRAME_RADIUS = 48;
 const BEZEL_WIDTH = 10;
-const stores = [usePreferencesStore, useAccountStore, useBookingStore, usePolicyStore, useRoomStore];
 
 /**
  * Web only. Shows the app at phone size by loading a second copy of it in a phone-shaped iframe,
@@ -23,7 +19,10 @@ const stores = [usePreferencesStore, useAccountStore, useBookingStore, usePolicy
  */
 export function PhoneFrame() {
   useEffect(() => {
-    const sync = () => stores.forEach((store) => void store.persist.rehydrate());
+    const sync = () => {
+      void rehydrateRepositories();
+      void usePreferencesStore.persist.rehydrate();
+    };
     window.addEventListener('storage', sync);
     return () => window.removeEventListener('storage', sync);
   }, []);

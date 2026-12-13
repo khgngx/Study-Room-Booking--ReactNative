@@ -4,8 +4,9 @@ import { Modal, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PRESENCES, type Presence } from '../domain/types';
+import { useCurrentUser } from '../hooks/useCurrentUser';
 import { usePresence } from '../hooks/usePresence';
-import { useBookingStore, useCurrentUser } from '../store/useBookingStore';
+import { useBookingStore } from '../store/useBookingStore';
 import { themed } from '../theme/themed';
 import { colors, CONTROL_HEIGHT, radius, spacing, type ColorToken } from '../theme/tokens';
 import { AppText } from './AppText';
