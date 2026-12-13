@@ -2,6 +2,7 @@ import { Directory, File, Paths } from 'expo-file-system';
 import * as ImagePicker from 'expo-image-picker';
 import { Platform } from 'react-native';
 
+import { authService, storageService } from '../di/container';
 import type { CropRect } from '../domain/crop';
 
 // A picked photo is stored by file name, not by full path: iOS moves the app's document folder between installs.
@@ -69,6 +70,12 @@ export async function chooseImage(kind: ImageKind, { cropInApp = false } = {}): 
 
 /** Keeps a copy of a chosen photo and returns the value to store on the user or room. `crop` applies where `CAN_CROP_IN_APP`. */
 export async function storeImage(kind: ImageKind, picked: PickedImage, crop?: CropRect): Promise<string> {
+  if (storageService) {
+    const uploadUri = Platform.OS === 'web' ? await renderToDataUrl(picked.uri, SPEC[kind].maxEdge, crop) : picked.uri;
+    const ownerId = kind === 'avatar' ? ((await authService.getCurrentUserId()) ?? undefined) : undefined;
+    return storageService.uploadImage({ kind, uri: uploadUri, ownerId });
+  }
+
   if (Platform.OS === 'web') return renderToDataUrl(picked.uri, SPEC[kind].maxEdge, crop);
 
   const folder = new Directory(Paths.document, IMAGE_FOLDER);
@@ -91,9 +98,14 @@ export function resolveImage(value: string | undefined): string | undefined {
   return new File(Paths.document, IMAGE_FOLDER, value.slice(LOCAL_PREFIX.length)).uri;
 }
 
-/** Deletes the file behind a stored value once nothing points at it. Remote and inline images need no cleanup. */
+/** Deletes the file behind a stored value once nothing points at it. Remote placeholders and inline images need no cleanup. */
 export function discardImage(value: string | undefined): void {
-  if (!value?.startsWith(LOCAL_PREFIX)) return;
+  if (!value) return;
+  if (storageService && value.startsWith('http')) {
+    void storageService.deleteImageByUrl(value).catch(() => undefined);
+    return;
+  }
+  if (!value.startsWith(LOCAL_PREFIX)) return;
   const file = new File(Paths.document, IMAGE_FOLDER, value.slice(LOCAL_PREFIX.length));
   if (file.exists) file.delete();
 }

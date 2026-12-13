@@ -4,6 +4,7 @@ import {
   validateBookingRange,
   type MinuteRange,
 } from '../../domain/conflict';
+import { BookingConflictError, PermissionDeniedError } from '../../domain/errors';
 import { can, getPresence, receivesNotifications } from '../../domain/permissions';
 import type {
   BookingRepository,
@@ -95,7 +96,13 @@ export class CreateBookingUseCase {
         status: 'confirmed',
         createdAt: currentTime.getTime(),
       };
-      await this.deps.bookings.add(booking);
+      try {
+        await this.deps.bookings.add(booking);
+      } catch (error) {
+        if (error instanceof BookingConflictError) return { ok: false, reason: 'booked' };
+        if (error instanceof PermissionDeniedError) return { ok: false, reason: 'forbidden' };
+        throw error;
+      }
       return { ok: true, booking, user, room, reminderMinutes: policy.reminderMinutes };
     });
 

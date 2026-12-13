@@ -35,7 +35,8 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  password: string;
+  /** Present only for local offline demo accounts; omitted when using Supabase Auth. */
+  password?: string;
   role: UserRole;
   // Absent on accounts saved before presence existed; treated as online.
   presence?: Presence;

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
-import { repositories } from '../../di/container';
+import { authService, isSupabaseBackend, rehydrateRepositories, repositories } from '../../di/container';
+import type { AuthResult, SignUpStudentInput } from '../../domain/repositories';
 import type { Building, Presence, User, UserRole } from '../../domain/types';
 import { createId } from './storage';
 
@@ -9,7 +10,9 @@ export type RegisterResult = { ok: true; user: User } | { ok: false; reason: 'em
 interface AccountState {
   users: User[];
   authenticate: (email: string, password: string) => User | null;
+  signInWithPassword: (email: string, password: string) => Promise<AuthResult>;
   register: (input: { name: string; email: string; password: string; studentId: string }) => RegisterResult;
+  signUpStudent: (input: SignUpStudentInput) => Promise<AuthResult>;
   updateProfile: (id: string, changes: Pick<User, 'name' | 'studentId'>) => void;
   /** Pass undefined to go back to the initials. */
   setAvatar: (id: string, avatarUrl: string | undefined) => void;
@@ -26,7 +29,15 @@ export const useAccountStore = create<AccountState>()((_, get) => ({
   users: initial.users,
 
   authenticate: (email, password) =>
-    get().users.find((user) => user.email === normalizeEmail(email) && user.password === password) ?? null,
+    get().users.find((user) => user.email === normalizeEmail(email) && Boolean(user.password) && user.password === password) ?? null,
+
+  signInWithPassword: async (email, password) => {
+    const result = await authService.signInWithPassword(email, password);
+    if (result.ok && isSupabaseBackend) {
+      await rehydrateRepositories();
+    }
+    return result;
+  },
 
   // Self-registration always creates a student; staff roles are granted by a facility manager.
   register: ({ name, email, password, studentId }) => {
@@ -42,6 +53,14 @@ export const useAccountStore = create<AccountState>()((_, get) => ({
     };
     void repositories.users.add(user);
     return { ok: true, user };
+  },
+
+  signUpStudent: async (input) => {
+    const result = await authService.signUpStudent(input);
+    if (result.ok && isSupabaseBackend) {
+      await rehydrateRepositories();
+    }
+    return result;
   },
 
   updateProfile: (id, changes) => {
