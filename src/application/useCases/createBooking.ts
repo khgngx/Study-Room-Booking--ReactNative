@@ -6,6 +6,7 @@ import {
 } from '../../domain/conflict';
 import { BookingConflictError, PermissionDeniedError } from '../../domain/errors';
 import { can, getPresence, receivesNotifications } from '../../domain/permissions';
+import { normalizeGroupMembers } from '../../domain/recurrence';
 import type {
   BookingRepository,
   PolicyRepository,
@@ -40,6 +41,8 @@ export interface CreateBookingInput {
   roomId: string;
   dateKey: string;
   slot: MinuteRange;
+  groupMembers?: string[];
+  recurrenceGroupId?: string;
 }
 
 export class CreateBookingUseCase {
@@ -54,7 +57,14 @@ export class CreateBookingUseCase {
     this.createCode = deps.createCode ?? defaultCodeGenerator;
   }
 
-  async execute({ userId, roomId, dateKey, slot }: CreateBookingInput): Promise<CreateBookingResult> {
+  async execute({
+    userId,
+    roomId,
+    dateKey,
+    slot,
+    groupMembers,
+    recurrenceGroupId,
+  }: CreateBookingInput): Promise<CreateBookingResult> {
     const reserved = await this.runExclusive(async (): Promise<
       | { ok: true; booking: Booking; user: User; room: Room; reminderMinutes: number }
       | { ok: false; reason: Extract<CreateBookingResult, { ok: false }>['reason'] }
@@ -85,6 +95,7 @@ export class CreateBookingUseCase {
       });
       if (availability !== 'available') return { ok: false, reason: availability };
 
+      const normalizedMembers = normalizeGroupMembers(groupMembers);
       const booking: Booking = {
         id: this.createId('booking'),
         code: this.createCode(),
@@ -95,6 +106,8 @@ export class CreateBookingUseCase {
         endMinutes: slot.endMinutes,
         status: 'confirmed',
         createdAt: currentTime.getTime(),
+        groupMembers: normalizedMembers.length > 0 ? normalizedMembers : undefined,
+        recurrenceGroupId: recurrenceGroupId || undefined,
       };
       try {
         await this.deps.bookings.add(booking);

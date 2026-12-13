@@ -52,6 +52,8 @@ export interface DbBookingRow {
   status: BookingStatus;
   created_at: string;
   checked_in_at: string | null;
+  group_members?: string[] | null;
+  recurrence_group_id?: string | null;
 }
 
 export interface DbPolicyRow {
@@ -150,11 +152,13 @@ export function bookingFromRow(row: DbBookingRow, localNotificationId?: string):
     createdAt: Date.parse(row.created_at),
     checkedInAt: row.checked_in_at ? Date.parse(row.checked_in_at) : undefined,
     notificationId: localNotificationId,
+    groupMembers: row.group_members && row.group_members.length > 0 ? row.group_members : undefined,
+    recurrenceGroupId: row.recurrence_group_id ?? undefined,
   };
 }
 
 export function bookingToInsertRow(booking: Booking): DbBookingRow {
-  return {
+  const row: DbBookingRow = {
     id: booking.id,
     code: booking.code,
     room_id: booking.roomId,
@@ -168,6 +172,13 @@ export function bookingToInsertRow(booking: Booking): DbBookingRow {
     created_at: new Date(booking.createdAt).toISOString(),
     checked_in_at: booking.checkedInAt ? new Date(booking.checkedInAt).toISOString() : null,
   };
+  if (booking.groupMembers && booking.groupMembers.length > 0) {
+    row.group_members = booking.groupMembers;
+  }
+  if (booking.recurrenceGroupId) {
+    row.recurrence_group_id = booking.recurrenceGroupId;
+  }
+  return row;
 }
 
 export function bookingPatchToRow(changes: Partial<Booking>): Record<string, unknown> {

@@ -1,5 +1,6 @@
 import type {
   BookingRepository,
+  MaintenanceReportRepository,
   PolicyRepository,
   RoomRepository,
   UserRepository,
@@ -8,6 +9,7 @@ import type {
 import type { PersistedPolicyState } from '../mappers/policyMapper';
 import type { PersistedRoomsState } from '../mappers/roomMapper';
 import type { PersistedBookingsState } from './AsyncStorageBookingRepository';
+import type { PersistedReportsState } from './AsyncStorageMaintenanceReportRepository';
 import type { PersistedAccountsState } from './AsyncStorageUserRepository';
 import type { PersistedWaitlistState } from './AsyncStorageWaitlistRepository';
 
@@ -26,3 +28,5 @@ export type ManagedRoomRepository = RoomRepository & ReactiveRepository<Persiste
 export type ManagedUserRepository = UserRepository & ReactiveRepository<PersistedAccountsState>;
 export type ManagedPolicyRepository = PolicyRepository & ReactiveRepository<PersistedPolicyState>;
 export type ManagedWaitlistRepository = WaitlistRepository & ReactiveRepository<PersistedWaitlistState>;
+export type ManagedMaintenanceReportRepository = MaintenanceReportRepository &
+  ReactiveRepository<PersistedReportsState>;

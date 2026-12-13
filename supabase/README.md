@@ -18,7 +18,8 @@ Run the SQL files in order in the Supabase SQL Editor (or with `supabase db push
 2. `supabase/migrations/202612140002_rls_policies.sql` — Row Level Security policies and column-level guard triggers mirroring `src/domain/permissions.ts`.
 3. `supabase/migrations/202612140003_storage_buckets.sql` — `avatars` and `room-images` Storage buckets and policies.
 4. `supabase/migrations/202612140004_noshow_waitlist_push.sql` — `waitlist`, `push_tokens`, `mark_overdue_bookings_no_show()` (15-min auto no-show), and optional `pg_cron` schedule.
-5. `supabase/seed.sql` — default policy and 20 VKU rooms.
+5. `supabase/migrations/202612140005_extensions.sql` — group booking members, weekly recurrence series, `maintenance_reports` table + RLS, and `issue-photos` Storage bucket.
+6. `supabase/seed.sql` — default policy and 20 VKU rooms.
 
 ## 5. Deploy Edge Functions (Phase 5 — Auto No-Show & Expo Push)
 

@@ -67,6 +67,10 @@ export interface Booking {
   createdAt: number;
   checkedInAt?: number;
   notificationId?: string;
+  /** Optional teammate student IDs or emails for group study bookings. */
+  groupMembers?: string[];
+  /** Shared series ID when created via weekly recurring booking. */
+  recurrenceGroupId?: string;
 }
 
 export interface TimeWindow {
@@ -93,4 +97,17 @@ export interface WaitlistEntry {
   status: WaitlistStatus;
   createdAt: number;
   notifiedAt?: number;
+}
+
+export type MaintenanceReportStatus = 'open' | 'resolved';
+
+export interface MaintenanceReport {
+  id: string;
+  roomId: string;
+  reporterId: string;
+  description: string;
+  photoUrl?: string;
+  status: MaintenanceReportStatus;
+  createdAt: number;
+  resolvedAt?: number;
 }
