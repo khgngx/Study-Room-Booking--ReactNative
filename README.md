@@ -67,7 +67,7 @@
 | Facility manager | Room CRUD with device photo picker, role & building assignment, 7/14/30-day usage charts, UTF-8 CSV export for Google Sheets, usage policy |
 | Accounts & Presence | Profile avatar upload and top-right presence pill (*Trực tiếp*, *Đang bận*, *Không hoạt động*) |
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ### Built With
 
@@ -76,7 +76,7 @@
 * [![TypeScript][TS-shield]][TS-url]
 * [![Zustand][Zustand-shield]][Zustand-url]
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ### Architecture
 
@@ -92,7 +92,7 @@ src/
   data/         Seed rooms, accounts, and bookings
 ```
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## Getting Started
 
@@ -126,7 +126,7 @@ src/
 | `npm test` | Run the Jest test suite |
 | `npm run typecheck` | Run TypeScript typechecking (`tsc --noEmit`) |
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## Usage
 
@@ -140,7 +140,7 @@ Demo accounts (password: `123456`):
 
 > **Known limitations:** All data is stored locally on the device (no backend), accounts use mock demo credentials, and room photos are placeholders from `picsum.photos`.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## Roadmap
 
@@ -152,7 +152,7 @@ Demo accounts (password: `123456`):
 
 See the [open issues](https://github.com/khgngx/Study-Room-Booking--ReactNative/issues) for a full list of proposed features and known issues.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## Contributing
 
@@ -165,13 +165,13 @@ Contributions are welcome!
 5. Open a Pull Request
 
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## License
 
 Distributed under the license specified in `LICENSE`. See `LICENSE` for more information.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## Contact
 
@@ -179,7 +179,7 @@ Nguyen Van Khang - [@khgngx](https://github.com/khgngx)
 
 Project Link: [https://github.com/khgngx/Study-Room-Booking--ReactNative](https://github.com/khgngx/Study-Room-Booking--ReactNative)
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## Collaborators
 
@@ -187,7 +187,7 @@ Project Link: [https://github.com/khgngx/Study-Room-Booking--ReactNative](https:
   <a href="https://github.com/khgngx"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/khgngx-dark.png"><img src=".github/assets/khgngx-light.png" width="140" alt="Khang (@khgngx)"></picture></a>&nbsp;&nbsp;&nbsp;<a href="https://antigravity.google/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/anti-dark.png"><img src=".github/assets/anti-light.png" width="140" alt="Anti (Antigravity)"></picture></a>&nbsp;&nbsp;&nbsp;<a href="https://claude.ai/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/claude-dark.png"><img src=".github/assets/claude-light.png" width="140" alt="Claude (Claude Code)"></picture></a>
 </p>
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## Acknowledgments
 
@@ -195,7 +195,7 @@ Project Link: [https://github.com/khgngx/Study-Room-Booking--ReactNative](https:
 * [getdesign.md](https://getdesign.md/airbnb/design-md) (design tokens reference)
 * [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 [forks-shield]: https://img.shields.io/github/forks/khgngx/Study-Room-Booking--ReactNative.svg?style=for-the-badge
 [forks-url]: https://github.com/khgngx/Study-Room-Booking--ReactNative/network/members
