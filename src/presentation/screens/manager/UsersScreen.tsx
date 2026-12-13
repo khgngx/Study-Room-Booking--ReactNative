@@ -1,4 +1,5 @@
-import { FlatList, View } from 'react-native';
+import { FlashList } from '@shopify/flash-list';
+import { View } from 'react-native';
 
 import { AppText } from '../../components/AppText';
 import { Avatar } from '../../components/Avatar';
@@ -23,11 +24,12 @@ export function UsersScreen() {
 
   return (
     <Screen nested title="Tài khoản" subtitle={`${users.length} tài khoản`}>
-      <FlatList
+      <FlashList
         data={users}
         keyExtractor={(user) => user.id}
+        extraData={{ ownId, canAct }}
         contentContainerStyle={screenStyles.content}
-        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ItemSeparatorComponent={UserSeparator}
         renderItem={({ item: user }) => {
           const isSelf = user.id === ownId;
           const assigned = user.assignedBuildings ?? [];
@@ -81,6 +83,10 @@ export function UsersScreen() {
       />
     </Screen>
   );
+}
+
+function UserSeparator() {
+  return <View style={styles.separator} />;
 }
 
 const styles = themed(() => ({

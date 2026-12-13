@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { FlashList } from '@shopify/flash-list';
 import { Image } from 'expo-image';
 import { useMemo } from 'react';
-import { FlatList, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
@@ -63,10 +64,12 @@ export function ManageRoomsScreen({ navigation }: NativeStackScreenProps<RoomAdm
       subtitle={`${rooms.length} phòng · Khu phụ trách: ${area}`}
       action={canEdit ? <Button label="Thêm phòng" variant="pill" onPress={() => navigation.navigate('RoomForm', {})} disabled={!active} /> : undefined}
     >
-      <FlatList
+      <FlashList
         data={sorted}
         keyExtractor={(room) => room.id}
-        contentContainerStyle={[screenStyles.content, styles.list]}
+        extraData={{ bookings, active, user, now }}
+        contentContainerStyle={screenStyles.content}
+        ItemSeparatorComponent={RoomSeparator}
         ListHeaderComponent={canToggle ? <ToggleLegend /> : null}
         ListEmptyComponent={<EmptyState icon="business-outline" title="Chưa có phòng nào" message="Thêm phòng đầu tiên để sinh viên bắt đầu đặt." />}
         renderItem={({ item: room }) => {
@@ -128,8 +131,12 @@ function LegendItem({ label, swatch }: { label: string; swatch: object }) {
   );
 }
 
+function RoomSeparator() {
+  return <View style={styles.separator} />;
+}
+
 const styles = themed(() => ({
-  list: { gap: spacing.md },
+  separator: { height: spacing.md },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -145,7 +152,7 @@ const styles = themed(() => ({
   thumb: { width: 56, height: 56, borderRadius: radius.sm, backgroundColor: colors.surfaceStrong },
   thumbLocked: { opacity: 0.5 },
   text: { flex: 1, gap: spacing.xxs },
-  legend: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.base, rowGap: spacing.sm, paddingBottom: spacing.xs },
+  legend: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.base, rowGap: spacing.sm, paddingBottom: spacing.base },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs + spacing.xxs },
   swatch: { width: 14, height: 14, borderRadius: radius.xs, borderWidth: 1 },
   swatchOff: { borderColor: colors.success, backgroundColor: colors.successSoft },

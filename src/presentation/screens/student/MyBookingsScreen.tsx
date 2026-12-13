@@ -1,5 +1,6 @@
+import { FlashList } from '@shopify/flash-list';
 import { useMemo, useState } from 'react';
-import { FlatList, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
@@ -73,10 +74,12 @@ export function MyBookingsScreen() {
           </Pressable>
         ))}
       </View>
-      <FlatList
+      <FlashList
         data={tab === 'upcoming' ? upcoming : history}
         keyExtractor={(booking) => booking.id}
+        extraData={{ tab, canAct, rooms }}
         contentContainerStyle={[screenStyles.content, styles.list]}
+        ItemSeparatorComponent={BookingSeparator}
         ListEmptyComponent={
           <EmptyState
             icon="calendar-outline"
@@ -123,6 +126,10 @@ export function MyBookingsScreen() {
   );
 }
 
+function BookingSeparator() {
+  return <View style={styles.separator} />;
+}
+
 const styles = themed(() => ({
   tabs: {
     flexDirection: 'row',
@@ -133,7 +140,8 @@ const styles = themed(() => ({
   },
   tab: { paddingVertical: spacing.md, borderBottomWidth: 2, borderBottomColor: 'transparent' },
   tabActive: { borderBottomColor: colors.ink },
-  list: { paddingTop: spacing.lg, gap: spacing.base },
+  list: { paddingTop: spacing.lg },
+  separator: { height: spacing.base },
   card: {
     gap: spacing.xs,
     padding: spacing.lg,

@@ -1,6 +1,7 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { FlashList } from '@shopify/flash-list';
 import { useMemo, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { View } from 'react-native';
 
 import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
@@ -69,11 +70,12 @@ export function ShiftBookingsScreen({ navigation }: NativeStackScreenProps<Shift
       <View style={styles.dates}>
         <DateNavigator dateKeys={dateKeys} selected={dateKey} onSelect={setPickedDate} />
       </View>
-      <FlatList
+      <FlashList
         data={rows}
         keyExtractor={({ booking }) => booking.id}
+        extraData={{ canAct, dateKey, today }}
         contentContainerStyle={screenStyles.content}
-        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ItemSeparatorComponent={ShiftSeparator}
         ListEmptyComponent={
           <EmptyState icon="calendar-clear-outline" title="Không có lượt đặt nào" message="Ngày này chưa có ai đặt phòng trong khu vực của bạn." />
         }
@@ -100,6 +102,10 @@ export function ShiftBookingsScreen({ navigation }: NativeStackScreenProps<Shift
       />
     </Screen>
   );
+}
+
+function ShiftSeparator() {
+  return <View style={styles.separator} />;
 }
 
 const styles = themed(() => ({

@@ -12,8 +12,6 @@ import { RoomCodePlate } from './RoomCodePlate';
 import { RoomTimeline } from './RoomTimeline';
 
 const CARD_HEIGHT = 144;
-/** Fixed row height (card plus the gap under it) so the FlatList can skip measuring (getItemLayout). */
-export const ROOM_CARD_ROW_HEIGHT = CARD_HEIGHT + spacing.md;
 /** Distance from the screen edge to the timeline bar, so the axis above can line up with it. */
 export const ROOM_CARD_TIMELINE_INSET = spacing.lg + spacing.base + 1;
 
