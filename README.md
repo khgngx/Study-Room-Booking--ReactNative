@@ -183,8 +183,24 @@ Project Link: [https://github.com/khgngx/Study-Room-Booking--ReactNative](https:
 
 ## Collaborators
 
-* **Anti (Antigravity)** – AI Coding Assistant
-* **Claude** – AI Coding Assistant
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://deepmind.google/">
+        <img src="https://github.com/google-deepmind.png?size=100" width="80px;" alt="Anti (Antigravity)"/><br />
+        <sub><b>Anti (Antigravity)</b></sub>
+      </a><br />
+      <sub>AI Coding Assistant</sub>
+    </td>
+    <td align="center">
+      <a href="https://claude.ai/">
+        <img src="https://github.com/claude.png?size=100" width="80px;" alt="Claude"/><br />
+        <sub><b>Claude</b></sub>
+      </a><br />
+      <sub>AI Coding Assistant</sub>
+    </td>
+  </tr>
+</table>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
