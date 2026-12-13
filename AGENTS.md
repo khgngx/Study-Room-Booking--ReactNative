@@ -30,7 +30,7 @@ Run lint and typecheck before declaring any task done.
 
 ## Design system
 
-- `DESIGN.md` (Airbnb design analysis) is the source of truth for UI. Use the tokens in `src/presentation/theme/tokens.ts` and the components in `src/presentation/components/`; do not hardcode colors, radii or font sizes in screens.
+- `DESIGN.md` (Material 3 token mapping) is the source of truth for UI. Use the M3 tokens in `src/presentation/theme/tokens.ts` and the components in `src/presentation/components/`; do not hardcode colors, radii or font sizes in screens. Keep interactive touch targets at least `MIN_TOUCH_TARGET` (48dp) and include `accessibilityLabel` / `accessibilityRole`.
 
 ## Building with EAS
 

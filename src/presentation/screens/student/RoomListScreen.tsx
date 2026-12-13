@@ -203,7 +203,7 @@ interface IconButtonProps {
 /** `icon-button-outline` with an optional count badge. */
 function IconButton({ icon, label, badge = 0, onPress }: IconButtonProps) {
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} hitSlop={spacing.xs} onPress={onPress} style={[styles.iconButton, badge > 0 && styles.iconButtonActive]}>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} hitSlop={spacing.sm} onPress={onPress} style={[styles.iconButton, badge > 0 && styles.iconButtonActive]}>
       <Ionicons name={icon} size={18} color={colors.ink} />
       {badge > 0 ? (
         <View style={styles.badge}>

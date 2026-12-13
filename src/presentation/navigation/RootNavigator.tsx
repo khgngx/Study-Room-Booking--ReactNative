@@ -1,6 +1,7 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { createBottomTabNavigator, type BottomTabNavigationOptions } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator, type NativeStackNavigationOptions } from '@react-navigation/native-stack';
+import { View } from 'react-native';
 
 import { PresencePill } from '../components/PresencePill';
 import { LoginScreen } from '../screens/auth/LoginScreen';
@@ -19,7 +20,7 @@ import { RoomListScreen } from '../screens/student/RoomListScreen';
 import { can } from '../../domain/permissions';
 import { translate } from '../i18n';
 import { useCurrentUser } from '../hooks/useCurrentUser';
-import { colors, fonts } from '../theme/tokens';
+import { colors, fonts, radius } from '../theme/tokens';
 import type { AuthStackParams, ExploreStackParams, ProfileStackParams, RoomAdminStackParams, ShiftStackParams } from './types';
 
 // Built per render so header and tab colours follow the theme.
@@ -36,16 +37,34 @@ const stackOptions = (): NativeStackNavigationOptions => ({
 
 const tabOptions = (): BottomTabNavigationOptions => ({
   headerShown: false,
-  tabBarActiveTintColor: colors.primary,
-  tabBarInactiveTintColor: colors.muted,
-  tabBarLabelStyle: { fontFamily: fonts.semibold, fontSize: 10 },
-  tabBarStyle: { backgroundColor: colors.canvas, borderTopColor: colors.hairline },
+  tabBarActiveTintColor: colors.onPrimaryContainer,
+  tabBarInactiveTintColor: colors.onSurfaceVariant,
+  tabBarLabelStyle: { fontFamily: fonts.semibold, fontSize: 11 },
+  tabBarStyle: {
+    backgroundColor: colors.surfaceContainer,
+    borderTopColor: colors.outlineVariant,
+    minHeight: 64,
+    paddingTop: 4,
+  },
+});
+
+const indicatorPillStyle = (focused: boolean) => ({
+  width: 56,
+  height: 30,
+  borderRadius: radius.full,
+  alignItems: 'center' as const,
+  justifyContent: 'center' as const,
+  backgroundColor: focused ? colors.primaryContainer : 'transparent',
 });
 
 type IconName = keyof typeof Ionicons.glyphMap;
 function tabIcon(name: IconName) {
-  function TabBarIcon({ color, size }: { color: string; size: number }) {
-    return <Ionicons name={name} size={size} color={color} />;
+  function TabBarIcon({ color, size, focused }: { color: string; size: number; focused: boolean }) {
+    return (
+      <View style={indicatorPillStyle(focused)}>
+        <Ionicons name={name} size={Math.min(size, 22)} color={color} />
+      </View>
+    );
   }
   return TabBarIcon;
 }
@@ -120,7 +139,11 @@ function MainTabs({ operator }: { operator: boolean }) {
         component={operator ? RoomAdminNavigator : ExploreNavigator}
         options={{
           title: translate('Phòng'),
-          tabBarIcon: ({ color, size }) => <MaterialCommunityIcons name="door" size={size} color={color} />,
+          tabBarIcon: ({ color, size, focused }) => (
+            <View style={indicatorPillStyle(focused)}>
+              <MaterialCommunityIcons name="door" size={Math.min(size, 22)} color={color} />
+            </View>
+          ),
         }}
       />
       <Tabs.Screen

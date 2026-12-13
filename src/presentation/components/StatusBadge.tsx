@@ -38,8 +38,8 @@ const styles = themed(() => ({
     paddingVertical: spacing.xs + spacing.xxs,
     paddingHorizontal: 10,
     borderRadius: radius.full,
-    backgroundColor: colors.canvas,
+    backgroundColor: colors.surfaceContainerHigh,
   },
-  outlined: { borderWidth: 1, borderColor: colors.hairline },
+  outlined: { borderWidth: 1, borderColor: colors.outlineVariant },
   dot: { width: 6, height: 6, borderRadius: radius.full },
 }));

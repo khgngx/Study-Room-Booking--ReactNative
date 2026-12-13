@@ -1,86 +1,145 @@
 import { Platform } from 'react-native';
 
-// Type, spacing and shape tokens transcribed from DESIGN.md (Airbnb design analysis).
-// Airbnb Cereal VF is proprietary; Inter is the substitute DESIGN.md recommends.
+// Material 3 (M3) design tokens for VKU Study Room Booking (Phase 4).
+// Uses M3 tonal color roles (primary/secondary/tertiary/surface containers/outline/error)
+// while keeping legacy semantic aliases so every screen stays decoupled from raw hex values.
 
-// Colours follow the classic Airbnb brand palette (Rausch, Babu, Hof, Foggy) rather than the
-// newer values listed in DESIGN.md; neutrals are tints of the palette's warm light grey.
 const light = {
-  // Rausch.
-  primary: '#ff5a5f',
-  primaryActive: '#e61e4d',
-  primaryDisabled: '#ffcfd0',
-  // Tints of Rausch, Babu and Arches: fills that carry a state without shouting.
-  primarySoft: '#fff0f1',
-  successSoft: '#e3f6f4',
-  accentSoft: '#fff1ea',
-  // Arches: the palette's warm accent, for highlights that are neither an action nor a state.
-  accent: '#fc642d',
-  accentInk: '#b8400f',
-  error: '#c13515',
-  // Babu: the positive signal (free rooms, presence) that Rausch and Hof cannot carry.
-  success: '#00a699',
-  // Kazan: Babu is too light for small text on white.
-  successInk: '#007a87',
-  // A Babu fill that white text stays readable on.
-  successStrong: '#007a87',
-  // Hof.
-  ink: '#484848',
-  body: '#484848',
-  // Foggy, a shade darker than the brand value so it still passes AA on the soft grey surface.
-  muted: '#6f6f6f',
-  mutedSoft: '#9b9b9b',
-  hairline: '#dfe0dd',
-  hairlineSoft: '#ecedeb',
-  borderStrong: '#cdcfca',
-  canvas: '#ffffff',
-  surfaceSoft: '#f7f7f6',
-  surfaceStrong: '#f0f1ef',
+  // M3 Primary (VKU Crimson tonal palette)
+  primary: '#ba1a20',
   onPrimary: '#ffffff',
-  // Text on an `ink` fill.
+  primaryContainer: '#ffdad6',
+  onPrimaryContainer: '#410002',
+  primaryActive: '#93000a',
+  primaryDisabled: '#e5b8b6',
+  primarySoft: '#ffdad6',
+
+  // M3 Secondary (Teal — positive room availability & presence)
+  secondary: '#006a63',
+  onSecondary: '#ffffff',
+  secondaryContainer: '#cbe9e4',
+  onSecondaryContainer: '#00201e',
+  success: '#006a63',
+  successInk: '#00504a',
+  successStrong: '#006a63',
+  successSoft: '#cbe9e4',
+
+  // M3 Tertiary (Warm Amber — highlights & custom time accents)
+  tertiary: '#9c4100',
+  onTertiary: '#ffffff',
+  tertiaryContainer: '#ffdbca',
+  onTertiaryContainer: '#331200',
+  accent: '#9c4100',
+  accentInk: '#7a3100',
+  accentSoft: '#ffdbca',
+
+  // M3 Error
+  error: '#b3261e',
+  onError: '#ffffff',
+  errorContainer: '#f9dedc',
+  onErrorContainer: '#410e0b',
+
+  // M3 Surfaces & Neutral Roles
+  surface: '#fdf8f8',
+  surfaceContainerLowest: '#ffffff',
+  surfaceContainerLow: '#f6f1f1',
+  surfaceContainer: '#efe9e9',
+  surfaceContainerHigh: '#e8e1e1',
+  surfaceContainerHighest: '#e2dada',
+  onSurface: '#201a1a',
+  onSurfaceVariant: '#534342',
+  outline: '#857371',
+  outlineVariant: '#d8c2c0',
+  inverseSurface: '#362f2e',
+  inverseOnSurface: '#fbeeec',
+
+  // Semantic aliases mapped to M3 roles
+  ink: '#201a1a',
+  body: '#2d2525',
+  muted: '#534342',
+  mutedSoft: '#857371',
+  hairline: '#d8c2c0',
+  hairlineSoft: '#ebe0df',
+  borderStrong: '#857371',
+  canvas: '#fdf8f8',
+  surfaceSoft: '#f6f1f1',
+  surfaceStrong: '#e8e1e1',
   onDark: '#ffffff',
-  scrim: 'rgba(72, 72, 72, 0.6)',
-  // Frosted panels that let a moving backdrop show through.
-  glass: 'rgba(255, 255, 255, 0.5)',
+  scrim: 'rgba(32, 26, 26, 0.56)',
+  glass: 'rgba(253, 248, 248, 0.72)',
   glassBorder: 'rgba(255, 255, 255, 0.9)',
-  // The page behind the phone frame when the web build is shown at phone size.
-  backdrop: '#e9eae7',
+  backdrop: '#ebe5e5',
 };
 
 export type ColorToken = keyof typeof light;
 
-// The same roles on a near-black canvas. Brand hues keep their identity; what changes is which
-// end of each hue carries text ("Ink" tokens go lighter) and how surfaces step up from the canvas
-// (lighter, not darker), so borders, inputs and cards stay as easy to see and hit as in light mode.
+// Material 3 Dark Scheme: elevated tonal surfaces step lighter from the base surface,
+// while primary/secondary/tertiary shift to luminous 80-tone hues for AA legibility.
 const dark: Record<ColorToken, string> = {
-  primary: '#ff5a5f',
-  primaryActive: '#ff7377',
-  primaryDisabled: '#6b3134',
-  primarySoft: '#3b2123',
-  successSoft: '#143936',
-  accentSoft: '#3d2619',
-  accent: '#fc642d',
-  accentInk: '#ff9d73',
-  error: '#ff8266',
-  success: '#1fbfb2',
-  successInk: '#5fd6cb',
-  successStrong: '#008f84',
-  ink: '#f3f3f1',
-  body: '#e3e3e0',
-  muted: '#b1b2ae',
-  mutedSoft: '#878885',
-  hairline: '#3f4045',
-  hairlineSoft: '#2e2f33',
-  borderStrong: '#5e6066',
-  canvas: '#17181a',
-  surfaceSoft: '#202124',
-  surfaceStrong: '#2b2c30',
-  onPrimary: '#ffffff',
-  onDark: '#17181a',
-  scrim: 'rgba(0, 0, 0, 0.66)',
-  glass: 'rgba(32, 33, 36, 0.62)',
-  glassBorder: 'rgba(255, 255, 255, 0.16)',
-  backdrop: '#0b0b0c',
+  // M3 Primary
+  primary: '#ffb4ab',
+  onPrimary: '#690005',
+  primaryContainer: '#93000a',
+  onPrimaryContainer: '#ffdad6',
+  primaryActive: '#ff897d',
+  primaryDisabled: '#5c2b29',
+  primarySoft: '#53191b',
+
+  // M3 Secondary
+  secondary: '#4fdad0',
+  onSecondary: '#003733',
+  secondaryContainer: '#004f4a',
+  onSecondaryContainer: '#9ef2ea',
+  success: '#4fdad0',
+  successInk: '#74e9df',
+  successStrong: '#00867e',
+  successSoft: '#004f4a',
+
+  // M3 Tertiary
+  tertiary: '#ffb68e',
+  onTertiary: '#542100',
+  tertiaryContainer: '#753403',
+  onTertiaryContainer: '#ffdbca',
+  accent: '#ffb68e',
+  accentInk: '#ffc3a2',
+  accentSoft: '#4e2408',
+
+  // M3 Error
+  error: '#f2b8b5',
+  onError: '#601410',
+  errorContainer: '#8c1d18',
+  onErrorContainer: '#f9dedc',
+
+  // M3 Surfaces & Neutral Roles
+  surface: '#141214',
+  surfaceContainerLowest: '#0f0d0f',
+  surfaceContainerLow: '#1d1b1d',
+  surfaceContainer: '#221f22',
+  surfaceContainerHigh: '#2c292c',
+  surfaceContainerHighest: '#373337',
+  onSurface: '#ece0df',
+  onSurfaceVariant: '#d7c1c0',
+  outline: '#a08c8b',
+  outlineVariant: '#534342',
+  inverseSurface: '#ece0df',
+  inverseOnSurface: '#362f2e',
+
+  // Semantic aliases mapped to M3 roles
+  ink: '#ece0df',
+  body: '#ddd1d0',
+  muted: '#d7c1c0',
+  mutedSoft: '#a08c8b',
+  hairline: '#534342',
+  hairlineSoft: '#373337',
+  borderStrong: '#a08c8b',
+  canvas: '#141214',
+  surfaceSoft: '#1d1b1d',
+  surfaceStrong: '#2c292c',
+  onDark: '#141214',
+  scrim: 'rgba(0, 0, 0, 0.68)',
+  glass: 'rgba(29, 27, 29, 0.72)',
+  glassBorder: 'rgba(255, 255, 255, 0.14)',
+  backdrop: '#0b0a0c',
 };
 
 export type ThemeName = 'light' | 'dark';
@@ -106,9 +165,6 @@ export const colors: Record<ColorToken, string> = new Proxy(light, {
 /** Colours that must not follow the theme: a QR code stays black on white, a highlight stays white. */
 export const fixed = { white: '#ffffff', black: '#000000', shade: '#484848', bezel: '#1b1c1f' } as const;
 
-// Page headings are set in a calligraphic hand. The intended face is Altesse, which is commercial
-// and not bundled: until its font file is added to the app, each platform falls back to the
-// closest script it ships with (Snell Roundhand on Apple devices, the system cursive elsewhere).
 const headingFont = Platform.select({
   web: 'Altesse, "Snell Roundhand", "Apple Chancery", cursive',
   ios: 'Snell Roundhand',
@@ -123,33 +179,50 @@ export const fonts = {
   heading: headingFont,
 } as const;
 
-// React Native needs absolute line heights; values are fontSize × the DESIGN.md ratio.
+// Material 3 aligned type scale (Inter family + calligraphic screen headings).
 export const typography = {
   ratingDisplay: { fontFamily: fonts.bold, fontSize: 64, lineHeight: 70, letterSpacing: -1 },
-  // Every page title. Script faces run small, so the size is above `displayXl` for the same visual weight.
   heading: { fontFamily: fonts.heading, fontSize: 32, lineHeight: 44 },
-  displayXl: { fontFamily: fonts.bold, fontSize: 28, lineHeight: 40 },
-  displayLg: { fontFamily: fonts.medium, fontSize: 22, lineHeight: 26, letterSpacing: -0.44 },
-  displayMd: { fontFamily: fonts.bold, fontSize: 21, lineHeight: 30 },
-  displaySm: { fontFamily: fonts.semibold, fontSize: 20, lineHeight: 24, letterSpacing: -0.18 },
-  titleMd: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 20 },
-  titleSm: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 20 },
+  displayXl: { fontFamily: fonts.bold, fontSize: 28, lineHeight: 36 },
+  displayLg: { fontFamily: fonts.medium, fontSize: 22, lineHeight: 28, letterSpacing: -0.25 },
+  displayMd: { fontFamily: fonts.bold, fontSize: 20, lineHeight: 28 },
+  displaySm: { fontFamily: fonts.semibold, fontSize: 18, lineHeight: 24, letterSpacing: -0.15 },
+  titleMd: { fontFamily: fonts.semibold, fontSize: 16, lineHeight: 22 },
+  titleSm: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 20 },
   bodyMd: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24 },
   bodySm: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 20 },
   caption: { fontFamily: fonts.medium, fontSize: 14, lineHeight: 18 },
-  captionSm: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 16 },
-  badge: { fontFamily: fonts.semibold, fontSize: 11, lineHeight: 13 },
-  // Door-code plates: the room code set like signage.
+  captionSm: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18 },
+  badge: { fontFamily: fonts.semibold, fontSize: 11, lineHeight: 14 },
   plateLg: { fontFamily: fonts.bold, fontSize: 44, lineHeight: 48, letterSpacing: -0.5 },
   plate: { fontFamily: fonts.bold, fontSize: 18, lineHeight: 22 },
-  microLabel: { fontFamily: fonts.bold, fontSize: 12, lineHeight: 16 },
-  buttonMd: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 20 },
-  buttonSm: { fontFamily: fonts.medium, fontSize: 14, lineHeight: 18 },
+  microLabel: { fontFamily: fonts.bold, fontSize: 12, lineHeight: 16, letterSpacing: 0.4 },
+  buttonMd: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 20, letterSpacing: 0.1 },
+  buttonSm: { fontFamily: fonts.medium, fontSize: 14, lineHeight: 18, letterSpacing: 0.1 },
 } as const;
 
 export type TypographyToken = keyof typeof typography;
 
-export const radius = { none: 0, xs: 4, sm: 8, md: 14, lg: 20, xl: 32, full: 9999 } as const;
+// Material 3 shape scale (extraSmall=4, small=8, medium=12, large=16, extraLarge=28, full=9999)
+export const shape = {
+  none: 0,
+  extraSmall: 4,
+  small: 8,
+  medium: 12,
+  large: 16,
+  extraLarge: 28,
+  full: 9999,
+} as const;
+
+export const radius = {
+  none: shape.none,
+  xs: shape.extraSmall,
+  sm: shape.small,
+  md: shape.medium,
+  lg: shape.large,
+  xl: shape.extraLarge,
+  full: shape.full,
+} as const;
 
 export const spacing = {
   xxs: 2,
@@ -163,14 +236,17 @@ export const spacing = {
   section: 64,
 } as const;
 
-// The single elevation tier in the system.
+// Material 3 Level 1–2 subtle tonal elevation shadow.
 export const shadow = {
   boxShadow:
-    '0 0 0 1px rgba(0, 0, 0, 0.02), 0 2px 6px 0 rgba(0, 0, 0, 0.04), 0 4px 8px 0 rgba(0, 0, 0, 0.1)',
+    '0 1px 2px 0 rgba(0, 0, 0, 0.08), 0 2px 6px 2px rgba(0, 0, 0, 0.06)',
 } as const;
+
+/** Minimum accessible touch target (Material 3 & WCAG 2.2 AAA: 48×48dp). */
+export const MIN_TOUCH_TARGET = 48;
 
 /** Height shared by every compact control in a header row, so pills and buttons line up. */
 export const CONTROL_HEIGHT = 36;
 
-/** From this width the display controls (theme, language, frame) are shown on the page itself. Narrower screens reach them from the profile tab, or from the toolbar above the phone frame. */
+/** From this width the display controls (theme, language, frame) are shown on the page itself. */
 export const WIDE_LAYOUT_WIDTH = 900;

@@ -1,9 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { memo } from 'react';
 import { Pressable, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import type { DaySegments, TimeRange } from '../../domain/timeline';
 import type { Room, RoomStatus } from '../../domain/types';
+import { usePressScale } from '../hooks/usePressScale';
 import { themed } from '../theme/themed';
 import { colors, radius, spacing, type ColorToken } from '../theme/tokens';
 import { AppText } from './AppText';
@@ -41,13 +43,17 @@ interface RoomCardProps {
 
 /** One card of the room list: door code and identity on top, availability and the day's timeline below. */
 export const RoomCard = memo(function RoomCard({ room, tone, statusLabel, range, segments, nowMinutes, onPress }: RoomCardProps) {
+  const { animatedStyle, onPressIn, onPressOut } = usePressScale(0.985);
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`${room.code}, ${room.name}, ${formatLocation(room)}, ${room.capacity} chỗ, ${statusLabel}`}
-      onPress={() => onPress(room.id)}
-      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
-    >
+    <Animated.View style={animatedStyle}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${room.code}, ${room.name}, ${formatLocation(room)}, ${room.capacity} chỗ, ${statusLabel}`}
+        onPress={() => onPress(room.id)}
+        onPressIn={onPressIn}
+        onPressOut={onPressOut}
+        style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+      >
       <View style={styles.top}>
         <RoomCodePlate code={room.code} />
         <View style={styles.text}>
@@ -71,8 +77,9 @@ export const RoomCard = memo(function RoomCard({ room, tone, statusLabel, range,
           {statusLabel}
         </AppText>
       </View>
-      <RoomTimeline range={range} segments={segments} nowMinutes={nowMinutes} />
-    </Pressable>
+        <RoomTimeline range={range} segments={segments} nowMinutes={nowMinutes} />
+      </Pressable>
+    </Animated.View>
   );
 });
 
@@ -85,10 +92,10 @@ const styles = themed(() => ({
     justifyContent: 'space-between',
     borderRadius: radius.lg,
     borderWidth: 1,
-    borderColor: colors.hairline,
-    backgroundColor: colors.canvas,
+    borderColor: colors.outlineVariant,
+    backgroundColor: colors.surfaceContainerLow,
   },
-  pressed: { backgroundColor: colors.surfaceSoft },
+  pressed: { backgroundColor: colors.surfaceContainerHigh },
   top: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   text: { flex: 1, gap: spacing.xxs },
   meta: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
