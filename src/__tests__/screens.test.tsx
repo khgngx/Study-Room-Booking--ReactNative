@@ -1,21 +1,21 @@
 import type { ComponentProps, ReactElement } from 'react';
 import { act, create, type ReactTestInstance, type ReactTestRenderer, type ReactTestRendererNode } from 'react-test-renderer';
 
-import { DaySchedule } from '../components/DaySchedule';
+import { DaySchedule } from '../presentation/components/DaySchedule';
 import { generateSlots } from '../domain/slots';
 import { addDays, toDateKey } from '../domain/time';
-import { LoginScreen } from '../screens/auth/LoginScreen';
-import { DashboardScreen } from '../screens/manager/DashboardScreen';
-import { PolicyScreen } from '../screens/manager/PolicyScreen';
-import { ManageRoomsScreen } from '../screens/shared/ManageRoomsScreen';
-import { ProfileScreen } from '../screens/shared/ProfileScreen';
-import { RoomDetailScreen } from '../screens/student/RoomDetailScreen';
+import { LoginScreen } from '../presentation/screens/auth/LoginScreen';
+import { DashboardScreen } from '../presentation/screens/manager/DashboardScreen';
+import { PolicyScreen } from '../presentation/screens/manager/PolicyScreen';
+import { ManageRoomsScreen } from '../presentation/screens/shared/ManageRoomsScreen';
+import { ProfileScreen } from '../presentation/screens/shared/ProfileScreen';
+import { RoomDetailScreen } from '../presentation/screens/student/RoomDetailScreen';
 import { showMessage } from '../services/dialog';
 import { discardImage, storeImage } from '../services/images';
-import { useAccountStore } from '../store/useAccountStore';
-import { useBookingStore } from '../store/useBookingStore';
-import { usePolicyStore } from '../store/usePolicyStore';
-import { useRoomStore } from '../store/useRoomStore';
+import { useAccountStore } from '../presentation/store/useAccountStore';
+import { useBookingStore } from '../presentation/store/useBookingStore';
+import { usePolicyStore } from '../presentation/store/usePolicyStore';
+import { useRoomStore } from '../presentation/store/useRoomStore';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),

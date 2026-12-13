@@ -1,7 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
-import { translate } from '../i18n';
+import { translate } from '../presentation/i18n';
 import { dateFromKey, formatRange } from '../domain/time';
 import type { Booking, Room } from '../domain/types';
 

@@ -80,16 +80,23 @@
 
 ### Architecture
 
+The app follows **Clean Architecture** with strict layer boundaries (`domain/` and `application/` never import React, Expo, or Zustand):
+
 ```txt
 src/
-  domain/       Pure TypeScript: slots, conflict engine, room status, filters, check-in rules, permissions, stats
-  store/        Zustand stores (bookings + session, rooms, accounts, policy), persisted via storage adapter
-  services/     expo-notifications wrapper, image picking/storage, CSV export, dialogs
-  navigation/   React Navigation; three role-wired tabs (Phòng, Lịch của tôi, Cá nhân)
-  screens/      auth / student / staff / manager / shared
-  components/   Design-system components
-  theme/        Design tokens (Inter typography, Airbnb-inspired system via getdesign.md)
-  data/         Seed rooms, accounts, and bookings
+  domain/           Pure TypeScript: entities, slots, conflict engine, room status, check-in rules, permissions, stats, repository & reminder interfaces
+  application/      Use cases (CreateBooking, CancelBooking, CheckIn, MarkNoShow, ChangePresence, CancelUpcomingForRoom) + unit tests with fake repositories
+  data/             AsyncStorage repository implementations (compatible with `vku-*` keys), schema migration mappers, seed data, ExpoReminderService
+  di/               Composition root wiring domain interfaces to concrete implementations and use cases
+  services/         Platform adapters: expo-notifications wrapper, image picking/storage, CSV export, dialogs, web phone frame
+  presentation/
+    components/     Design-system UI components
+    hooks/          UI hooks (useCurrentUser, usePresence, useResolvedTheme, useStoresHydrated)
+    i18n/           Vietnamese / English localization
+    navigation/     React Navigation; three role-wired tabs (Phòng, Lịch của tôi, Cá nhân)
+    screens/        auth / student / staff / manager / shared
+    store/          Zustand UI state stores subscribed to repositories and delegating mutations to use cases
+    theme/          Design tokens (Inter typography, Airbnb-inspired system via getdesign.md)
 ```
 
 <p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>

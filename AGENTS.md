@@ -26,11 +26,11 @@ Run lint and typecheck before declaring any task done.
 ## Navigation & Routing
 
 - This project uses **React Navigation** (native stack + bottom tabs), as required by the course brief. Do not add Expo Router.
-- Navigators live in `src/navigation/RootNavigator.tsx`; the tree is chosen from the signed-in user's role.
+- Navigators live in `src/presentation/navigation/RootNavigator.tsx`; the tree is chosen from the signed-in user's role.
 
 ## Design system
 
-- `DESIGN.md` (Airbnb design analysis) is the source of truth for UI. Use the tokens in `src/theme/tokens.ts` and the components in `src/components/`; do not hardcode colors, radii or font sizes in screens.
+- `DESIGN.md` (Airbnb design analysis) is the source of truth for UI. Use the tokens in `src/presentation/theme/tokens.ts` and the components in `src/presentation/components/`; do not hardcode colors, radii or font sizes in screens.
 
 ## Building with EAS
 

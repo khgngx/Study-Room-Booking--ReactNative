@@ -1,8 +1,8 @@
 import { act, create, type ReactTestRenderer, type ReactTestRendererNode } from 'react-test-renderer';
 
 import App from '../../App';
-import { useAccountStore } from '../store/useAccountStore';
-import { useBookingStore } from '../store/useBookingStore';
+import { useAccountStore } from '../presentation/store/useAccountStore';
+import { useBookingStore } from '../presentation/store/useBookingStore';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
