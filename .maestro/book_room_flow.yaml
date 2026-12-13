@@ -1,0 +1,18 @@
+appId: vn.edu.vku.studyrooms
+---
+# End-to-end flow: student signs in, opens a room, books a slot, and verifies My Bookings
+- launchApp:
+    clearState: true
+- assertVisible: "Đặt phòng học VKU"
+- tapOn: "Điền tài khoản Sinh viên"
+- tapOn: "Đăng nhập"
+- assertVisible: "Hôm nay"
+- tapOn: "A-101"
+- assertVisible: "Chọn khung giờ"
+- tapOn:
+    text: ".*còn trống.*"
+- tapOn: "Đặt phòng"
+- assertVisible: "Mã check-in"
+- tapOn: "Đóng"
+- tapOn: "Lịch của tôi"
+- assertVisible: "A-101"

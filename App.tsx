@@ -5,13 +5,14 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { startConnectivitySync, startRealtimeSync } from './src/di/container';
+import { pushTokenService, startConnectivitySync, startRealtimeSync } from './src/di/container';
 import { PhoneFrame } from './src/presentation/components/PhoneFrame';
 import { useResolvedTheme } from './src/presentation/hooks/useResolvedTheme';
 import { useStoresHydrated } from './src/presentation/hooks/useStoresHydrated';
 import { setActiveLanguage } from './src/presentation/i18n';
 import { RootNavigator } from './src/presentation/navigation/RootNavigator';
 import { hideFrameScrollbars, isFramedDocument } from './src/services/frame';
+import { initMonitoring, wrapRootComponent } from './src/services/monitoring';
 import { recallNavigation, rememberNavigation } from './src/services/navigationMemory';
 import { configureNotifications } from './src/services/notifications';
 import { useBookingStore } from './src/presentation/store/useBookingStore';
@@ -19,6 +20,7 @@ import { PREFERENCES_STORAGE_KEY, usePreferencesStore } from './src/presentation
 import { themed } from './src/presentation/theme/themed';
 import { colors, setActiveTheme, type ThemeName } from './src/presentation/theme/tokens';
 
+initMonitoring();
 configureNotifications();
 
 function navigationTheme(theme: ThemeName): Theme {
@@ -29,7 +31,7 @@ function navigationTheme(theme: ThemeName): Theme {
   };
 }
 
-export default function App() {
+function App() {
   // A failed font load falls back to the system font rather than blocking the app.
   const [fontsLoaded, fontError] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold });
   const hydrated = useStoresHydrated();
@@ -84,6 +86,7 @@ function Navigation({ theme, language }: { theme: ThemeName; language: string })
 
   useEffect(() => {
     if (!userId) return;
+    void pushTokenService.registerForUser(userId);
     return startRealtimeSync();
   }, [userId]);
 
@@ -98,3 +101,5 @@ function Navigation({ theme, language }: { theme: ThemeName; language: string })
 const styles = themed(() => ({
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.canvas },
 }));
+
+export default wrapRootComponent(App);

@@ -1,0 +1,13 @@
+appId: vn.edu.vku.studyrooms
+---
+# End-to-end flow: lab staff signs in, toggles maintenance in assigned building, and opens shift check-in
+- launchApp:
+    clearState: true
+- assertVisible: "Đặt phòng học VKU"
+- tapOn: "Điền tài khoản Nhân viên lab"
+- tapOn: "Đăng nhập"
+- assertVisible: "Khu phụ trách"
+- tapOn: "Lịch của tôi"
+- assertVisible: "Ca trực"
+- tapOn: "Quét QR"
+- assertVisible: "Xác thực check-in"

@@ -80,3 +80,17 @@ export interface Policy {
   maxBookingsPerDay: number;
   reminderMinutes: number;
 }
+
+export type WaitlistStatus = 'waiting' | 'notified' | 'fulfilled' | 'cancelled';
+
+export interface WaitlistEntry {
+  id: string;
+  roomId: string;
+  userId: string;
+  dateKey: string;
+  startMinutes: number;
+  endMinutes: number;
+  status: WaitlistStatus;
+  createdAt: number;
+  notifiedAt?: number;
+}
