@@ -1,6 +1,6 @@
 import { Alert, Platform } from 'react-native';
 
-import { translate } from '../i18n';
+import { translate } from '../presentation/i18n';
 
 // Alert.alert is a no-op on react-native-web, so the web build falls back to browser dialogs.
 

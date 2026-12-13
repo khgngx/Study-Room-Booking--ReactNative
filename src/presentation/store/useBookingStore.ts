@@ -1,0 +1,69 @@
+import { create } from 'zustand';
+
+import type { CreateBookingResult, StaffActionResult } from '../../application/useCases';
+import { repositories, useCases } from '../../di/container';
+import type { MinuteRange } from '../../domain/conflict';
+import type { BookingSession } from '../../domain/repositories';
+import type { Booking, Presence } from '../../domain/types';
+
+export type { CreateBookingResult, StaffActionResult };
+
+interface BookingState {
+  session: BookingSession | null;
+  bookings: Booking[];
+  signIn: (userId: string) => void;
+  signOut: () => void;
+  changePresence: (presence: Presence) => Promise<void>;
+  /** `slot` is a generated slot or a custom time; both go through the same checks. */
+  createBooking: (input: { roomId: string; dateKey: string; slot: MinuteRange }) => Promise<CreateBookingResult>;
+  cancelBooking: (bookingId: string) => Promise<void>;
+  checkIn: (bookingId: string) => Promise<StaffActionResult>;
+  markNoShow: (bookingId: string) => Promise<StaffActionResult>;
+  cancelUpcomingForRoom: (roomId: string) => Promise<void>;
+}
+
+const initial = repositories.bookings.getSnapshot();
+let syncingFromRepo = false;
+
+export const useBookingStore = create<BookingState>()((_, get) => ({
+  session: initial.session,
+  bookings: initial.bookings,
+
+  signIn: (userId) => {
+    void repositories.bookings.setSession({ userId });
+  },
+
+  signOut: () => {
+    void repositories.bookings.setSession(null);
+  },
+
+  changePresence: (presence) =>
+    useCases.changePresence.execute({ userId: get().session?.userId ?? null, presence }),
+
+  createBooking: ({ roomId, dateKey, slot }) =>
+    useCases.createBooking.execute({ userId: get().session?.userId ?? null, roomId, dateKey, slot }),
+
+  cancelBooking: async (bookingId) => {
+    await useCases.cancelBooking.execute({ userId: get().session?.userId ?? null, bookingId });
+  },
+
+  checkIn: (bookingId) =>
+    useCases.checkIn.execute({ staffUserId: get().session?.userId ?? null, bookingId }),
+
+  markNoShow: (bookingId) =>
+    useCases.markNoShow.execute({ staffUserId: get().session?.userId ?? null, bookingId }),
+
+  cancelUpcomingForRoom: (roomId) => useCases.cancelUpcomingForRoom.execute({ roomId }),
+}));
+
+repositories.bookings.subscribe((snapshot) => {
+  syncingFromRepo = true;
+  useBookingStore.setState({ session: snapshot.session, bookings: snapshot.bookings });
+  syncingFromRepo = false;
+});
+
+useBookingStore.subscribe((state, prev) => {
+  if (syncingFromRepo) return;
+  if (state.bookings === prev.bookings && state.session === prev.session) return;
+  void repositories.bookings.replaceSnapshot({ session: state.session, bookings: state.bookings });
+});

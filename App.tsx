@@ -5,18 +5,18 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { PhoneFrame } from './src/components/PhoneFrame';
-import { useResolvedTheme } from './src/hooks/useResolvedTheme';
-import { useStoresHydrated } from './src/hooks/useStoresHydrated';
-import { setActiveLanguage } from './src/i18n';
-import { RootNavigator } from './src/navigation/RootNavigator';
+import { PhoneFrame } from './src/presentation/components/PhoneFrame';
+import { useResolvedTheme } from './src/presentation/hooks/useResolvedTheme';
+import { useStoresHydrated } from './src/presentation/hooks/useStoresHydrated';
+import { setActiveLanguage } from './src/presentation/i18n';
+import { RootNavigator } from './src/presentation/navigation/RootNavigator';
 import { hideFrameScrollbars, isFramedDocument } from './src/services/frame';
 import { recallNavigation, rememberNavigation } from './src/services/navigationMemory';
 import { configureNotifications } from './src/services/notifications';
-import { useBookingStore } from './src/store/useBookingStore';
-import { PREFERENCES_STORAGE_KEY, usePreferencesStore } from './src/store/usePreferencesStore';
-import { themed } from './src/theme/themed';
-import { colors, setActiveTheme, type ThemeName } from './src/theme/tokens';
+import { useBookingStore } from './src/presentation/store/useBookingStore';
+import { PREFERENCES_STORAGE_KEY, usePreferencesStore } from './src/presentation/store/usePreferencesStore';
+import { themed } from './src/presentation/theme/themed';
+import { colors, setActiveTheme, type ThemeName } from './src/presentation/theme/tokens';
 
 configureNotifications();
 

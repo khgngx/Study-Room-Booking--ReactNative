@@ -4,21 +4,21 @@ import { act, create, type ReactTestRenderer, type ReactTestRendererNode } from 
 import { SEED_ROOMS, SEED_USERS } from '../data/seed';
 import { generateSlots } from '../domain/slots';
 import { addDays, toDateKey } from '../domain/time';
-import { setActiveLanguage } from '../i18n';
-import { LoginScreen } from '../screens/auth/LoginScreen';
-import { RegisterScreen } from '../screens/auth/RegisterScreen';
-import { DashboardScreen } from '../screens/manager/DashboardScreen';
-import { PolicyScreen } from '../screens/manager/PolicyScreen';
-import { RoomFormScreen } from '../screens/manager/RoomFormScreen';
-import { UsersScreen } from '../screens/manager/UsersScreen';
-import { ManageRoomsScreen } from '../screens/shared/ManageRoomsScreen';
-import { ProfileScreen } from '../screens/shared/ProfileScreen';
-import { ShiftBookingsScreen } from '../screens/staff/ShiftBookingsScreen';
-import { MyBookingsScreen } from '../screens/student/MyBookingsScreen';
-import { RoomDetailScreen } from '../screens/student/RoomDetailScreen';
-import { RoomListScreen } from '../screens/student/RoomListScreen';
-import { useBookingStore } from '../store/useBookingStore';
-import { usePolicyStore } from '../store/usePolicyStore';
+import { setActiveLanguage } from '../presentation/i18n';
+import { LoginScreen } from '../presentation/screens/auth/LoginScreen';
+import { RegisterScreen } from '../presentation/screens/auth/RegisterScreen';
+import { DashboardScreen } from '../presentation/screens/manager/DashboardScreen';
+import { PolicyScreen } from '../presentation/screens/manager/PolicyScreen';
+import { RoomFormScreen } from '../presentation/screens/manager/RoomFormScreen';
+import { UsersScreen } from '../presentation/screens/manager/UsersScreen';
+import { ManageRoomsScreen } from '../presentation/screens/shared/ManageRoomsScreen';
+import { ProfileScreen } from '../presentation/screens/shared/ProfileScreen';
+import { ShiftBookingsScreen } from '../presentation/screens/staff/ShiftBookingsScreen';
+import { MyBookingsScreen } from '../presentation/screens/student/MyBookingsScreen';
+import { RoomDetailScreen } from '../presentation/screens/student/RoomDetailScreen';
+import { RoomListScreen } from '../presentation/screens/student/RoomListScreen';
+import { useBookingStore } from '../presentation/store/useBookingStore';
+import { usePolicyStore } from '../presentation/store/usePolicyStore';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
