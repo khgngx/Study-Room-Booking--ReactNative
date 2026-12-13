@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { startRealtimeSync } from './src/di/container';
 import { PhoneFrame } from './src/presentation/components/PhoneFrame';
 import { useResolvedTheme } from './src/presentation/hooks/useResolvedTheme';
 import { useStoresHydrated } from './src/presentation/hooks/useStoresHydrated';
@@ -79,6 +80,12 @@ export default function App() {
 function Navigation({ theme, language }: { theme: ThemeName; language: string }) {
   const userId = useBookingStore((state) => state.session?.userId ?? null);
   const [initialState] = useState(() => recallNavigation(userId));
+
+  useEffect(() => {
+    if (!userId) return;
+    return startRealtimeSync();
+  }, [userId]);
+
   return (
     <NavigationContainer theme={navigationTheme(theme)} initialState={initialState} onStateChange={(state) => rememberNavigation(userId, state)}>
       {/* Styles and strings are resolved during render, so a new theme or language remounts the screens; the container keeps where the user was. */}

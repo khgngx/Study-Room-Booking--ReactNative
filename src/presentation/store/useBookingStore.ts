@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 import type { CreateBookingResult, StaffActionResult } from '../../application/useCases';
-import { repositories, useCases } from '../../di/container';
+import { authService, repositories, useCases } from '../../di/container';
 import type { MinuteRange } from '../../domain/conflict';
 import type { BookingSession } from '../../domain/repositories';
 import type { Booking, Presence } from '../../domain/types';
@@ -34,6 +34,7 @@ export const useBookingStore = create<BookingState>()((_, get) => ({
   },
 
   signOut: () => {
+    void authService.signOut();
     void repositories.bookings.setSession(null);
   },
 

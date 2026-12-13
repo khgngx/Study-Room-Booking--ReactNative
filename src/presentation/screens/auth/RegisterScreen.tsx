@@ -5,7 +5,6 @@ import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
 import { TextField } from '../../components/TextField';
 import { useAccountStore } from '../../store/useAccountStore';
-import { useBookingStore } from '../../store/useBookingStore';
 import { themed } from '../../theme/themed';
 import { colors, spacing } from '../../theme/tokens';
 
@@ -13,15 +12,16 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD_LENGTH = 6;
 
 export function RegisterScreen() {
-  const register = useAccountStore((state) => state.register);
-  const signIn = useBookingStore((state) => state.signIn);
+  const signUpStudent = useAccountStore((state) => state.signUpStudent);
   const [name, setName] = useState('');
   const [studentId, setStudentId] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<{ name?: string; email?: string; password?: string }>({});
+  const [submitting, setSubmitting] = useState(false);
 
-  const submit = () => {
+  const submit = async () => {
+    if (submitting) return;
     const next: typeof errors = {};
     if (name.trim().length < 2) next.name = 'Vui lòng nhập họ tên.';
     if (!EMAIL_PATTERN.test(email.trim())) next.email = 'Email không hợp lệ.';
@@ -30,12 +30,24 @@ export function RegisterScreen() {
       setErrors(next);
       return;
     }
-    const result = register({ name, email, password, studentId });
-    if (!result.ok) {
-      setErrors({ email: 'Email này đã được đăng ký.' });
-      return;
+
+    setSubmitting(true);
+    setErrors({});
+    try {
+      const result = await signUpStudent({ name, email, password, studentId });
+      if (result.ok) return;
+      if (result.reason === 'email_taken') {
+        setErrors({ email: 'Email này đã được đăng ký.' });
+      } else if (result.reason === 'weak_password') {
+        setErrors({ password: 'Mật khẩu chưa đủ mạnh. Vui lòng chọn mật khẩu khác.' });
+      } else if (result.reason === 'network_error') {
+        setErrors({ email: 'Không kết nối được máy chủ. Vui lòng thử lại.' });
+      } else {
+        setErrors({ email: 'Không thể hoàn tất thao tác. Vui lòng thử lại.' });
+      }
+    } finally {
+      setSubmitting(false);
     }
-    signIn(result.user.id);
   };
 
   return (
@@ -59,7 +71,7 @@ export function RegisterScreen() {
           error={errors.email}
         />
         <TextField label="Mật khẩu" value={password} onChangeText={setPassword} placeholder="Ít nhất 6 ký tự" secureTextEntry error={errors.password} />
-        <Button label="Đăng ký" onPress={submit} />
+        <Button label={submitting ? 'Đang đăng ký…' : 'Đăng ký'} onPress={submit} disabled={submitting} />
       </ScrollView>
     </KeyboardAvoidingView>
   );

@@ -45,3 +45,27 @@ export interface ReminderService {
   ): Promise<string | null>;
   cancelReminder(notificationId: string | undefined): Promise<void>;
 }
+
+export type AuthFailureReason =
+  | 'invalid_credentials'
+  | 'email_taken'
+  | 'weak_password'
+  | 'network_error'
+  | 'unknown';
+
+export type AuthResult = { ok: true; user: User } | { ok: false; reason: AuthFailureReason; message?: string };
+
+export interface SignUpStudentInput {
+  name: string;
+  email: string;
+  password: string;
+  studentId?: string;
+}
+
+export interface AuthService {
+  signInWithPassword(email: string, password: string): Promise<AuthResult>;
+  signUpStudent(input: SignUpStudentInput): Promise<AuthResult>;
+  signOut(): Promise<void>;
+  getCurrentUserId(): Promise<string | null>;
+  onAuthStateChange(listener: (userId: string | null) => void): () => void;
+}
