@@ -36,6 +36,17 @@ export {
   type SyncOutboxSummary,
 } from './syncOutbox';
 export {
+  JoinWaitlistUseCase,
+  LeaveWaitlistUseCase,
+  type JoinWaitlistDeps,
+  type JoinWaitlistFailure,
+  type JoinWaitlistInput,
+  type JoinWaitlistResult,
+  type LeaveWaitlistDeps,
+  type LeaveWaitlistFailure,
+  type LeaveWaitlistResult,
+} from './waitlist';
+export {
   defaultClock,
   defaultCodeGenerator,
   defaultIdGenerator,

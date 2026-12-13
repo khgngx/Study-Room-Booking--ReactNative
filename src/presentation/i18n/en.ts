@@ -76,6 +76,12 @@ export const EXACT: Record<string, string> = {
   'Chờ đồng bộ': 'Pending sync',
   'Ngoại tuyến: thao tác của bạn sẽ tự đồng bộ khi có mạng.': 'Offline: your changes will sync automatically once connected.',
   'Đặt phòng ngoại tuyến bị từ chối vì khung giờ đã có người đặt.': 'Offline booking was rejected because the slot is already taken.',
+  'Hàng chờ khung giờ đã kín': 'Waitlist for full slots',
+  'Đăng ký nhận thông báo nếu người đặt trước huỷ hoặc vắng mặt sau 15 phút.': 'Get notified if the holder cancels or is a no-show after 15 minutes.',
+  'Vào hàng chờ': 'Join waitlist',
+  'Rời hàng chờ': 'Leave waitlist',
+  'Đã vào hàng chờ': 'Added to waitlist',
+  'Ứng dụng sẽ báo ngay khi khung giờ này trống.': 'You will be notified as soon as this slot opens up.',
 
   // Staff actions and maintenance
   'Không tìm thấy lượt đặt phòng này.': 'This booking could not be found.',

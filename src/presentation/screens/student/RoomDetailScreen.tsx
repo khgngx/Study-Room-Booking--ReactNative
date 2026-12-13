@@ -45,6 +45,7 @@ import { useAccountStore } from '../../store/useAccountStore';
 import { useBookingStore, type CreateBookingResult } from '../../store/useBookingStore';
 import { usePolicyStore } from '../../store/usePolicyStore';
 import { useRoomStore } from '../../store/useRoomStore';
+import { useWaitlistStore } from '../../store/useWaitlistStore';
 import { themed } from '../../theme/themed';
 import { colors, radius, spacing } from '../../theme/tokens';
 
@@ -98,6 +99,9 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
   const cancelBooking = useBookingStore((state) => state.cancelBooking);
   const users = useAccountStore((state) => state.users);
   const policy = usePolicyStore((state) => state.policy);
+  const waitlistEntries = useWaitlistStore((state) => state.entries);
+  const joinWaitlist = useWaitlistStore((state) => state.joinWaitlist);
+  const leaveWaitlist = useWaitlistStore((state) => state.leaveWaitlist);
   const now = useNow();
   const canAct = useCanAct();
 
@@ -165,6 +169,34 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
         }),
     [bookings, room?.id, dateKey, users, userId, canAct, now],
   );
+
+  const bookedSlotsByOthers = useMemo(
+    () => slots.filter((slot) => availability[slot.id] === 'booked'),
+    [slots, availability],
+  );
+  const activeWaitlistBySlot = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const entry of waitlistEntries) {
+      if (entry.status === 'waiting' && entry.userId === userId && entry.roomId === room?.id && entry.dateKey === dateKey) {
+        map.set(`${entry.startMinutes}-${entry.endMinutes}`, entry.id);
+      }
+    }
+    return map;
+  }, [waitlistEntries, userId, room?.id, dateKey]);
+
+  const toggleWaitlist = async (slot: MinuteRange) => {
+    if (!room || !userId) return;
+    const key = `${slot.startMinutes}-${slot.endMinutes}`;
+    const existingId = activeWaitlistBySlot.get(key);
+    if (existingId) {
+      await leaveWaitlist({ userId, entryId: existingId });
+      return;
+    }
+    const result = await joinWaitlist({ userId, roomId: room.id, dateKey, slot });
+    if (result.ok) {
+      showMessage('Đã vào hàng chờ', 'Ứng dụng sẽ báo ngay khi khung giờ này trống.');
+    }
+  };
 
   if (!room) {
     return <EmptyState icon="alert-circle-outline" title="Không tìm thấy phòng" message="Phòng này có thể đã bị xoá." />;
@@ -360,6 +392,32 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
             <AppText variant="captionSm" color="muted">
               Mỗi ngày bạn được đặt tối đa {policy.maxBookingsPerDay} ca, mỗi ca không quá {formatDuration(policy.slotMinutes)}.
             </AppText>
+            {bookedSlotsByOthers.length > 0 ? (
+              <View style={styles.waitlistBox}>
+                <AppText variant="titleSm" accessibilityRole="header">
+                  Hàng chờ khung giờ đã kín
+                </AppText>
+                <AppText variant="captionSm" color="muted">
+                  Đăng ký nhận thông báo nếu người đặt trước huỷ hoặc vắng mặt sau 15 phút.
+                </AppText>
+                {bookedSlotsByOthers.map((slot) => {
+                  const waitingId = activeWaitlistBySlot.get(`${slot.startMinutes}-${slot.endMinutes}`);
+                  return (
+                    <View key={slot.id} style={styles.waitlistRow}>
+                      <AppText variant="bodySm" style={styles.grow}>
+                        {formatRange(slot.startMinutes, slot.endMinutes)}
+                      </AppText>
+                      <Button
+                        label={waitingId ? 'Rời hàng chờ' : 'Vào hàng chờ'}
+                        variant={waitingId ? 'tertiary' : 'secondary'}
+                        disabled={!canAct}
+                        onPress={() => void toggleWaitlist(slot)}
+                      />
+                    </View>
+                  );
+                })}
+              </View>
+            ) : null}
           </View>
         )}
       </ScrollView>
@@ -485,5 +543,18 @@ const styles = themed(() => ({
     borderWidth: 1,
     borderColor: colors.primary,
     backgroundColor: colors.primarySoft,
+  },
+  waitlistBox: {
+    gap: spacing.sm,
+    padding: spacing.base,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.outlineVariant,
+    backgroundColor: colors.surfaceContainerLow,
+  },
+  waitlistRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
   },
 }));

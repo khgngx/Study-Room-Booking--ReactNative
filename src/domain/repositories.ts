@@ -1,5 +1,5 @@
 import type { OutboxMutation } from './outbox';
-import type { Booking, Policy, Room, User } from './types';
+import type { Booking, Policy, Room, User, WaitlistEntry } from './types';
 
 export interface BookingSession {
   userId: string;
@@ -81,4 +81,10 @@ export interface OutboxRepository {
 export interface ConnectivityService {
   isOnline(): Promise<boolean>;
   subscribe(listener: (online: boolean) => void): () => void;
+}
+
+export interface WaitlistRepository {
+  getAll(): Promise<WaitlistEntry[]>;
+  add(entry: WaitlistEntry): Promise<void>;
+  update(id: string, changes: Partial<WaitlistEntry>): Promise<WaitlistEntry | undefined>;
 }

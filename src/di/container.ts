@@ -4,6 +4,8 @@ import {
   ChangePresenceUseCase,
   CheckInUseCase,
   CreateBookingUseCase,
+  JoinWaitlistUseCase,
+  LeaveWaitlistUseCase,
   MarkNoShowUseCase,
   SyncOutboxUseCase,
 } from '../application/useCases';
@@ -20,16 +22,20 @@ import { AsyncStorageBookingRepository } from '../data/repositories/AsyncStorage
 import { AsyncStoragePolicyRepository } from '../data/repositories/AsyncStoragePolicyRepository';
 import { AsyncStorageRoomRepository } from '../data/repositories/AsyncStorageRoomRepository';
 import { AsyncStorageUserRepository } from '../data/repositories/AsyncStorageUserRepository';
+import { AsyncStorageWaitlistRepository } from '../data/repositories/AsyncStorageWaitlistRepository';
 import { SupabaseBookingRepository } from '../data/repositories/SupabaseBookingRepository';
 import { SupabasePolicyRepository } from '../data/repositories/SupabasePolicyRepository';
 import { SupabaseRoomRepository } from '../data/repositories/SupabaseRoomRepository';
 import { SupabaseUserRepository } from '../data/repositories/SupabaseUserRepository';
+import { SupabaseWaitlistRepository } from '../data/repositories/SupabaseWaitlistRepository';
 import type {
   ManagedBookingRepository,
   ManagedPolicyRepository,
   ManagedRoomRepository,
   ManagedUserRepository,
+  ManagedWaitlistRepository,
 } from '../data/repositories/types';
+import { ExpoPushTokenService } from '../data/services/ExpoPushTokenService';
 import { ExpoReminderService } from '../data/services/ExpoReminderService';
 import { LocalAuthService } from '../data/services/LocalAuthService';
 import { SupabaseAuthService } from '../data/services/SupabaseAuthService';
@@ -48,8 +54,10 @@ let bookingRepository: ManagedBookingRepository;
 let roomRepository: ManagedRoomRepository;
 let userRepository: ManagedUserRepository;
 let policyRepository: ManagedPolicyRepository;
+let waitlistRepository: ManagedWaitlistRepository;
 let authServiceInstance: AuthService;
 let storageServiceInstance: SupabaseStorageService | null = null;
+let pushTokenServiceInstance: ExpoPushTokenService;
 let syncOutboxUseCase: SyncOutboxUseCase;
 
 if (isSupabaseBackend) {
@@ -69,8 +77,10 @@ if (isSupabaseBackend) {
   roomRepository = new CachedRoomRepository(localDb, remoteRooms, connectivityServiceInstance);
   userRepository = new CachedUserRepository(localDb, remoteUsers, connectivityServiceInstance);
   policyRepository = new CachedPolicyRepository(localDb, remotePolicies, connectivityServiceInstance);
+  waitlistRepository = new SupabaseWaitlistRepository(client);
   authServiceInstance = new SupabaseAuthService(client, userRepository);
   storageServiceInstance = new SupabaseStorageService(client);
+  pushTokenServiceInstance = new ExpoPushTokenService(client);
 
   syncOutboxUseCase = new SyncOutboxUseCase({
     outbox: outboxRepositoryInstance,
@@ -88,7 +98,9 @@ if (isSupabaseBackend) {
   roomRepository = new AsyncStorageRoomRepository();
   userRepository = new AsyncStorageUserRepository();
   policyRepository = new AsyncStoragePolicyRepository();
+  waitlistRepository = new AsyncStorageWaitlistRepository();
   authServiceInstance = new LocalAuthService(userRepository, bookingRepository);
+  pushTokenServiceInstance = new ExpoPushTokenService(null);
   syncOutboxUseCase = new SyncOutboxUseCase({
     outbox: outboxRepositoryInstance,
     remoteBookings: bookingRepository,
@@ -97,7 +109,13 @@ if (isSupabaseBackend) {
 }
 
 const reminderService = new ExpoReminderService();
-const managedRepositories = [bookingRepository, roomRepository, userRepository, policyRepository] as const;
+const managedRepositories = [
+  bookingRepository,
+  roomRepository,
+  userRepository,
+  policyRepository,
+  waitlistRepository,
+] as const;
 
 export const repositories = {
   bookings: bookingRepository,
@@ -105,11 +123,13 @@ export const repositories = {
   users: userRepository,
   policies: policyRepository,
   outbox: outboxRepositoryInstance,
+  waitlist: waitlistRepository,
 };
 
 export const authService: AuthService = authServiceInstance;
 export const storageService: SupabaseStorageService | null = storageServiceInstance;
 export const connectivityService: ConnectivityService = connectivityServiceInstance;
+export const pushTokenService: ExpoPushTokenService = pushTokenServiceInstance;
 
 export const useCases = {
   createBooking: new CreateBookingUseCase({
@@ -145,6 +165,15 @@ export const useCases = {
     reminders: reminderService,
   }),
   syncOutbox: syncOutboxUseCase,
+  joinWaitlist: new JoinWaitlistUseCase({
+    waitlist: waitlistRepository,
+    rooms: roomRepository,
+    users: userRepository,
+  }),
+  leaveWaitlist: new LeaveWaitlistUseCase({
+    waitlist: waitlistRepository,
+    users: userRepository,
+  }),
 };
 
 export function areRepositoriesHydrated(): boolean {
