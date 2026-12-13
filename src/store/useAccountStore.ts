@@ -1,9 +1,8 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
 
-import { SEED_USERS } from '../data/seed';
+import { repositories } from '../di/container';
 import type { Building, Presence, User, UserRole } from '../domain/types';
-import { createId, jsonStorage } from './storage';
+import { createId } from './storage';
 
 export type RegisterResult = { ok: true; user: User } | { ok: false; reason: 'email_taken' };
 
@@ -20,47 +19,64 @@ interface AccountState {
 }
 
 const normalizeEmail = (email: string) => email.trim().toLowerCase();
+const initial = repositories.users.getSnapshot();
+let syncingFromRepo = false;
 
-export const useAccountStore = create<AccountState>()(
-  persist(
-    (set, get) => ({
-      users: SEED_USERS,
-      authenticate: (email, password) =>
-        get().users.find((user) => user.email === normalizeEmail(email) && user.password === password) ?? null,
-      // Self-registration always creates a student; staff roles are granted by a facility manager.
-      register: ({ name, email, password, studentId }) => {
-        const normalized = normalizeEmail(email);
-        if (get().users.some((user) => user.email === normalized)) return { ok: false, reason: 'email_taken' };
-        const user: User = {
-          id: createId('user'),
-          name: name.trim(),
-          email: normalized,
-          password,
-          role: 'student',
-          studentId: studentId.trim() || undefined,
-        };
-        set((state) => ({ users: [...state.users, user] }));
-        return { ok: true, user };
-      },
-      updateProfile: (id, changes) =>
-        set((state) => ({ users: state.users.map((user) => (user.id === id ? { ...user, ...changes } : user)) })),
-      setAvatar: (id, avatarUrl) =>
-        set((state) => ({ users: state.users.map((user) => (user.id === id ? { ...user, avatarUrl } : user)) })),
-      setPresence: (id, presence) =>
-        set((state) => ({ users: state.users.map((user) => (user.id === id ? { ...user, presence } : user)) })),
-      setRole: (id, role) =>
-        set((state) => ({
-          users: state.users.map((user) =>
-            user.id === id
-              ? { ...user, role, assignedBuildings: role === 'lab_staff' ? (user.assignedBuildings ?? []) : undefined }
-              : user,
-          ),
-        })),
-      setAssignedBuildings: (id, buildings) =>
-        set((state) => ({
-          users: state.users.map((user) => (user.id === id ? { ...user, assignedBuildings: buildings } : user)),
-        })),
-    }),
-    { name: 'vku-accounts', storage: jsonStorage },
-  ),
-);
+export const useAccountStore = create<AccountState>()((_, get) => ({
+  users: initial.users,
+
+  authenticate: (email, password) =>
+    get().users.find((user) => user.email === normalizeEmail(email) && user.password === password) ?? null,
+
+  // Self-registration always creates a student; staff roles are granted by a facility manager.
+  register: ({ name, email, password, studentId }) => {
+    const normalized = normalizeEmail(email);
+    if (get().users.some((user) => user.email === normalized)) return { ok: false, reason: 'email_taken' };
+    const user: User = {
+      id: createId('user'),
+      name: name.trim(),
+      email: normalized,
+      password,
+      role: 'student',
+      studentId: studentId.trim() || undefined,
+    };
+    void repositories.users.add(user);
+    return { ok: true, user };
+  },
+
+  updateProfile: (id, changes) => {
+    void repositories.users.update(id, changes);
+  },
+
+  setAvatar: (id, avatarUrl) => {
+    void repositories.users.update(id, { avatarUrl });
+  },
+
+  setPresence: (id, presence) => {
+    void repositories.users.update(id, { presence });
+  },
+
+  setRole: (id, role) => {
+    const current = get().users.find((user) => user.id === id);
+    if (!current) return;
+    void repositories.users.update(id, {
+      role,
+      assignedBuildings: role === 'lab_staff' ? (current.assignedBuildings ?? []) : undefined,
+    });
+  },
+
+  setAssignedBuildings: (id, buildings) => {
+    void repositories.users.update(id, { assignedBuildings: buildings });
+  },
+}));
+
+repositories.users.subscribe((snapshot) => {
+  syncingFromRepo = true;
+  useAccountStore.setState({ users: snapshot.users });
+  syncingFromRepo = false;
+});
+
+useAccountStore.subscribe((state, prev) => {
+  if (syncingFromRepo || state.users === prev.users) return;
+  void repositories.users.replaceSnapshot({ users: state.users });
+});

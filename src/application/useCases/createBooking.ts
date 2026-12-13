@@ -1,0 +1,128 @@
+import {
+  getSlotAvailability,
+  isWithinBookingHorizon,
+  validateBookingRange,
+  type MinuteRange,
+} from '../../domain/conflict';
+import { can, getPresence, receivesNotifications } from '../../domain/permissions';
+import type {
+  BookingRepository,
+  PolicyRepository,
+  ReminderService,
+  RoomRepository,
+  UserRepository,
+} from '../../domain/repositories';
+import type { Booking, Room, User } from '../../domain/types';
+import {
+  defaultClock,
+  defaultCodeGenerator,
+  defaultIdGenerator,
+  type Clock,
+  type CodeGenerator,
+  type CreateBookingResult,
+  type IdGenerator,
+} from './types';
+
+export interface CreateBookingDeps {
+  bookings: BookingRepository;
+  rooms: RoomRepository;
+  users: UserRepository;
+  policies: PolicyRepository;
+  reminders: ReminderService;
+  now?: Clock;
+  createId?: IdGenerator;
+  createCode?: CodeGenerator;
+}
+
+export interface CreateBookingInput {
+  userId: string | null;
+  roomId: string;
+  dateKey: string;
+  slot: MinuteRange;
+}
+
+export class CreateBookingUseCase {
+  private readonly now: Clock;
+  private readonly createId: IdGenerator;
+  private readonly createCode: CodeGenerator;
+  private lock: Promise<void> = Promise.resolve();
+
+  constructor(private readonly deps: CreateBookingDeps) {
+    this.now = deps.now ?? defaultClock;
+    this.createId = deps.createId ?? defaultIdGenerator;
+    this.createCode = deps.createCode ?? defaultCodeGenerator;
+  }
+
+  async execute({ userId, roomId, dateKey, slot }: CreateBookingInput): Promise<CreateBookingResult> {
+    const reserved = await this.runExclusive(async (): Promise<
+      | { ok: true; booking: Booking; user: User; room: Room; reminderMinutes: number }
+      | { ok: false; reason: Extract<CreateBookingResult, { ok: false }>['reason'] }
+    > => {
+      const user = userId ? await this.deps.users.findById(userId) : undefined;
+      if (!user || !can(user.role, 'booking.create')) return { ok: false, reason: 'forbidden' };
+      if (getPresence(user) === 'inactive') return { ok: false, reason: 'inactive' };
+
+      const room = await this.deps.rooms.findById(roomId);
+      if (!room) return { ok: false, reason: 'room_not_found' };
+
+      const policy = await this.deps.policies.get();
+      const currentTime = this.now();
+      if (!isWithinBookingHorizon(dateKey, currentTime)) return { ok: false, reason: 'too_far' };
+      const rangeRejection = validateBookingRange(slot, policy);
+      if (rangeRejection) return { ok: false, reason: rangeRejection };
+
+      // Re-checked inside the critical section so simultaneous or stale requests cannot double-book.
+      const allBookings = await this.deps.bookings.getAll();
+      const availability = getSlotAvailability({
+        room,
+        dateKey,
+        slot,
+        bookings: allBookings,
+        userId: user.id,
+        policy,
+        now: currentTime,
+      });
+      if (availability !== 'available') return { ok: false, reason: availability };
+
+      const booking: Booking = {
+        id: this.createId('booking'),
+        code: this.createCode(),
+        roomId,
+        userId: user.id,
+        dateKey,
+        startMinutes: slot.startMinutes,
+        endMinutes: slot.endMinutes,
+        status: 'confirmed',
+        createdAt: currentTime.getTime(),
+      };
+      await this.deps.bookings.add(booking);
+      return { ok: true, booking, user, room, reminderMinutes: policy.reminderMinutes };
+    });
+
+    if (!reserved.ok) return reserved;
+
+    const { booking, user, room, reminderMinutes } = reserved;
+    const notificationId = receivesNotifications(user)
+      ? await this.deps.reminders.scheduleCheckInReminder(booking, room, reminderMinutes)
+      : null;
+    if (!notificationId) return { ok: true, booking };
+
+    const withReminder: Booking = { ...booking, notificationId };
+    await this.deps.bookings.update(booking.id, { notificationId });
+    return { ok: true, booking: withReminder };
+  }
+
+  private async runExclusive<T>(work: () => Promise<T>): Promise<T> {
+    const previous = this.lock;
+    let release!: () => void;
+    this.lock = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await previous;
+    try {
+      return await work();
+    } finally {
+      release();
+    }
+  }
+}

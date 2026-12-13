@@ -11,12 +11,13 @@ import { PillBadge } from '../../components/StatusBadge';
 import { canVerifyInBuilding } from '../../domain/checkin';
 import { can } from '../../domain/permissions';
 import { formatRange, nextDateKeys, toDateKey } from '../../domain/time';
+import { useCurrentUser } from '../../hooks/useCurrentUser';
 import { useNow } from '../../hooks/useNow';
 import type { ShiftStackParams } from '../../navigation/types';
 import { useCanAct } from '../../hooks/usePresence';
 import { showMessage } from '../../services/dialog';
 import { useAccountStore } from '../../store/useAccountStore';
-import { useBookingStore, useCurrentUser, type StaffActionResult } from '../../store/useBookingStore';
+import { useBookingStore, type StaffActionResult } from '../../store/useBookingStore';
 import { useRoomStore } from '../../store/useRoomStore';
 import { themed } from '../../theme/themed';
 import { colors, spacing } from '../../theme/tokens';
@@ -90,8 +91,8 @@ export function ShiftBookingsScreen({ navigation }: NativeStackScreenProps<Shift
             </AppText>
             {booking.status === 'confirmed' && dateKey === today ? (
               <View style={styles.actions}>
-                <Button label="Check-in" variant="secondary" onPress={() => report(checkIn(booking.id))} disabled={!canAct} style={styles.grow} />
-                <Button label="Vắng mặt" variant="tertiary" onPress={() => report(markNoShow(booking.id))} disabled={!canAct} />
+                <Button label="Check-in" variant="secondary" onPress={() => void checkIn(booking.id).then(report)} disabled={!canAct} style={styles.grow} />
+                <Button label="Vắng mặt" variant="tertiary" onPress={() => void markNoShow(booking.id).then(report)} disabled={!canAct} />
               </View>
             ) : null}
           </View>

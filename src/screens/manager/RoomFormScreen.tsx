@@ -107,7 +107,7 @@ export function RoomFormScreen({ navigation, route }: NativeStackScreenProps<Roo
       confirmLabel: 'Xoá phòng',
       cancelLabel: 'Giữ lại',
       onConfirm: () => {
-        cancelUpcomingForRoom(existing.id);
+        void cancelUpcomingForRoom(existing.id);
         deleteRoom(existing.id);
         discardImage(existing.imageUrl);
         navigation.goBack();
