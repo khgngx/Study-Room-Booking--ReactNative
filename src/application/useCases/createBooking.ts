@@ -107,7 +107,17 @@ export class CreateBookingUseCase {
       : null;
     if (!notificationId) return { ok: true, booking };
 
-    const withReminder: Booking = { ...booking, notificationId };
+    // Guard against concurrent cancellation or presence change while scheduling the OS notification.
+    const [latestBooking, latestUser] = await Promise.all([
+      this.deps.bookings.findById(booking.id),
+      this.deps.users.findById(user.id),
+    ]);
+    if (!latestBooking || latestBooking.status !== 'confirmed' || !latestUser || !receivesNotifications(latestUser)) {
+      await this.deps.reminders.cancelReminder(notificationId);
+      return { ok: true, booking: latestBooking ?? booking };
+    }
+
+    const withReminder: Booking = { ...latestBooking, notificationId };
     await this.deps.bookings.update(booking.id, { notificationId });
     return { ok: true, booking: withReminder };
   }
@@ -126,3 +136,5 @@ export class CreateBookingUseCase {
     }
   }
 }
+
+export { CreateBookingUseCase as CreateBooking };

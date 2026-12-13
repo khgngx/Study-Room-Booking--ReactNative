@@ -23,6 +23,8 @@ type HydrationListener = () => void;
 export class AsyncStorageBox<T> {
   private state: T;
   private hydrated = false;
+  private writeEpoch = 0;
+  private persistChain: Promise<void> = Promise.resolve();
   private readonly listeners = new Set<Listener<T>>();
   private readonly hydrationListeners = new Set<HydrationListener>();
   private readonly hydrationPromise: Promise<void>;
@@ -58,17 +60,20 @@ export class AsyncStorageBox<T> {
     };
   }
 
-  /** Updates the in-memory snapshot immediately and notifies subscribers, then persists asynchronously. */
+  /** Updates the in-memory snapshot immediately and notifies subscribers, then persists sequentially. */
   setState(next: T, persistToStorage = true): Promise<void> {
+    this.writeEpoch += 1;
     this.state = next;
     this.emit();
-    return persistToStorage ? this.persist() : Promise.resolve();
+    return persistToStorage ? this.enqueuePersist(next) : Promise.resolve();
   }
 
   async hydrate(): Promise<void> {
+    const epochBeforeRead = this.writeEpoch;
     try {
       const raw = await AsyncStorage.getItem(this.options.key);
-      if (raw !== null) {
+      // Do not clobber newer in-memory writes that occurred while awaiting storage I/O.
+      if (raw !== null && this.writeEpoch === epochBeforeRead) {
         const parsed = JSON.parse(raw) as Partial<StorageEnvelope<T>>;
         if (parsed && typeof parsed === 'object' && 'state' in parsed && parsed.state !== undefined) {
           const persistedVersion = typeof parsed.version === 'number' ? parsed.version : 0;
@@ -88,9 +93,12 @@ export class AsyncStorageBox<T> {
     }
   }
 
-  async persist(): Promise<void> {
-    const envelope: StorageEnvelope<T> = { state: this.state, version: this.options.version };
-    await AsyncStorage.setItem(this.options.key, JSON.stringify(envelope));
+  private enqueuePersist(snapshot: T): Promise<void> {
+    const envelope: StorageEnvelope<T> = { state: snapshot, version: this.options.version };
+    const serialized = JSON.stringify(envelope);
+    const write = this.persistChain.then(() => AsyncStorage.setItem(this.options.key, serialized));
+    this.persistChain = write.catch(() => undefined);
+    return write;
   }
 
   private emit(): void {

@@ -9,6 +9,7 @@ import { ROOMS_STORAGE_KEY } from '../mappers/roomMapper';
 import { DEFAULT_POLICY, SEED_ROOMS } from '../seed';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
@@ -74,5 +75,30 @@ describe('AsyncStorage repositories compatibility', () => {
     await repo.rehydrate();
 
     expect((await repo.get()).maxBookingsPerDay).toBe(DEFAULT_POLICY.maxBookingsPerDay);
+  });
+
+  it('does not let an in-flight rehydrate overwrite a concurrent newer write', async () => {
+    await AsyncStorage.setItem(
+      POLICY_STORAGE_KEY,
+      JSON.stringify({ state: { policy: { ...DEFAULT_POLICY, slotMinutes: 60 } }, version: 1 }),
+    );
+    const repo = new AsyncStoragePolicyRepository();
+    await repo.rehydrate();
+
+    let resolveRead!: (value: string | null) => void;
+    const getItemSpy = jest.spyOn(AsyncStorage, 'getItem').mockImplementationOnce(
+      () =>
+        new Promise<string | null>((resolve) => {
+          resolveRead = resolve;
+        }),
+    );
+
+    const rehydrating = repo.rehydrate();
+    await repo.update({ slotMinutes: 90 });
+    resolveRead(JSON.stringify({ state: { policy: { ...DEFAULT_POLICY, slotMinutes: 60 } }, version: 1 }));
+    await rehydrating;
+
+    expect((await repo.get()).slotMinutes).toBe(90);
+    getItemSpy.mockRestore();
   });
 });

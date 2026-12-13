@@ -140,4 +140,29 @@ describe('CreateBookingUseCase', () => {
     expect(results.filter((result) => !result.ok)).toEqual([{ ok: false, reason: 'booked' }]);
     expect(await bookings.getAll()).toHaveLength(1);
   });
+
+  it('cancels an orphaned reminder if the booking is cancelled while reminder scheduling is pending', async () => {
+    const { bookings, reminders, useCase } = setup();
+    let finishSchedule!: (id: string | null) => void;
+    reminders.scheduleCheckInReminder = jest.fn(
+      () =>
+        new Promise<string | null>((resolve) => {
+          finishSchedule = resolve;
+        }),
+    );
+
+    const pending = useCase.execute({ userId: 'student-1', roomId: 'room-a', dateKey: tomorrow, slot: slots[0] });
+    // Wait until the critical section adds the booking and enters scheduleCheckInReminder.
+    while ((await bookings.getAll()).length === 0) {
+      await Promise.resolve();
+    }
+    const [created] = await bookings.getAll();
+    await bookings.update(created.id, { status: 'cancelled' });
+
+    finishSchedule('notif-late');
+    const result = await pending;
+    expect(result.ok).toBe(true);
+    expect(reminders.cancelled).toEqual(['notif-late']);
+    expect((await bookings.findById(created.id))?.notificationId).toBeUndefined();
+  });
 });

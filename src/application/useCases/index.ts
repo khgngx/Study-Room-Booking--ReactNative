@@ -1,13 +1,34 @@
-export { CancelBookingUseCase, type CancelBookingDeps, type CancelBookingInput } from './cancelBooking';
+export {
+  CancelBookingUseCase,
+  CancelBookingUseCase as CancelBooking,
+  type CancelBookingDeps,
+  type CancelBookingInput,
+} from './cancelBooking';
 export {
   CancelUpcomingForRoomUseCase,
+  CancelUpcomingForRoomUseCase as CancelUpcomingForRoom,
   type CancelUpcomingForRoomDeps,
   type CancelUpcomingForRoomInput,
 } from './cancelUpcomingForRoom';
-export { ChangePresenceUseCase, type ChangePresenceDeps, type ChangePresenceInput } from './changePresence';
-export { CheckInUseCase, type CheckInDeps, type CheckInInput } from './checkIn';
-export { CreateBookingUseCase, type CreateBookingDeps, type CreateBookingInput } from './createBooking';
-export { MarkNoShowUseCase, type MarkNoShowDeps, type MarkNoShowInput } from './markNoShow';
+export {
+  ChangePresenceUseCase,
+  ChangePresenceUseCase as ChangePresence,
+  type ChangePresenceDeps,
+  type ChangePresenceInput,
+} from './changePresence';
+export { CheckInUseCase, CheckInUseCase as CheckIn, type CheckInDeps, type CheckInInput } from './checkIn';
+export {
+  CreateBookingUseCase,
+  CreateBookingUseCase as CreateBooking,
+  type CreateBookingDeps,
+  type CreateBookingInput,
+} from './createBooking';
+export {
+  MarkNoShowUseCase,
+  MarkNoShowUseCase as MarkNoShow,
+  type MarkNoShowDeps,
+  type MarkNoShowInput,
+} from './markNoShow';
 export {
   defaultClock,
   defaultCodeGenerator,
