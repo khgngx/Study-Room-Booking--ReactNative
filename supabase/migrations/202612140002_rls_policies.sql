@@ -182,12 +182,25 @@ CREATE TRIGGER bookings_guard_update
   EXECUTE FUNCTION public.guard_booking_update();
 
 -- ---------------------------------------------------------------------------
--- Enable RLS
+-- Enable RLS & minimal SQL privileges for authenticated role
 -- ---------------------------------------------------------------------------
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.rooms ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.bookings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.policy ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON public.profiles, public.rooms, public.bookings, public.policy FROM anon;
+GRANT USAGE ON SCHEMA public TO authenticated;
+GRANT SELECT, UPDATE ON public.profiles TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.rooms TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.bookings TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.policy TO authenticated;
+GRANT EXECUTE ON FUNCTION
+  public.current_user_role(),
+  public.current_user_presence(),
+  public.current_user_is_active(),
+  public.current_user_assigned_buildings()
+TO authenticated;
 
 -- ---------------------------------------------------------------------------
 -- profiles policies
