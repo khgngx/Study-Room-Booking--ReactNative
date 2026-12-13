@@ -12,3 +12,8 @@ jest.mock('@shopify/flash-list', () => {
 
   return { FlashList };
 });
+
+jest.mock('@react-native-community/netinfo', () => ({
+  fetch: jest.fn(async () => ({ isConnected: true, isInternetReachable: true })),
+  addEventListener: jest.fn(() => () => undefined),
+}));

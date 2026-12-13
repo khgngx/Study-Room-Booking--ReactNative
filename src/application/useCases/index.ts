@@ -30,6 +30,12 @@ export {
   type MarkNoShowInput,
 } from './markNoShow';
 export {
+  SyncOutboxUseCase,
+  SyncOutboxUseCase as SyncOutbox,
+  type SyncOutboxDeps,
+  type SyncOutboxSummary,
+} from './syncOutbox';
+export {
   defaultClock,
   defaultCodeGenerator,
   defaultIdGenerator,

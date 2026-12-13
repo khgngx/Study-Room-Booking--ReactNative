@@ -15,6 +15,7 @@ import { useCanAct } from '../../hooks/usePresence';
 import { confirmDestructive } from '../../../services/dialog';
 import { useBookingStore } from '../../store/useBookingStore';
 import { useRoomStore } from '../../store/useRoomStore';
+import { selectPendingBookingIds, useSyncStore } from '../../store/useSyncStore';
 import { themed } from '../../theme/themed';
 import { colors, radius, spacing } from '../../theme/tokens';
 
@@ -29,6 +30,8 @@ export function MyBookingsScreen() {
   const bookings = useBookingStore((state) => state.bookings);
   const cancelBooking = useBookingStore((state) => state.cancelBooking);
   const rooms = useRoomStore((state) => state.rooms);
+  const mutations = useSyncStore((state) => state.mutations);
+  const pendingBookingIds = useMemo(() => new Set(selectPendingBookingIds(mutations)), [mutations]);
   const now = useNow();
   const canAct = useCanAct();
   const [tab, setTab] = useState<Tab>('upcoming');
@@ -77,7 +80,7 @@ export function MyBookingsScreen() {
       <FlashList
         data={tab === 'upcoming' ? upcoming : history}
         keyExtractor={(booking) => booking.id}
-        extraData={{ tab, canAct, rooms }}
+        extraData={{ tab, canAct, rooms, mutations }}
         contentContainerStyle={[screenStyles.content, styles.list]}
         ItemSeparatorComponent={BookingSeparator}
         ListEmptyComponent={
@@ -95,7 +98,10 @@ export function MyBookingsScreen() {
                 <AppText variant="displaySm" numberOfLines={2} style={styles.cardTitle}>
                   {room ? `${room.code} · ${room.name}` : 'Phòng đã bị xoá'}
                 </AppText>
-                <PillBadge label={BOOKING_STATUS_LABEL[item.status]} />
+                <View style={styles.badges}>
+                  {pendingBookingIds.has(item.id) ? <PillBadge label="Chờ đồng bộ" /> : null}
+                  <PillBadge label={BOOKING_STATUS_LABEL[item.status]} />
+                </View>
               </View>
               <AppText color="body">
                 {formatDateKey(item.dateKey)} · {formatRange(item.startMinutes, item.endMinutes)}
@@ -151,6 +157,7 @@ const styles = themed(() => ({
     backgroundColor: colors.canvas,
   },
   cardHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  badges: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   cardTitle: { flex: 1 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, marginTop: spacing.md },
   grow: { flex: 1 },

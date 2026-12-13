@@ -5,7 +5,17 @@ import {
   CheckInUseCase,
   CreateBookingUseCase,
   MarkNoShowUseCase,
+  SyncOutboxUseCase,
 } from '../application/useCases';
+import {
+  CachedPolicyRepository,
+  CachedRoomRepository,
+  CachedUserRepository,
+} from '../data/offline/CachedRepositories';
+import { createLocalDatabase } from '../data/offline/localDatabase';
+import { LocalOutboxRepository } from '../data/offline/LocalOutboxRepository';
+import { NetInfoConnectivityService } from '../data/offline/NetInfoConnectivityService';
+import { OfflineBookingRepository } from '../data/offline/OfflineBookingRepository';
 import { AsyncStorageBookingRepository } from '../data/repositories/AsyncStorageBookingRepository';
 import { AsyncStoragePolicyRepository } from '../data/repositories/AsyncStoragePolicyRepository';
 import { AsyncStorageRoomRepository } from '../data/repositories/AsyncStorageRoomRepository';
@@ -26,9 +36,13 @@ import { SupabaseAuthService } from '../data/services/SupabaseAuthService';
 import { SupabaseStorageService } from '../data/services/SupabaseStorageService';
 import { getSupabaseClient } from '../data/supabase/client';
 import { isSupabaseConfigured } from '../data/supabase/config';
-import type { AuthService } from '../domain/repositories';
+import type { AuthService, ConnectivityService } from '../domain/repositories';
 
 export const isSupabaseBackend = isSupabaseConfigured();
+
+const localDb = createLocalDatabase();
+const outboxRepositoryInstance = new LocalOutboxRepository(localDb);
+const connectivityServiceInstance: ConnectivityService = new NetInfoConnectivityService();
 
 let bookingRepository: ManagedBookingRepository;
 let roomRepository: ManagedRoomRepository;
@@ -36,21 +50,50 @@ let userRepository: ManagedUserRepository;
 let policyRepository: ManagedPolicyRepository;
 let authServiceInstance: AuthService;
 let storageServiceInstance: SupabaseStorageService | null = null;
+let syncOutboxUseCase: SyncOutboxUseCase;
 
 if (isSupabaseBackend) {
   const client = getSupabaseClient();
-  bookingRepository = new SupabaseBookingRepository(client);
-  roomRepository = new SupabaseRoomRepository(client);
-  userRepository = new SupabaseUserRepository(client);
-  policyRepository = new SupabasePolicyRepository(client);
+  const remoteBookings = new SupabaseBookingRepository(client);
+  const remoteRooms = new SupabaseRoomRepository(client);
+  const remoteUsers = new SupabaseUserRepository(client);
+  const remotePolicies = new SupabasePolicyRepository(client);
+
+  const offlineBookings = new OfflineBookingRepository(
+    localDb,
+    outboxRepositoryInstance,
+    remoteBookings,
+    connectivityServiceInstance,
+  );
+  bookingRepository = offlineBookings;
+  roomRepository = new CachedRoomRepository(localDb, remoteRooms, connectivityServiceInstance);
+  userRepository = new CachedUserRepository(localDb, remoteUsers, connectivityServiceInstance);
+  policyRepository = new CachedPolicyRepository(localDb, remotePolicies, connectivityServiceInstance);
   authServiceInstance = new SupabaseAuthService(client, userRepository);
   storageServiceInstance = new SupabaseStorageService(client);
+
+  syncOutboxUseCase = new SyncOutboxUseCase({
+    outbox: outboxRepositoryInstance,
+    remoteBookings,
+    connectivity: connectivityServiceInstance,
+    onConflict: (mutation) => offlineBookings.rollbackMutation(mutation),
+    onPermissionDenied: (mutation) => offlineBookings.rollbackMutation(mutation),
+  });
+
+  offlineBookings.setOnMutationQueued(() => {
+    void syncOutboxUseCase.execute();
+  });
 } else {
   bookingRepository = new AsyncStorageBookingRepository();
   roomRepository = new AsyncStorageRoomRepository();
   userRepository = new AsyncStorageUserRepository();
   policyRepository = new AsyncStoragePolicyRepository();
   authServiceInstance = new LocalAuthService(userRepository, bookingRepository);
+  syncOutboxUseCase = new SyncOutboxUseCase({
+    outbox: outboxRepositoryInstance,
+    remoteBookings: bookingRepository,
+    connectivity: connectivityServiceInstance,
+  });
 }
 
 const reminderService = new ExpoReminderService();
@@ -61,10 +104,12 @@ export const repositories = {
   rooms: roomRepository,
   users: userRepository,
   policies: policyRepository,
+  outbox: outboxRepositoryInstance,
 };
 
 export const authService: AuthService = authServiceInstance;
 export const storageService: SupabaseStorageService | null = storageServiceInstance;
+export const connectivityService: ConnectivityService = connectivityServiceInstance;
 
 export const useCases = {
   createBooking: new CreateBookingUseCase({
@@ -99,6 +144,7 @@ export const useCases = {
     bookings: bookingRepository,
     reminders: reminderService,
   }),
+  syncOutbox: syncOutboxUseCase,
 };
 
 export function areRepositoriesHydrated(): boolean {
@@ -111,7 +157,10 @@ export function subscribeRepositoriesHydration(listener: () => void): () => void
 }
 
 export async function rehydrateRepositories(): Promise<void> {
-  await Promise.all(managedRepositories.map((repo) => repo.rehydrate()));
+  await Promise.all([
+    outboxRepositoryInstance.rehydrate(),
+    ...managedRepositories.map((repo) => repo.rehydrate()),
+  ]);
 }
 
 /**
@@ -123,6 +172,32 @@ export function startRealtimeSync(): () => void {
     .map((repo) => repo.startRealtime?.())
     .filter((cleanup): cleanup is () => void => typeof cleanup === 'function');
   return () => cleanups.forEach((cleanup) => cleanup());
+}
+
+/**
+ * Listens for connectivity changes via NetInfo and flushes pending outbox mutations
+ * whenever the device comes back online, with periodic backoff retries while items remain queued.
+ */
+export function startConnectivitySync(): () => void {
+  const unsubscribe = connectivityServiceInstance.subscribe((online) => {
+    if (online) {
+      void syncOutboxUseCase.execute();
+    }
+  });
+
+  const retryTimer = setInterval(() => {
+    const hasPending = outboxRepositoryInstance
+      .getSnapshot()
+      .mutations.some((m) => m.status === 'pending');
+    if (hasPending) {
+      void syncOutboxUseCase.execute();
+    }
+  }, 5_000);
+
+  return () => {
+    unsubscribe();
+    clearInterval(retryTimer);
+  };
 }
 
 if (isSupabaseBackend) {

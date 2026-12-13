@@ -1,3 +1,4 @@
+import type { OutboxMutation } from './outbox';
 import type { Booking, Policy, Room, User } from './types';
 
 export interface BookingSession {
@@ -68,4 +69,16 @@ export interface AuthService {
   signOut(): Promise<void>;
   getCurrentUserId(): Promise<string | null>;
   onAuthStateChange(listener: (userId: string | null) => void): () => void;
+}
+
+export interface OutboxRepository {
+  getAll(): Promise<OutboxMutation[]>;
+  enqueue(mutation: OutboxMutation): Promise<void>;
+  update(id: string, changes: Partial<OutboxMutation>): Promise<OutboxMutation | undefined>;
+  remove(id: string): Promise<void>;
+}
+
+export interface ConnectivityService {
+  isOnline(): Promise<boolean>;
+  subscribe(listener: (online: boolean) => void): () => void;
 }

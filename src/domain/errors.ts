@@ -17,3 +17,13 @@ export class PermissionDeniedError extends Error {
     this.name = 'PermissionDeniedError';
   }
 }
+
+/** Thrown when an idempotent create request matches an already-persisted record (e.g. Postgres 23505 unique_violation). */
+export class AlreadySyncedError extends Error {
+  readonly code = 'ALREADY_SYNCED';
+
+  constructor(message = 'This operation has already been applied on the server.') {
+    super(message);
+    this.name = 'AlreadySyncedError';
+  }
+}
