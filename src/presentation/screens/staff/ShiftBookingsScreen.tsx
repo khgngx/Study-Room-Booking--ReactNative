@@ -20,6 +20,7 @@ import { showMessage } from '../../../services/dialog';
 import { useAccountStore } from '../../store/useAccountStore';
 import { useBookingStore, type StaffActionResult } from '../../store/useBookingStore';
 import { useRoomStore } from '../../store/useRoomStore';
+import { selectPendingBookingIds, useSyncStore } from '../../store/useSyncStore';
 import { themed } from '../../theme/themed';
 import { colors, spacing } from '../../theme/tokens';
 
@@ -34,6 +35,8 @@ export function ShiftBookingsScreen({ navigation }: NativeStackScreenProps<Shift
   const markNoShow = useBookingStore((state) => state.markNoShow);
   const rooms = useRoomStore((state) => state.rooms);
   const users = useAccountStore((state) => state.users);
+  const mutations = useSyncStore((state) => state.mutations);
+  const pendingBookingIds = useMemo(() => new Set(selectPendingBookingIds(mutations)), [mutations]);
   const now = useNow();
   const canAct = useCanAct();
 
@@ -73,7 +76,7 @@ export function ShiftBookingsScreen({ navigation }: NativeStackScreenProps<Shift
       <FlashList
         data={rows}
         keyExtractor={({ booking }) => booking.id}
-        extraData={{ canAct, dateKey, today }}
+        extraData={{ canAct, dateKey, today, mutations }}
         contentContainerStyle={screenStyles.content}
         ItemSeparatorComponent={ShiftSeparator}
         ListEmptyComponent={
@@ -85,7 +88,10 @@ export function ShiftBookingsScreen({ navigation }: NativeStackScreenProps<Shift
               <AppText variant="titleMd" style={styles.grow}>
                 {formatRange(booking.startMinutes, booking.endMinutes)} · {room?.code}
               </AppText>
-              <PillBadge label={BOOKING_STATUS_LABEL[booking.status]} />
+              <View style={styles.badges}>
+                {pendingBookingIds.has(booking.id) ? <PillBadge label="Chờ đồng bộ" /> : null}
+                <PillBadge label={BOOKING_STATUS_LABEL[booking.status]} />
+              </View>
             </View>
             <AppText variant="bodySm" color="muted">
               {room?.name} · {student?.name ?? 'Tài khoản đã xoá'}
@@ -113,6 +119,7 @@ const styles = themed(() => ({
   separator: { height: 1, backgroundColor: colors.hairlineSoft },
   row: { gap: spacing.xs, paddingVertical: spacing.base },
   rowHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  badges: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, marginTop: spacing.sm },
   grow: { flex: 1 },
 }));

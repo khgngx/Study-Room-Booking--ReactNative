@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
-import { useWindowDimensions, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useCanAct } from '../hooks/usePresence';
+import { selectConflictMutations, selectPendingBookingIds, useSyncStore } from '../store/useSyncStore';
 import { themed } from '../theme/themed';
 import { colors, spacing, WIDE_LAYOUT_WIDTH } from '../theme/tokens';
 import { AppText } from './AppText';
@@ -63,6 +64,10 @@ const styles = themed(() => ({
     paddingHorizontal: spacing.lg,
     backgroundColor: colors.surfaceSoft,
   },
+  conflictBanner: {
+    backgroundColor: colors.primarySoft,
+  },
+  bannerAction: { paddingVertical: spacing.xs, paddingHorizontal: spacing.sm },
   headerText: { flex: 1 },
   // On a wide header this group takes the same share as the title, which is what centres the controls between them.
   headerActions: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: spacing.sm },
@@ -109,8 +114,55 @@ export function Screen({ title, subtitle, action, headerAction, nested = false, 
         </View>
       ) : null}
       {canAct ? null : <ReadOnlyBanner />}
+      <SyncStatusBanner />
       {children}
     </View>
+  );
+}
+
+function SyncStatusBanner() {
+  const isOnline = useSyncStore((state) => state.isOnline);
+  const mutations = useSyncStore((state) => state.mutations);
+  const dismissConflict = useSyncStore((state) => state.dismissConflict);
+  const pendingCount = selectPendingBookingIds(mutations).length;
+  const conflicts = selectConflictMutations(mutations);
+
+  return (
+    <>
+      {!isOnline ? (
+        <View style={styles.banner} accessibilityRole="alert">
+          <Ionicons name="cloud-offline-outline" size={16} color={colors.ink} />
+          <AppText variant="captionSm" style={styles.headerText}>
+            Ngoại tuyến: thao tác của bạn sẽ tự đồng bộ khi có mạng.
+          </AppText>
+        </View>
+      ) : pendingCount > 0 ? (
+        <View style={styles.banner} accessibilityRole="alert">
+          <Ionicons name="sync-outline" size={16} color={colors.ink} />
+          <AppText variant="captionSm" style={styles.headerText}>
+            Chờ đồng bộ
+          </AppText>
+        </View>
+      ) : null}
+      {conflicts.map((conflict) => (
+        <View key={conflict.id} style={[styles.banner, styles.conflictBanner]} accessibilityRole="alert">
+          <Ionicons name="warning-outline" size={16} color={colors.error} />
+          <AppText variant="captionSm" color="error" style={styles.headerText}>
+            Đặt phòng ngoại tuyến bị từ chối vì khung giờ đã có người đặt.
+          </AppText>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Đóng"
+            onPress={() => void dismissConflict(conflict.id)}
+            style={styles.bannerAction}
+          >
+            <AppText variant="caption" color="error">
+              Đóng
+            </AppText>
+          </Pressable>
+        </View>
+      ))}
+    </>
   );
 }
 

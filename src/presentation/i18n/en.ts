@@ -73,6 +73,9 @@ export const EXACT: Record<string, string> = {
     'You are Inactive, so you can only view. Change your status at the top right to continue.',
   'Không hoạt động: bạn chỉ xem được. Đổi trạng thái để dùng tiếp.': 'Inactive: view only. Change your status to keep going.',
   'Trạng thái của bạn': 'Your status',
+  'Chờ đồng bộ': 'Pending sync',
+  'Ngoại tuyến: thao tác của bạn sẽ tự đồng bộ khi có mạng.': 'Offline: your changes will sync automatically once connected.',
+  'Đặt phòng ngoại tuyến bị từ chối vì khung giờ đã có người đặt.': 'Offline booking was rejected because the slot is already taken.',
 
   // Staff actions and maintenance
   'Không tìm thấy lượt đặt phòng này.': 'This booking could not be found.',

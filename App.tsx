@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { startRealtimeSync } from './src/di/container';
+import { startConnectivitySync, startRealtimeSync } from './src/di/container';
 import { PhoneFrame } from './src/presentation/components/PhoneFrame';
 import { useResolvedTheme } from './src/presentation/hooks/useResolvedTheme';
 import { useStoresHydrated } from './src/presentation/hooks/useStoresHydrated';
@@ -48,6 +48,7 @@ export default function App() {
   }, []);
 
   useEffect(hideFrameScrollbars, []);
+  useEffect(startConnectivitySync, []);
 
   // Browser-drawn parts (scrollbars, form controls) follow the theme too.
   useEffect(() => {
