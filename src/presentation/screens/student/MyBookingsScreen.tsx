@@ -8,11 +8,13 @@ import { BOOKING_STATUS_LABEL, formatLocation } from '../../components/labels';
 import { EmptyState, Screen, screenStyles } from '../../components/Layout';
 import { QRPassModal } from '../../components/QRPassModal';
 import { PillBadge } from '../../components/StatusBadge';
+import { bookingToIcs } from '../../../domain/exportIcs';
 import { dateFromKey, formatDateKey, formatRange } from '../../../domain/time';
 import type { Booking } from '../../../domain/types';
 import { useNow } from '../../hooks/useNow';
 import { useCanAct } from '../../hooks/usePresence';
-import { confirmDestructive } from '../../../services/dialog';
+import { confirmDestructive, showMessage } from '../../../services/dialog';
+import { exportIcsFile } from '../../../services/exportFile';
 import { useBookingStore } from '../../store/useBookingStore';
 import { useRoomStore } from '../../store/useRoomStore';
 import { selectPendingBookingIds, useSyncStore } from '../../store/useSyncStore';
@@ -58,6 +60,15 @@ export function MyBookingsScreen() {
       cancelLabel: 'Giữ lại',
       onConfirm: () => void cancelBooking(booking.id),
     });
+  };
+
+  const addToCalendar = async (booking: Booking) => {
+    const room = rooms.find((candidate) => candidate.id === booking.roomId);
+    const ics = bookingToIcs(booking, room);
+    const outcome = await exportIcsFile(`vku-${room?.code ?? booking.code}-${booking.dateKey}.ics`, ics);
+    if (outcome === 'unavailable') {
+      showMessage('Không thể xuất lịch', 'Thiết bị không hỗ trợ chia sẻ tệp lịch.');
+    }
   };
 
   return (
@@ -111,9 +122,15 @@ export function MyBookingsScreen() {
                   {formatLocation(room)}
                 </AppText>
               ) : null}
+              {item.groupMembers && item.groupMembers.length > 0 ? (
+                <AppText variant="captionSm" color="muted">
+                  Nhóm: {item.groupMembers.join(', ')}
+                </AppText>
+              ) : null}
               {tab === 'upcoming' ? (
                 <View style={styles.actions}>
                   <Button label="Xem mã QR" variant="secondary" onPress={() => setPass(item)} style={styles.grow} />
+                  <Button label="Xuất .ics" variant="tertiary" onPress={() => void addToCalendar(item)} />
                   {item.status === 'confirmed' ? (
                     <Button label="Huỷ" variant="tertiary" onPress={() => confirmCancel(item)} disabled={!canAct} />
                   ) : null}

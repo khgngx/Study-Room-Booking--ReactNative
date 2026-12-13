@@ -2,12 +2,14 @@ import { Ionicons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Image } from 'expo-image';
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
+import { Chip } from '../../components/Chip';
 import { CalendarButton, DateNavigator } from '../../components/DateNavigator';
+import { TextField } from '../../components/TextField';
 import { PresencePill } from '../../components/PresencePill';
 import { CustomTimeSheet } from '../../components/CustomTimeSheet';
 import { DaySchedule, scheduleOffset, type ScheduleBooking } from '../../components/DaySchedule';
@@ -31,6 +33,7 @@ import {
   type MinuteRange,
   type SlotAvailability,
 } from '../../../domain/conflict';
+import { normalizeGroupMembers } from '../../../domain/recurrence';
 import { toggleSelection } from '../../../domain/selection';
 import { generateSlots } from '../../../domain/slots';
 import { dateFromKey, formatDateKey, formatDuration, formatMinutes, formatRange, minutesOfDay, nextDateKeys } from '../../../domain/time';
@@ -40,9 +43,10 @@ import { useNow } from '../../hooks/useNow';
 import { useCanAct } from '../../hooks/usePresence';
 import type { ExploreStackParams } from '../../navigation/types';
 import { confirmDestructive, showMessage } from '../../../services/dialog';
-import { resolveImage } from '../../../services/images';
+import { pickImage, resolveImage } from '../../../services/images';
 import { useAccountStore } from '../../store/useAccountStore';
 import { useBookingStore, type CreateBookingResult } from '../../store/useBookingStore';
+import { useMaintenanceReportStore } from '../../store/useMaintenanceReportStore';
 import { usePolicyStore } from '../../store/usePolicyStore';
 import { useRoomStore } from '../../store/useRoomStore';
 import { useWaitlistStore } from '../../store/useWaitlistStore';
@@ -96,7 +100,9 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
   const bookings = useBookingStore((state) => state.bookings);
   const userId = useBookingStore((state) => state.session?.userId);
   const createBooking = useBookingStore((state) => state.createBooking);
+  const createRecurringBooking = useBookingStore((state) => state.createRecurringBooking);
   const cancelBooking = useBookingStore((state) => state.cancelBooking);
+  const submitReport = useMaintenanceReportStore((state) => state.submitReport);
   const users = useAccountStore((state) => state.users);
   const policy = usePolicyStore((state) => state.policy);
   const waitlistEntries = useWaitlistStore((state) => state.entries);
@@ -115,6 +121,11 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
   const [customizing, setCustomizing] = useState<{ range: MinuteRange; replaces: MinuteRange | null } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [pass, setPass] = useState<Booking | null>(null);
+  const [repeatWeeks, setRepeatWeeks] = useState<1 | 2>(1);
+  const [groupInput, setGroupInput] = useState('');
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportText, setReportText] = useState('');
+  const [reportPhoto, setReportPhoto] = useState<string | undefined>();
   const scrollRef = useRef<ScrollView>(null);
   // Where the schedule sits inside the scroll content: its section, then its place in that section.
   const scheduleTop = useRef({ section: 0, schedule: 0 });
@@ -287,22 +298,62 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
     setSubmitting(true);
     const booked: Booking[] = [];
     const failures: string[] = [];
+    const groupMembers = normalizeGroupMembers(groupInput);
     // One at a time: each booking is checked against the ones just made.
     for (const slot of activeSelections) {
-      const result = await createBooking({ roomId: room.id, dateKey, slot });
-      if (result.ok) booked.push(result.booking);
-      else failures.push(`${formatRange(slot.startMinutes, slot.endMinutes)}: ${failureMessage(result.reason, policy)}`);
+      if (repeatWeeks > 1) {
+        const series = await createRecurringBooking({
+          roomId: room.id,
+          startDateKey: dateKey,
+          slot,
+          weeks: repeatWeeks,
+          groupMembers,
+        });
+        booked.push(...series.created);
+        for (const skip of series.skipped) {
+          failures.push(`${formatDateKey(skip.dateKey)} ${formatRange(slot.startMinutes, slot.endMinutes)}: ${failureMessage(skip.reason, policy)}`);
+        }
+      } else {
+        const result = await createBooking({ roomId: room.id, dateKey, slot, groupMembers });
+        if (result.ok) booked.push(result.booking);
+        else failures.push(`${formatRange(slot.startMinutes, slot.endMinutes)}: ${failureMessage(result.reason, policy)}`);
+      }
     }
     setSubmitting(false);
     setSelections([]);
+    setGroupInput('');
+    setRepeatWeeks(1);
     if (failures.length > 0) {
-      const title = booked.length > 0 ? `Đã đặt ${booked.length}/${activeSelections.length} ca` : 'Chưa đặt được phòng';
+      const title = booked.length > 0 ? `Đã đặt ${booked.length} ca` : 'Chưa đặt được phòng';
       showMessage(title, failures.join('\n'));
     } else if (booked.length === 1) {
       setPass(booked[0]);
     } else {
       showMessage(`Đã đặt ${booked.length} ca`, 'Mỗi ca có một mã QR riêng. Mở tab Lịch của tôi để lấy mã khi check-in.');
     }
+  };
+
+  const attachReportPhoto = async () => {
+    const uri = await pickImage('room');
+    if (uri) setReportPhoto(uri);
+  };
+
+  const sendReport = async () => {
+    if (!room) return;
+    const result = await submitReport({
+      userId: userId ?? null,
+      roomId: room.id,
+      description: reportText,
+      photoUrl: reportPhoto,
+    });
+    if (!result.ok) {
+      showMessage('Chưa gửi được báo hỏng', 'Vui lòng mô tả sự cố ít nhất 3 ký tự.');
+      return;
+    }
+    setReportOpen(false);
+    setReportText('');
+    setReportPhoto(undefined);
+    showMessage('Đã gửi báo hỏng', 'Nhân viên phụ trách toà nhà sẽ kiểm tra phòng sớm.');
   };
 
   return (
@@ -338,6 +389,12 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
             ))}
           </View>
           {room.description ? <AppText color="body">{room.description}</AppText> : null}
+          <Button
+            label="Báo hỏng thiết bị"
+            variant="secondary"
+            disabled={!canAct}
+            onPress={() => setReportOpen(true)}
+          />
         </View>
 
         {room.underMaintenance ? (
@@ -392,6 +449,21 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
             <AppText variant="captionSm" color="muted">
               Mỗi ngày bạn được đặt tối đa {policy.maxBookingsPerDay} ca, mỗi ca không quá {formatDuration(policy.slotMinutes)}.
             </AppText>
+            <View style={styles.waitlistBox}>
+              <AppText variant="titleSm" accessibilityRole="header">
+                Tuỳ chọn nhóm & lặp hàng tuần
+              </AppText>
+              <View style={styles.repeatRow}>
+                <Chip label="Một lần" selected={repeatWeeks === 1} onPress={() => setRepeatWeeks(1)} />
+                <Chip label="Lặp 2 tuần" selected={repeatWeeks === 2} onPress={() => setRepeatWeeks(2)} />
+              </View>
+              <TextField
+                label="Thành viên nhóm (tuỳ chọn)"
+                value={groupInput}
+                onChangeText={setGroupInput}
+                placeholder="23IT002, 23IT003"
+              />
+            </View>
             {bookedSlotsByOthers.length > 0 ? (
               <View style={styles.waitlistBox}>
                 <AppText variant="titleSm" accessibilityRole="header">
@@ -467,6 +539,25 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
         onClose={() => setCustomizing(null)}
       />
       <QRPassModal booking={pass} room={room} onClose={() => setPass(null)} />
+      <Modal visible={reportOpen} transparent animationType="slide" onRequestClose={() => setReportOpen(false)}>
+        <Pressable accessibilityLabel="Đóng" style={styles.reportScrim} onPress={() => setReportOpen(false)} />
+        <View style={[styles.reportSheet, { paddingBottom: insets.bottom + spacing.lg }]}>
+          <AppText variant="displaySm" accessibilityRole="header">
+            Báo hỏng thiết bị
+          </AppText>
+          <TextField
+            label="Mô tả sự cố"
+            value={reportText}
+            onChangeText={setReportText}
+            placeholder="Máy chiếu không lên, điều hoà yếu…"
+            multiline
+          />
+          <View style={styles.repeatRow}>
+            <Button label={reportPhoto ? 'Đổi ảnh sự cố' : 'Đính kèm ảnh'} variant="secondary" onPress={() => void attachReportPhoto()} style={styles.grow} />
+            <Button label="Gửi báo hỏng" onPress={() => void sendReport()} style={styles.grow} />
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -556,5 +647,18 @@ const styles = themed(() => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
+  },
+  repeatRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+  },
+  reportScrim: { flex: 1, backgroundColor: colors.scrim },
+  reportSheet: {
+    gap: spacing.base,
+    padding: spacing.lg,
+    borderTopLeftRadius: radius.xl,
+    borderTopRightRadius: radius.xl,
+    backgroundColor: colors.surfaceContainerLow,
   },
 }));

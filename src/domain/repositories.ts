@@ -1,5 +1,5 @@
 import type { OutboxMutation } from './outbox';
-import type { Booking, Policy, Room, User, WaitlistEntry } from './types';
+import type { Booking, MaintenanceReport, Policy, Room, User, WaitlistEntry } from './types';
 
 export interface BookingSession {
   userId: string;
@@ -87,4 +87,10 @@ export interface WaitlistRepository {
   getAll(): Promise<WaitlistEntry[]>;
   add(entry: WaitlistEntry): Promise<void>;
   update(id: string, changes: Partial<WaitlistEntry>): Promise<WaitlistEntry | undefined>;
+}
+
+export interface MaintenanceReportRepository {
+  getAll(): Promise<MaintenanceReport[]>;
+  add(report: MaintenanceReport): Promise<void>;
+  update(id: string, changes: Partial<MaintenanceReport>): Promise<MaintenanceReport | undefined>;
 }

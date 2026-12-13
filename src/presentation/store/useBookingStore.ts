@@ -1,6 +1,10 @@
 import { create } from 'zustand';
 
-import type { CreateBookingResult, StaffActionResult } from '../../application/useCases';
+import type {
+  CreateBookingResult,
+  CreateRecurringBookingResult,
+  StaffActionResult,
+} from '../../application/useCases';
 import { authService, repositories, useCases } from '../../di/container';
 import type { MinuteRange } from '../../domain/conflict';
 import type { BookingSession } from '../../domain/repositories';
@@ -15,7 +19,19 @@ interface BookingState {
   signOut: () => void;
   changePresence: (presence: Presence) => Promise<void>;
   /** `slot` is a generated slot or a custom time; both go through the same checks. */
-  createBooking: (input: { roomId: string; dateKey: string; slot: MinuteRange }) => Promise<CreateBookingResult>;
+  createBooking: (input: {
+    roomId: string;
+    dateKey: string;
+    slot: MinuteRange;
+    groupMembers?: string[];
+  }) => Promise<CreateBookingResult>;
+  createRecurringBooking: (input: {
+    roomId: string;
+    startDateKey: string;
+    slot: MinuteRange;
+    weeks: number;
+    groupMembers?: string[];
+  }) => Promise<CreateRecurringBookingResult>;
   cancelBooking: (bookingId: string) => Promise<void>;
   checkIn: (bookingId: string) => Promise<StaffActionResult>;
   markNoShow: (bookingId: string) => Promise<StaffActionResult>;
@@ -41,8 +57,24 @@ export const useBookingStore = create<BookingState>()((_, get) => ({
   changePresence: (presence) =>
     useCases.changePresence.execute({ userId: get().session?.userId ?? null, presence }),
 
-  createBooking: ({ roomId, dateKey, slot }) =>
-    useCases.createBooking.execute({ userId: get().session?.userId ?? null, roomId, dateKey, slot }),
+  createBooking: ({ roomId, dateKey, slot, groupMembers }) =>
+    useCases.createBooking.execute({
+      userId: get().session?.userId ?? null,
+      roomId,
+      dateKey,
+      slot,
+      groupMembers,
+    }),
+
+  createRecurringBooking: ({ roomId, startDateKey, slot, weeks, groupMembers }) =>
+    useCases.createRecurringBooking.execute({
+      userId: get().session?.userId ?? null,
+      roomId,
+      startDateKey,
+      slot,
+      weeks,
+      groupMembers,
+    }),
 
   cancelBooking: async (bookingId) => {
     await useCases.cancelBooking.execute({ userId: get().session?.userId ?? null, bookingId });

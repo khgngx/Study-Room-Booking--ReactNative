@@ -21,6 +21,7 @@ import type { RoomAdminStackParams } from '../../navigation/types';
 import { showMessage } from '../../../services/dialog';
 import { resolveImage } from '../../../services/images';
 import { useBookingStore } from '../../store/useBookingStore';
+import { useMaintenanceReportStore } from '../../store/useMaintenanceReportStore';
 import { useRoomStore } from '../../store/useRoomStore';
 import { themed } from '../../theme/themed';
 import { colors, radius, spacing } from '../../theme/tokens';
@@ -34,6 +35,7 @@ export function ManageRoomsScreen({ navigation }: NativeStackScreenProps<RoomAdm
   const rooms = useRoomStore((state) => state.rooms);
   const setMaintenance = useRoomStore((state) => state.setMaintenance);
   const bookings = useBookingStore((state) => state.bookings);
+  const reports = useMaintenanceReportStore((state) => state.reports);
   const now = useNow();
   const active = useCanAct();
 
@@ -67,7 +69,7 @@ export function ManageRoomsScreen({ navigation }: NativeStackScreenProps<RoomAdm
       <FlashList
         data={sorted}
         keyExtractor={(room) => room.id}
-        extraData={{ bookings, active, user, now }}
+        extraData={{ bookings, reports, active, user, now }}
         contentContainerStyle={screenStyles.content}
         ItemSeparatorComponent={RoomSeparator}
         ListHeaderComponent={canToggle ? <ToggleLegend /> : null}
@@ -95,6 +97,9 @@ export function ManageRoomsScreen({ navigation }: NativeStackScreenProps<RoomAdm
                   <AppText variant="bodySm" color="muted" numberOfLines={1}>
                     {ROOM_STATUS_LABEL[getRoomStatus(room, bookings, now)]}
                     {room.maintenanceNote ? ` · ${room.maintenanceNote}` : ''}
+                    {reports.filter((r) => r.roomId === room.id && r.status === 'open').length > 0
+                      ? ` · ${reports.filter((r) => r.roomId === room.id && r.status === 'open').length} báo hỏng`
+                      : ''}
                   </AppText>
                 </View>
                 {canEdit ? <Ionicons name="chevron-forward" size={18} color={colors.mutedSoft} /> : null}

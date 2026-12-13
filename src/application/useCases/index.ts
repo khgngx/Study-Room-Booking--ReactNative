@@ -24,6 +24,18 @@ export {
   type CreateBookingInput,
 } from './createBooking';
 export {
+  CreateRecurringBookingUseCase,
+  type CreateRecurringBookingInput,
+  type CreateRecurringBookingResult,
+} from './createRecurringBooking';
+export {
+  ResolveMaintenanceReportUseCase,
+  SubmitMaintenanceReportUseCase,
+  type MaintenanceReportDeps,
+  type ResolveReportResult,
+  type SubmitReportResult,
+} from './maintenanceReport';
+export {
   MarkNoShowUseCase,
   MarkNoShowUseCase as MarkNoShow,
   type MarkNoShowDeps,
