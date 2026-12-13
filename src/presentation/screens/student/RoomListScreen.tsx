@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { FlashList, type ListRenderItem } from '@shopify/flash-list';
 import { useCallback, useDeferredValue, useMemo, useState } from 'react';
-import { FlatList, Pressable, ScrollView, View, type ListRenderItem } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
@@ -9,7 +10,7 @@ import { Chip } from '../../components/Chip';
 import { CalendarButton, DateNavigator } from '../../components/DateNavigator';
 import { GREETING, ROOM_TYPE_LABEL } from '../../components/labels';
 import { EmptyState, Screen } from '../../components/Layout';
-import { ROOM_CARD_ROW_HEIGHT, ROOM_CARD_TIMELINE_INSET, RoomCard } from '../../components/RoomCard';
+import { ROOM_CARD_TIMELINE_INSET, RoomCard } from '../../components/RoomCard';
 import { getRoomDayStatus, type RoomDayStatus } from '../../components/roomDayStatus';
 import { RoomFilterSheet } from '../../components/RoomFilterSheet';
 import { TimelineAxis } from '../../components/RoomTimeline';
@@ -96,10 +97,6 @@ export function RoomListScreen({ navigation }: NativeStackScreenProps<ExploreSta
     },
     [rowByRoom, range, nowMinutes, openRoom],
   );
-  const getItemLayout = useCallback(
-    (_: unknown, index: number) => ({ length: ROOM_CARD_ROW_HEIGHT, offset: LIST_TOP_PADDING + ROOM_CARD_ROW_HEIGHT * index, index }),
-    [],
-  );
 
   const closeSearch = () => {
     setSearchOpen(false);
@@ -167,15 +164,11 @@ export function RoomListScreen({ navigation }: NativeStackScreenProps<ExploreSta
         <TimelineAxis range={range} />
       </View>
 
-      <FlatList
+      <FlashList
         data={visibleRooms}
         keyExtractor={(room) => room.id}
         renderItem={renderItem}
-        getItemLayout={getItemLayout}
-        initialNumToRender={6}
-        maxToRenderPerBatch={6}
-        windowSize={7}
-        removeClippedSubviews
+        extraData={rowByRoom}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         contentContainerStyle={styles.list}
