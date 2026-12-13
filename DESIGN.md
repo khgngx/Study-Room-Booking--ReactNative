@@ -1,4 +1,70 @@
 ---
+version: 2.0-material3
+name: VKU-Material-3-Design-System
+description: Material 3 (M3) design system for VKU Study Room Booking (Phase 4). Keeps our lightweight custom React Native components and maps `src/presentation/theme/tokens.ts` directly to M3 color roles (Primary/Secondary/Tertiary tonal containers, Surface Container hierarchy, Outline/OutlineVariant, Error/ErrorContainer) in both light and dark modes, with 48dp minimum touch targets (WCAG AA/AAA) and UI-thread Reanimated spring micro-interactions.
+
+material3_decisions:
+  strategy: Map `src/presentation/theme/tokens.ts` to M3 color roles, shape scale, and typography while retaining custom components (avoids heavy third-party theming overhead while staying 100% token-driven).
+  light_roles:
+    primary: "#ba1a20"
+    onPrimary: "#ffffff"
+    primaryContainer: "#ffdad6"
+    onPrimaryContainer: "#410002"
+    secondary: "#006a63"
+    secondaryContainer: "#cbe9e4"
+    onSecondaryContainer: "#00201e"
+    tertiary: "#9c4100"
+    tertiaryContainer: "#ffdbca"
+    onTertiaryContainer: "#331200"
+    surface: "#fdf8f8"
+    surfaceContainerLow: "#f6f1f1"
+    surfaceContainer: "#efe9e9"
+    surfaceContainerHigh: "#e8e1e1"
+    onSurface: "#201a1a"
+    onSurfaceVariant: "#534342"
+    outline: "#857371"
+    outlineVariant: "#d8c2c0"
+    error: "#b3261e"
+    errorContainer: "#f9dedc"
+    onErrorContainer: "#410e0b"
+  dark_roles:
+    primary: "#ffb4ab"
+    onPrimary: "#690005"
+    primaryContainer: "#93000a"
+    onPrimaryContainer: "#ffdad6"
+    secondary: "#4fdad0"
+    secondaryContainer: "#004f4a"
+    onSecondaryContainer: "#9ef2ea"
+    tertiary: "#ffb68e"
+    tertiaryContainer: "#753403"
+    onTertiaryContainer: "#ffdbca"
+    surface: "#141214"
+    surfaceContainerLow: "#1d1b1d"
+    surfaceContainer: "#221f22"
+    surfaceContainerHigh: "#2c292c"
+    onSurface: "#ece0df"
+    onSurfaceVariant: "#d7c1c0"
+    outline: "#a08c8b"
+    outlineVariant: "#534342"
+    error: "#f2b8b5"
+    errorContainer: "#8c1d18"
+    onErrorContainer: "#f9dedc"
+  shape_scale:
+    extraSmall: 4
+    small: 8
+    medium: 12
+    large: 16
+    extraLarge: 28
+    full: 9999
+  accessibility:
+    min_touch_target_dp: 48
+    contrast_floor: "WCAG 2.1 AA (>= 4.5:1 verified automatically in themed.test.ts)"
+  motion:
+    engine: "react-native-reanimated (UI-thread spring press scale on buttons, chips and cards)"
+---
+
+<!-- Original Phase 0-3 Airbnb design reference preserved below for historical comparison -->
+---
 version: alpha
 name: Airbnb-design-analysis
 description: A warm, generous consumer marketplace anchored on a clean white canvas and Airbnb Rausch (#ff385c), the single brand voltage that carries every primary CTA, search-button orb, and rating dot. Type runs Airbnb Cereal VF at modest weights — display sits at 22–28px in weight 500/600 rather than the heavy 700+ that fintech and enterprise systems use; the brand trusts photography and generous whitespace over typographic muscle. Three product entries (Homes, Experiences, Services) sit in the top nav with hand-illustrated 32-icon glyphs and "NEW" badges, signaling a marketplace expansion rather than a feature dump. Pill-shaped search bars (`{rounded.full}`), softly rounded property cards (`{rounded.lg}` ~14px), and 32px button radii read as friendly and human — there is no hard corner anywhere except the body grid.

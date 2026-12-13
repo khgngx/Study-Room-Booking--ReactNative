@@ -22,7 +22,8 @@ export function TextField({ label, error, style, onFocus, onBlur, ...rest }: Tex
         {...rest}
         placeholder={rest.placeholder === undefined ? undefined : translate(rest.placeholder)}
         accessibilityLabel={translate(label)}
-        placeholderTextColor={colors.muted}
+        accessibilityHint={error ? translate(error) : undefined}
+        placeholderTextColor={colors.onSurfaceVariant}
         onFocus={(event) => {
           setFocused(true);
           onFocus?.(event);
@@ -52,11 +53,11 @@ const styles = themed(() => ({
     paddingHorizontal: spacing.md,
     borderRadius: radius.sm,
     borderWidth: 1,
-    borderColor: colors.hairline,
-    backgroundColor: colors.canvas,
-    color: colors.ink,
+    borderColor: colors.outline,
+    backgroundColor: colors.surfaceContainerLowest,
+    color: colors.onSurface,
   },
   // Padding shrinks by the extra border pixel so the text does not shift on focus.
-  focused: { borderWidth: 2, borderColor: colors.ink, paddingHorizontal: spacing.md - 1 },
+  focused: { borderWidth: 2, borderColor: colors.primary, paddingHorizontal: spacing.md - 1 },
   invalid: { borderColor: colors.error },
 }));

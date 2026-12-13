@@ -31,6 +31,14 @@ describe('theme', () => {
         }
       }
       expect(contrast(colors.onDark, colors.ink)).toBeGreaterThanOrEqual(4.5);
+      // Material 3 tonal container & button pairs must also meet WCAG AA (>= 4.5).
+      expect(contrast(colors.onPrimary, colors.primary)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(colors.onPrimaryContainer, colors.primaryContainer)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(colors.onSecondaryContainer, colors.secondaryContainer)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(colors.onTertiaryContainer, colors.tertiaryContainer)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(colors.onErrorContainer, colors.errorContainer)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(colors.onSurface, colors.surfaceContainer)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(colors.onSurfaceVariant, colors.surfaceContainerLow)).toBeGreaterThanOrEqual(4.5);
     }
   });
 
