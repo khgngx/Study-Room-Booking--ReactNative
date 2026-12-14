@@ -223,7 +223,7 @@ export function subscribeRepositoriesHydration(listener: () => void): () => void
 }
 
 export async function rehydrateRepositories(): Promise<void> {
-  await Promise.all([
+  await Promise.allSettled([
     outboxRepositoryInstance.rehydrate(),
     ...managedRepositories.map((repo) => repo.rehydrate()),
   ]);
@@ -267,6 +267,8 @@ export function startConnectivitySync(): () => void {
 }
 
 if (isSupabaseBackend) {
+  // Kick off initial hydration immediately so App.tsx never stalls waiting for auth events.
+  void rehydrateRepositories();
   authService.onAuthStateChange((userId) => {
     void bookingRepository.setSession(userId ? { userId } : null);
     void rehydrateRepositories();

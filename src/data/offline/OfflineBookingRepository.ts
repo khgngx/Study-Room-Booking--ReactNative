@@ -14,6 +14,19 @@ import type { LocalOutboxRepository } from './LocalOutboxRepository';
 import type { LocalDatabase } from './types';
 
 const CACHE_KEY_BOOKINGS = 'bookings:snapshot';
+const REMOTE_REHYDRATE_TIMEOUT_MS = 4_000;
+
+function withTimeout(promise: Promise<void>, ms: number): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return Promise.race([
+    promise,
+    new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, ms);
+    }),
+  ]).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
+}
 
 function upsertBooking(bookings: Booking[], incoming: Booking): Booking[] {
   const index = bookings.findIndex((item) => item.id === incoming.id);
@@ -107,7 +120,7 @@ export class OfflineBookingRepository implements ManagedBookingRepository {
       const online = await this.connectivity.isOnline();
       if (online) {
         try {
-          await this.remote.rehydrate();
+          await withTimeout(this.remote.rehydrate(), REMOTE_REHYDRATE_TIMEOUT_MS);
           await this.applyRemoteSnapshot(this.remote.getSnapshot());
         } catch {
           // Stay on local SQLite cache when network fails mid-hydration.
