@@ -51,6 +51,7 @@ const FAILURE_TEXT: Record<Exclude<AssistantResult, { ok: true }>['reason'], str
   forbidden: 'Chỉ tài khoản sinh viên mới dùng được trợ lý đặt phòng.',
   voice_unavailable: 'Nhận giọng nói cần máy chủ AI. Hãy gõ yêu cầu thay vì nói.',
   transcription_failed: 'Không nhận được giọng nói. Hãy thử nói lại hoặc gõ yêu cầu.',
+  no_speech: 'Không nghe thấy tiếng nói. Hãy kiểm tra micro rồi nói lại.',
 };
 
 type Pending = { kind: 'book'; suggestion: RoomSuggestion } | { kind: 'cancel'; booking: Booking };
