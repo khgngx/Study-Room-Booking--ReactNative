@@ -79,3 +79,17 @@ jest.mock('expo-audio', () => ({
     uri: null,
   })),
 }));
+
+// expo-notifications SDK 58 registers a native EventEmitter subscription inside setNotificationHandler
+// whose auto-mock under jest-expo lacks `.remove()`.
+jest.mock('expo-notifications', () => ({
+  AndroidImportance: { UNKNOWN: 0, UNSPECIFIED: 1, NONE: 2, MIN: 3, LOW: 4, DEFAULT: 5, HIGH: 6, MAX: 7 },
+  SchedulableTriggerInputTypes: { DATE: 'date', TIME_INTERVAL: 'timeInterval' },
+  setNotificationHandler: jest.fn(),
+  setNotificationChannelAsync: jest.fn(async () => null),
+  getPermissionsAsync: jest.fn(async () => ({ granted: false, canAskAgain: true })),
+  requestPermissionsAsync: jest.fn(async () => ({ granted: false, canAskAgain: true })),
+  scheduleNotificationAsync: jest.fn(async () => 'notif-mock'),
+  cancelScheduledNotificationAsync: jest.fn(async () => undefined),
+  getExpoPushTokenAsync: jest.fn(async () => ({ data: 'ExponentPushToken[mock]' })),
+}));
