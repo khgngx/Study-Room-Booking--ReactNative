@@ -43,7 +43,16 @@
         }
       ],
       "expo-sqlite",
-      "@sentry/react-native"
+      "@sentry/react-native",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Ứng dụng dùng micro để bạn đặt phòng bằng giọng nói.",
+          "enableBackgroundRecording": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      "expo-asset"
     ]
   }
 }

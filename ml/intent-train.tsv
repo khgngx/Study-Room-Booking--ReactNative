@@ -1,0 +1,1701 @@
+text	intent
+ban la ai	other
+huy het lich thu 2	cancel_booking
+tuần sau còn chỗ nào trống không?	find_room
+học phí bao nhiêu!	other
+còn phòng ở toà B nào trống không	find_room
+lịch đặt sáng thứ 3 của em thế nào	view_bookings
+mấy giờ rồi ạ	other
+rút lại lịch đặt cuối tuần	cancel_booking
+may gio roi!	other
+my schedule this afternoon nhé	view_bookings
+huỷ hết lịch cuối tuần ạ	cancel_booking
+hom nay troi dep qua ạ	other
+huỷ hết lịch!	cancel_booking
+gợi ý phòng ở toà B	find_room
+nhom minh ban roi, huy phong ngay kia	cancel_booking
+huỷ phòng yên tĩnh 15:00?	cancel_booking
+huỷ lịch phòng có bảng trắng tuần sau nha	cancel_booking
+cần đặt phòng ở toà B cho 8 thành viên để thuyết trình thử thứ năm	book_room
+lịch học nhóm của mình sáng thứ 3	view_bookings
+book a room in building B for 8 students on tuesday around noon	book_room
+minh khong dung phong hoi thao ngay mai nua	cancel_booking
+doi mat khau the nao	other
+thank you!	other
+Em muốn mượn phòng nhỏ tối nay cho em ạ	book_room
+giữ phòng có bảng trắng tuần sau 9h30 được không	book_room
+phong nao phu hop cho nhom minh!	find_room
+huỷ hết lịch thứ 2 tuần sau nhé	cancel_booking
+Show available rooms this friday	find_room
+please cancel the reservation on tuesday	cancel_booking
+danh sách lịch đặt của mình nhé	view_bookings
+cho xem lịch đã đặt?	view_bookings
+huỷ booking phòng có điều hoà với ạ	cancel_booking
+đổi mật khẩu thế nào	other
+em đặt phòng nào thứ 2 tuần sau nhỉ	view_bookings
+nice	other
+remove my booking for a room with a projector	cancel_booking
+đổi ngôn ngữ!	other
+Các phòng mình đặt tối nay	view_bookings
+đăng xuất!	other
+cho xem lich da dat nhé	view_bookings
+ok cool	other
+em muốn mượn phòng chủ nhật dùm mình	book_room
+Hay quá	other
+không cần phòng tự học thứ 2 nữa, huỷ nhé	cancel_booking
+huỷ giúp em lịch	cancel_booking
+cần đặt phòng C-102 cho 3 người thứ năm ạ	book_room
+Lịch học nhóm của mình	view_bookings
+hủy đặt phòng cho em?	cancel_booking
+cảm ơn nhiều nhé	other
+có chỗ nào để họp câu lạc bộ không	find_room
+cho 10 người mượn phòng tự học khoảng 14h	book_room
+Phòng có máy chiếu nào đang trống	find_room
+xem phòng toà V còn trống từ 9h-11h mai	find_room
+ngày kia mình có lịch phòng nào không	view_bookings
+Lịch học nhóm của mình trưa nay	view_bookings
+please reserve a room with a projector for a group of 6	book_room
+cần đặt phòng nhỏ cho hai đứa để ôn thi hôm nay ạ	book_room
+do i have any bookings nhé	view_bookings
+đặt luôn phòng tự học lúc 3h chiều hôm nay	book_room
+app này dùng sao	other
+con cho ngoi nao trong thu bay khong	find_room
+lịch đặt thứ năm của em thế nào ạ	view_bookings
+bỏ giữ chỗ phòng có bảng trắng thứ bảy nhé	cancel_booking
+lịch của tôi thứ bảy	view_bookings
+any free rooms tonight	find_room
+lay phong co dieu hoa 9h30 cho minh	book_room
+còn phòng rộng nào trống ngày mai không	find_room
+Xin chào	other
+toà nào còn phòng A-203 trống	find_room
+chào bạn.	other
+huỷ phòng lab 15/12 khoảng 14h?	cancel_booking
+lịch học nhóm của mình mai	view_bookings
+các phòng mình đặt chiều mai	view_bookings
+xem phong may con trong tu 9h-11h cuoi tuan	find_room
+nhóm mình bận rồi, huỷ phòng 20/12 ạ	cancel_booking
+em đặt phòng nào thứ 4 nhỉ	view_bookings
+lịch đặt hôm nay của em thế nào	view_bookings
+mình có booking nào sắp tới không ạ	view_bookings
+what can you do ạ	other
+what's the weather?	other
+tạm biệt	other
+em muốn mượn chỗ ngồi thứ 2 tuần sau giúp em	book_room
+hold a room for us today	book_room
+xếp phòng B-104 cho 6 người chủ nhật	book_room
+lịch đặt 15/12 của em thế nào!	view_bookings
+Rút lại lịch đặt tuần sau	cancel_booking
+đăng ký phòng học nhóm sáng mai để họp câu lạc bộ	book_room
+xem lịch đặt của mình tối nay	view_bookings
+xem lịch đặt của mình mai?	view_bookings
+phòng tự học nào đang trống	find_room
+minh lay phong C-102 khung tu 7 gio toi 9 gio thu 2 tuan sau nhe	book_room
+can tin o dau	other
+Tạm biệt	other
+bỏ giữ chỗ phòng có máy chiếu chủ nhật	cancel_booking
+bỏ lịch đặt thứ năm ạ ạ	cancel_booking
+Get me room a-203 next week.	book_room
+lịch đặt 15/12 của em thế nào	view_bookings
+rút lại lịch đặt tối nay	cancel_booking
+bo lich dat ngay kia nha	cancel_booking
+mình cần phòng lúc 10 giờ để bảo vệ thử.	book_room
+remove my booking for a lab	cancel_booking
+tim cho cho hai dua	find_room
+thứ năm lúc 2 giờ cho nhóm 5 người một phòng lab nhé	book_room
+cancel lich chieu mai a nhé	cancel_booking
+hi there	other
+dang ky phong lab thu 4 15:00 de tu hoc	book_room
+Chào bạn	other
+thoi khoi dat phong co may chieu sang thu 3	cancel_booking
+xem phòng tự học còn trống ngày kia	find_room
+em muốn mượn phòng yên tĩnh tối nay dùm mình	book_room
+book phong B-104 sang thu 3 nhe	book_room
+Lịch đặt mai của em thế nào	view_bookings
+huy phong A-203 cuoi tuan	cancel_booking
+Thôi khỏi đặt phòng 15/12	cancel_booking
+phòng nào còn slot tối nay nhé	find_room
+hello ạ	other
+how are you.	other
+lich dat trua nay cua em the nao	view_bookings
+mình buồn quá	other
+my schedule.	view_bookings
+mình không dùng phòng lab nữa	cancel_booking
+bỏ lịch đặt chủ nhật	cancel_booking
+reserve a room in building B next week for two hours	book_room
+xoá lịch đặt phòng hội thảo thứ năm.	cancel_booking
+i don't need a quiet room today anymore	cancel_booking
+do i have any bookings today?	view_bookings
+xoá lịch đặt lab AI trưa nay	cancel_booking
+em muốn mượn phòng học nhóm mai lúc 3h chiều nhé	book_room
+chỗ nào yên tĩnh	find_room
+xem giúp mình đã đặt chưa?	view_bookings
+xem lich dat cua minh chieu mai	view_bookings
+có chỗ nào để học nhóm không	find_room
+xếp phòng máy cho 3 người	book_room
+không cần phòng học nhóm sáng mai nữa, huỷ giúp mình nhé	cancel_booking
+cho hai đứa một phòng nhỏ cho mình	book_room
+i need to reserve room A-203 this friday at 9am!	book_room
+What's on my calendar tomorrow morning	view_bookings
+sáng mai mình có lịch phòng nào không	view_bookings
+danh sach lich dat cua minh.	view_bookings
+học phí bao nhiêu nhé	other
+ok cool ạ	other
+xem lịch đặt của mình 15/12	view_bookings
+mình cần phòng thứ 4	book_room
+dat luon phong hoc nhom	book_room
+xem lịch đặt của mình thứ 4	view_bookings
+remove my booking for a whiteboard room	cancel_booking
+suggest room A-203 for studying	find_room
+tìm chỗ cho cả nhóm để ôn thi	find_room
+nhóm mình bận rồi, huỷ phòng ngày kia	cancel_booking
+Cần đặt phòng máy cho 2 bạn	book_room
+chỗ nào yên tĩnh ạ	find_room
+đăng ký phòng có bảng trắng thứ 6 9h30 để ôn thi	book_room
+Lịch thi cuối kỳ.	other
+suggest a lab for studying!	find_room
+Danh sách lịch đặt của mình?	view_bookings
+what's on my calendar on the weekend.	view_bookings
+huy giup em lich chu nhat	cancel_booking
+huy phong hoi thao tu 13h den 15h	cancel_booking
+what did i book tonight.	view_bookings
+Giữ phòng lab thứ bảy nha	book_room
+Where is the canteen	other
+có chỗ nào để tự học không	find_room
+what's on my calendar?	view_bookings
+cho 4 người mượn phòng lab 15/12 khoảng 14h	book_room
+i don't need a whiteboard room on tuesday anymore	cancel_booking
+any free rooms tonight at 7pm	find_room
+xếp phòng có điều hoà cho một mình tối nay	book_room
+we can't make it, cancel a whiteboard room	cancel_booking
+rút lại lịch đặt ngày kia	cancel_booking
+điểm thi có chưa.	other
+hello	other
+gui xe o dau!	other
+phong nao phu hop cho 8 thanh vien	find_room
+lịch của tôi ngày mai	view_bookings
+mình không dùng phòng lab 20/12 nữa	cancel_booking
+toà nào còn phòng có máy chiếu trống	find_room
+bỏ lịch đặt hôm nay	cancel_booking
+em muốn mượn phòng rộng tối nay dùm mình	book_room
+lich dat ngay mai cua em the nao	view_bookings
+toà nào còn phòng máy trống	find_room
+Có phòng rộng nào cho nhóm 5 người không	find_room
+các phòng mình đặt 15/12	view_bookings
+can you book a whiteboard room on wednesday!	book_room
+hôm nay có mưa không	other
+please cancel the reservation	cancel_booking
+what's the weather	other
+what's on my calendar tomorrow morning	view_bookings
+Cho xem lịch đã đặt	view_bookings
+ok	other
+hold a whiteboard room for us next week	book_room
+hien gio con phong nho khong	find_room
+hom nay troi dep qua	other
+can dat phong cho ca nhom de lam do an tuan sau!	book_room
+thoi	other
+xem lịch đặt của mình sáng thứ 3	view_bookings
+còn phòng nhỏ nào trống ngày mai không	find_room
+lay phong toa V thu 2 tuan sau luc 9h nhé	book_room
+Nice ạ	other
+is there a lab available on wednesday	find_room
+drop my reservation next monday	cancel_booking
+huỷ phòng trong 2 tiếng nhé	cancel_booking
+how are you	other
+show available rooms tomorrow	find_room
+huỷ hết lịch thứ 4	cancel_booking
+Phòng nào phù hợp cho 2 bạn	find_room
+kể chuyện cười đi?	other
+tìm chỗ cho 4 người để bảo vệ thử	find_room
+tạo lịch đặt phòng rộng sáng mai trong 2 tiếng	book_room
+list my reservations ạ	view_bookings
+hủy đặt phòng dùm mình ạ	cancel_booking
+what time is it	other
+doi mat khau the nao?	other
+Which rooms did i reserve?	view_bookings
+do i have any bookings today.	view_bookings
+hold a computer lab for us	book_room
+Bạn khỏe không!	other
+bo lich dat thu 6 ạ	cancel_booking
+khoang 14h cho hai dua mot phong lab a.	book_room
+cảm ơn.	other
+i don't need the seminar room anymore	cancel_booking
+hiện giờ còn phòng hội thảo không.	find_room
+cho nhom 5 nguoi muon phong A-203 thu ba tu 2 den 4 gio	book_room
+Các phòng mình đặt chiều nay	view_bookings
+dang xuat ạ	other
+mình không dùng phòng ở toà B thứ 2 tuần sau nữa	cancel_booking
+Cảm ơn!	other
+xếp phòng toà V cho nhóm 5 người thứ 4	book_room
+Lịch thi cuối kỳ	other
+cảm ơn nhiều nhé.	other
+doi ngon ngu	other
+đặt luôn phòng hội thảo từ 13h đến 15h chiều mai	book_room
+tuần này mình đặt bao nhiêu phòng nhé	view_bookings
+tạo lịch đặt phòng rộng chiều mai lúc 3h chiều	book_room
+reserve a lab	book_room
+giữ chỗ phòng có điều hoà sáng thứ 3 ạ	book_room
+my schedule!	view_bookings
+Huỷ giúp em lịch từ 2 đến 4 giờ hôm nay!	cancel_booking
+lịch học nhóm của mình	view_bookings
+do i have any bookings on tuesday	view_bookings
+thư viện mở cửa không	other
+Hold a study room for us from 1 to 3pm nhé	book_room
+Lịch của tôi thứ 2	view_bookings
+có phòng học nhóm nào rảnh không.	find_room
+we can't make it, cancel a study room ạ	cancel_booking
+hold a study room for us tomorrow morning from 9 to 11!	book_room
+cancel my booking ạ	cancel_booking
+where is the canteen.	other
+hiện giờ còn phòng B-104 không	find_room
+xem lab AI con trong 15:00 sang thu 3!	find_room
+which rooms did i reserve!	view_bookings
+how do i change my password!	other
+nhóm mình bận rồi, huỷ phòng sáng thứ 3	cancel_booking
+i need to reserve a room in building B next week for two hours nhé	book_room
+ban lam duoc gi!	other
+hello!	other
+i need to reserve a lab on monday	book_room
+never mind.	other
+reserve room A-203 this afternoon from 1 to 3pm	book_room
+mấy giờ rồi?	other
+List my reservations!	view_bookings
+kiếm giúp mình phòng lab	find_room
+Rút lại lịch đặt thứ 2 tuần sau	cancel_booking
+nice?	other
+giữ phòng yên tĩnh khoảng 14h nhé	book_room
+ok!	other
+thôi khỏi đặt chỗ ngồi	cancel_booking
+co lab AI nao ranh 15:00 khong?	find_room
+minh muon dat phong hoi thao hom nay tu 13h den 15h giup em ạ	book_room
+search for a lab!	find_room
+what did i book tonight	view_bookings
+xem lịch đặt của mình ngày kia	view_bookings
+xep phong tu hoc cho 10 nguoi hom nay	book_room
+bỏ lịch đặt trưa nay	cancel_booking
+dat lich phong yen tinh sang thu 3	book_room
+toa nao con phong hoc nhom trong	find_room
+liệt kê phòng toà V trống sáng thứ 3	find_room
+minh buon qua	other
+Học phí bao nhiêu?	other
+cho mình 1 phòng B-104 chiều nay	book_room
+thứ 4 còn chỗ nào trống không	find_room
+đăng ký phòng có bảng trắng tuần sau.	book_room
+Mình buồn quá.	other
+hay quá	other
+xem lịch đặt của mình sáng mai	view_bookings
+xoá lịch đặt phòng hội thảo thứ 6	cancel_booking
+good morning ạ	other
+lịch đặt mai của em thế nào	view_bookings
+show available rooms on tuesday!	find_room
+What's the weather.	other
+xin chào?	other
+Đổi ngôn ngữ?	other
+liệt kê lab AI trống	find_room
+thứ bảy mình có lịch phòng nào không	view_bookings
+mình buồn quá?	other
+doi mat khau the nao.	other
+tim phong hoc nhom chieu nay luc 7h toi nhé	find_room
+mình không dùng phòng máy thứ 4 nữa	cancel_booking
+tao lich dat phong co may chieu sang thu 3?	book_room
+bỏ giữ chỗ phòng B-104 tối nay	cancel_booking
+my schedule tomorrow morning	view_bookings
+huỷ giúp em lịch lúc 7h tối tuần sau ạ	cancel_booking
+cancel my booking next week nhé	cancel_booking
+hủy đặt phòng chiều nay giúp em	cancel_booking
+toà nào còn phòng C-102 trống!	find_room
+tam biet	other
+please cancel the reservation tonight	cancel_booking
+Hello!	other
+co cho nao de lam do an khong ạ	find_room
+nhóm mình bận rồi, huỷ phòng cuối tuần?	cancel_booking
+phong lab nao dang trong?	find_room
+sáng thứ 3 mình có lịch phòng nào không	view_bookings
+em dat phong nao 15/12 nhi	view_bookings
+hủy đặt phòng cuối tuần	cancel_booking
+đăng ký lab AI cuối tuần từ 2 đến 4 giờ để học nhóm	book_room
+hold a room for us this afternoon at 7pm	book_room
+giữ chỗ phòng rộng thứ ba với	book_room
+mình muốn đặt phòng B-104 15/12 được không	book_room
+lich dat thu ba cua em the nao	view_bookings
+Kể chuyện cười đi	other
+ok?	other
+lịch của tôi thứ 2	view_bookings
+can you book the seminar room for two hours next monday	book_room
+Bỏ giữ chỗ phòng rộng thứ 6	cancel_booking
+ban lam duoc gi?	other
+Đặt chỗ cho một mình	book_room
+Remove my booking for a computer lab.	cancel_booking
+Tell me a joke nhé	other
+minh khong dung phong toa V thu 2 tuan sau nua?	cancel_booking
+what's on my calendar next monday	view_bookings
+mình lấy phòng B-104 khung thứ 2 nhé ạ	book_room
+book phòng A-203 tuần sau cho mình	book_room
+Đổi ngôn ngữ.	other
+đặt lịch phòng tự học thứ 2 tuần sau từ 9h-11h	book_room
+có phòng có bảng trắng nào rảnh 9h30 không	find_room
+giữ chỗ phòng hội thảo ngày kia dùm mình	book_room
+Căn tin ở đâu	other
+Nice	other
+Lịch học nhóm của mình tuần sau	view_bookings
+giữ lab AI thứ ba 9h30 dùm mình	book_room
+cần đặt phòng cho nhóm 5 người để tự học cuối tuần nhé	book_room
+lịch đặt cuối tuần của em thế nào	view_bookings
+thôi khỏi đặt phòng lab thứ bảy	cancel_booking
+cam on nhieu nhe	other
+lich dat thu 2 cua em the nao	view_bookings
+phòng ở toà B nào có máy chiếu	find_room
+dat cho cuoi tuan cho hai dua.	book_room
+Tìm phòng ở toà b 15/12	find_room
+hello?	other
+nhóm mình bận rồi, huỷ phòng ngày mai	cancel_booking
+Hôm nay có mưa không	other
+giu cho phong o toa B thu 2 giup minh nhé	book_room
+schedule a room for two hours nhé	book_room
+what rooms can fit just me ạ	find_room
+em muon muon phong C-102 ngay kia giup em	book_room
+bạn làm được gì?	other
+xem giúp mình đã đặt chưa!	view_bookings
+help	other
+tim phong co may chieu 20/12 khoang 14h	find_room
+căn tin ở đâu nhé	other
+kiểm tra phòng tự học thứ 4 còn không.	find_room
+wifi mật khẩu là gì.	other
+mình không dùng phòng máy thứ 2 nữa	cancel_booking
+tạo lịch đặt phòng toà V 15/12	book_room
+hello.	other
+tìm chỗ cho nhóm mình để bảo vệ thử	find_room
+bỏ lịch đặt sáng thứ 3	cancel_booking
+liet ke phong lab trong	find_room
+book a room with a projector for 4 people on tuesday from 1 to 3pm	book_room
+i need to reserve a whiteboard room at 10!	book_room
+đặt phòng 6 người lúc 7h tối	book_room
+co phong nao cho 2 ban khong	find_room
+em dat phong nao nhi?	view_bookings
+is there a room with a projector available tomorrow morning!	find_room
+app nay dung sao!	other
+what's on my calendar on wednesday	view_bookings
+có phòng có điều hoà nào rảnh không	find_room
+rút lại lịch đặt hôm nay	cancel_booking
+chỗ nào yên tĩnh để tự học	find_room
+cancel lich thu nam cho minh	cancel_booking
+Thư viện mở cửa không	other
+reserve giúp mình phòng B-104 20/12 lúc 10 giờ	book_room
+xem lịch đặt của mình trưa nay	view_bookings
+lịch của tôi chủ nhật	view_bookings
+bỏ lịch đặt sáng mai giúp mình	cancel_booking
+em đặt phòng nào nhỉ!	view_bookings
+các phòng mình đặt.	view_bookings
+bo giu cho phong hoc nhom cuoi tuan	cancel_booking
+Giữ chỗ phòng rộng thứ ba ạ	book_room
+what's on my calendar.	view_bookings
+hủy đặt phòng thứ 6 giúp em	cancel_booking
+huy giup em lich luc 2 gio trua nay ạ	cancel_booking
+em đặt phòng nào cuối tuần nhỉ	view_bookings
+mình không dùng phòng yên tĩnh hôm nay nữa	cancel_booking
+lịch đặt thứ 2 của em thế nào nhé	view_bookings
+get me room A-203 tomorrow	book_room
+lịch đặt tối nay của em thế nào!	view_bookings
+Tell me a joke?	other
+còn phòng ở toà B nào trống cuối tuần không	find_room
+em đặt phòng nào chiều mai nhỉ	view_bookings
+my schedule this afternoon.	view_bookings
+xem phòng còn trống 8 giờ sáng ngày kia	find_room
+drop my reservation on the weekend	cancel_booking
+thứ 6 mình có lịch phòng nào không?	view_bookings
+get me a room in building B tomorrow around noon	book_room
+Thôi	other
+tạm biệt.	other
+xin chào nhé	other
+gợi ý phòng rộng	find_room
+con phong nho nao trong thu 2 khong	find_room
+em dat phong nao mai nhi	view_bookings
+please reserve a room with a projector for two of us nhé	book_room
+huỷ booking phòng ở toà B giúp em	cancel_booking
+Đăng xuất nhé	other
+bỏ lịch đặt chiều mai giúp mình	cancel_booking
+mình muốn đặt phòng tự học ngày mai	book_room
+wifi mật khẩu là gì ạ	other
+tao lich dat lab AI toi nay luc 7h toi	book_room
+lịch của tôi 15/12	view_bookings
+hom nay co mua khong.	other
+is there a room in building B available	find_room
+cần đặt phòng có máy chiếu cho 6 người	book_room
+please cancel the reservation next week	cancel_booking
+hay quá.	other
+thôi khỏi đặt phòng yên tĩnh trưa nay.	cancel_booking
+lich cua toi thu bay	view_bookings
+Lịch học nhóm của mình thứ 2 tuần sau	view_bookings
+có chỗ nào để làm đồ án không nhé	find_room
+phong co dieu hoa nao dang trong	find_room
+do i have any bookings tonight	view_bookings
+tìm phòng rộng thứ 2	find_room
+dat phong toa V 10 nguoi	book_room
+có phòng ở toà B nào cho 4 người không	find_room
+can you book a room for two hours on monday	book_room
+gợi ý phòng toà V để bảo vệ thử	find_room
+What's on my calendar on monday ạ	view_bookings
+which rooms did i reserve	view_bookings
+giữ phòng ở toà B thứ 2 khoảng 14h với nhé	book_room
+remove my booking for room A-203	cancel_booking
+tao lich dat phong rong	book_room
+sang thu 3 con cho nao trong khong!	find_room
+hi there?	other
+minh can phong toa V tu 7 gio toi 9 gio thu ba de bao ve thu?	book_room
+em đặt phòng nào chủ nhật nhỉ	view_bookings
+tạo lịch đặt phòng C-102	book_room
+hom nay co mua khong nhé	other
+đặt phòng tự học 10 người 15/12 khoảng 14h để tự học	book_room
+cho xem lịch đã đặt!	view_bookings
+Liệt kê phòng học nhóm trống thứ 6	find_room
+phòng yên tĩnh nào có máy chiếu	find_room
+xoá lịch đặt phòng chiều nay	cancel_booking
+ban khoe khong	other
+lich hoc nhom cua minh	view_bookings
+lịch thi cuối kỳ!	other
+còn lab AI nào trống chiều nay không	find_room
+tuần sau mình có lịch phòng nào không	view_bookings
+app nay dung sao?	other
+ban lam duoc gi ạ	other
+cam on	other
+đặt lịch phòng máy từ 9h-11h!	book_room
+minh da dat nhung phong nao.	view_bookings
+Lịch thi cuối kỳ!	other
+hi there!	other
+Bạn làm được gì	other
+delete my booking on wednesday	cancel_booking
+các phòng mình đặt chiều nay ạ	view_bookings
+we can't make it, cancel a room in building B	cancel_booking
+rút lại lịch đặt thứ 2!	cancel_booking
+xếp phòng tự học cho cả nhóm 15/12	book_room
+we can't make it, cancel a room with a projector	cancel_booking
+huỷ phòng tự học thứ bảy	cancel_booking
+có phòng có bảng trắng nào rảnh không	find_room
+co cho nao de thuyet trinh thu khong	find_room
+dang xuat?	other
+phòng yên tĩnh nào đang trống ạ	find_room
+lịch học nhóm của mình cuối tuần	view_bookings
+em dat phong nao thu bay nhi nhé	view_bookings
+get me a room in building B today for two hours	book_room
+bỏ lịch đặt thứ năm giúp em?	cancel_booking
+bo giu cho phong mai	cancel_booking
+phong lab nao dang trong ạ	find_room
+đặt phòng B-104 nhóm 5 người tối nay khoảng 14h	book_room
+còn chỗ nào trống không	find_room
+can tin o dau!	other
+cancel a quiet room this friday?	cancel_booking
+drop my reservation on wednesday	cancel_booking
+tìm chỗ cho 2 bạn	find_room
+xem phòng máy còn trống 15:00 tuần sau	find_room
+delete my booking	cancel_booking
+tạo lịch đặt phòng có bảng trắng mai khoảng 14h!	book_room
+huỷ booking phòng dùm mình	cancel_booking
+mình không dùng phòng tự học trưa nay nữa	cancel_booking
+cancel a room in building B tomorrow at 7pm	cancel_booking
+căn tin ở đâu!	other
+which rooms are free on wednesday	find_room
+Bạn khỏe không?	other
+đặt lịch phòng học nhóm 15/12 ạ	book_room
+đổi mật khẩu thế nào.	other
+Remove my booking for a room in building b	cancel_booking
+liệt kê phòng rộng trống sáng mai.	find_room
+huy booking phong hoi thao nha	cancel_booking
+xem lich dat cua minh nhé	view_bookings
+tuần sau mình có lịch phòng nào không.	view_bookings
+con cho nao trong khong ạ	find_room
+Cảm ơn	other
+lịch đặt sáng thứ 3 của em thế nào!	view_bookings
+cho mình 1 phòng toà V	book_room
+xem phòng máy còn trống lúc 2 giờ chiều nay	find_room
+rút lại lịch đặt chủ nhật ạ	cancel_booking
+cancel my booking tomorrow morning	cancel_booking
+điểm thi có chưa	other
+lịch của tôi thứ 4	view_bookings
+có phòng có điều hoà nào rảnh lúc 3h chiều không	find_room
+i don't need a whiteboard room next week anymore	cancel_booking
+lich hoc nhom cua minh 15/12	view_bookings
+ok cool?	other
+i don't need a room on wednesday anymore	cancel_booking
+kiểm tra lịch đặt phòng của em	view_bookings
+giu cho phong A-203 thu 2 cho minh ạ	book_room
+xem phòng hội thảo còn trống thứ ba.	find_room
+lịch đặt thứ 4 của em thế nào!	view_bookings
+đặt chỗ cuối tuần cho 8 thành viên	book_room
+rút lại lịch đặt chiều nay	cancel_booking
+tìm chỗ ngồi từ 7 giờ tới 9 giờ?	find_room
+please reserve a whiteboard room for 4 people ạ	book_room
+is there a room with a projector available on tuesday	find_room
+bỏ lịch đặt tối nay nha	cancel_booking
+chào bạn nhé	other
+lich cua toi ngay mai	view_bookings
+please cancel the reservation tomorrow	cancel_booking
+Phòng nào phù hợp cho 10 người	find_room
+toà nào còn phòng trống	find_room
+con cho nao trong khong	find_room
+xin chào!	other
+Lấy phòng toà v thứ 2 lúc 2 giờ ạ.	book_room
+huy phong nho thu 6 9h30	cancel_booking
+tạm biệt!	other
+kiếm giúp mình phòng máy thứ 2 nhé	find_room
+xem giup minh da dat chua ạ	view_bookings
+tìm phòng học nhóm ngày kia	find_room
+ngay kia con cho nao trong khong	find_room
+lịch của tôi trưa nay	view_bookings
+lịch học nhóm của mình thứ 4	view_bookings
+xem lịch đặt của mình chiều nay	view_bookings
+good morning?	other
+học phí bao nhiêu	other
+tim cho cho nhom 5 nguoi de on thi ạ	find_room
+tạm biệt nhé	other
+mình không dùng phòng có máy chiếu nữa	cancel_booking
+huỷ lịch phòng yên tĩnh tuần sau nhé	cancel_booking
+Check my bookings!	view_bookings
+giảng viên dạy môn này là ai!	other
+cảm ơn	other
+nhóm mình bận rồi, huỷ phòng chiều nay	cancel_booking
+bạn là ai	other
+book phòng lab chiều mai nhé	book_room
+search for a lab	find_room
+mình không dùng phòng ở toà B mai nữa!	cancel_booking
+thứ 2 còn chỗ nào trống không	find_room
+my schedule this afternoon	view_bookings
+xem lich dat cua minh	view_bookings
+lịch đặt thứ ba của em thế nào	view_bookings
+book phòng A-203 chủ nhật cho em	book_room
+Lấy phòng nhỏ 15/12 8 giờ sáng nha	book_room
+Thanks	other
+xem lịch đặt của mình trưa nay ạ	view_bookings
+cảm ơn!	other
+please cancel the reservation this afternoon	cancel_booking
+phòng nào còn slot nhé	find_room
+con phong nao trong khong	find_room
+xoa lich dat phong rong toi nay	cancel_booking
+tim lab AI mai	find_room
+Do i have any bookings next monday	view_bookings
+liệt kê phòng nhỏ trống	find_room
+tối nay mình có lịch phòng nào không	view_bookings
+thank you	other
+thanks?	other
+who are you ạ	other
+are there any labs open	find_room
+suggest a whiteboard room for studying	find_room
+book phòng có bảng trắng cho em	book_room
+never mind nhé	other
+huy het lich tuan sau ạ	cancel_booking
+wifi mật khẩu là gì	other
+Hay quá.	other
+đặt phòng có máy chiếu 8 thành viên từ 9h-11h	book_room
+phòng lab nào đang trống	find_room
+lịch của tôi tuần sau	view_bookings
+what did i book on wednesday	view_bookings
+cho 10 người mượn phòng A-203 từ 7 giờ tới 9 giờ nhé	book_room
+show available rooms?	find_room
+get me a study room next monday at 2pm	book_room
+bạn là ai.	other
+what time is it.	other
+các phòng mình đặt 15/12!	view_bookings
+em đặt phòng nào chiều nay nhỉ	view_bookings
+app này dùng sao ạ	other
+what did i book today	view_bookings
+do i have any bookings on the weekend?	view_bookings
+xem phòng rộng còn trống lúc 9h thứ 2.	find_room
+em đặt phòng nào hôm nay nhỉ	view_bookings
+Mình không dùng phòng có bảng trắng chủ nhật nữa!	cancel_booking
+reserve giúp mình phòng nhỏ lúc 10 giờ.	book_room
+tìm lab AI trưa nay khoảng 14h	find_room
+Hôm nay có mưa không nhé	other
+đặt luôn chỗ ngồi trong 2 tiếng trưa nay	book_room
+Show available rooms tonight.	find_room
+cancel lich giup minh	cancel_booking
+chiều nay cho nhóm mình một phòng máy	book_room
+chao ban	other
+doi ngon ngu.	other
+kiếm giúp mình phòng B-104 cuối tuần!	find_room
+lấy phòng rộng được không	book_room
+xin chào	other
+Kiểm tra phòng lab cuối tuần lúc 9h còn không	find_room
+hom nay co mua khong	other
+is there the seminar room available tomorrow morning	find_room
+chỗ nào yên tĩnh để làm đồ án!	find_room
+tam biet ạ	other
+never mind ạ	other
+lab AI nào đang trống	find_room
+huy giup em lich nhé	cancel_booking
+gui xe o dau	other
+đổi ngôn ngữ	other
+Cancel a computer lab at 10	cancel_booking
+my schedule today	view_bookings
+cho 8 thanh vien mot phong co may chieu a.	book_room
+who are you	other
+liet ke phong trong thu bay!	find_room
+We can't make it, cancel a study room nhé	cancel_booking
+xem phong lab con trong khoang 14h 15/12	find_room
+mình cần phòng từ 9h-11h thứ ba để thuyết trình thử	book_room
+Xem phòng có điều hoà còn trống 20/12	find_room
+Mình lấy phòng hội thảo khung lúc 2 giờ nhé	book_room
+huy phong co bang trang hom nay	cancel_booking
+What time is it	other
+dat cho sang mai luc 7h toi cho mot minh	book_room
+app này dùng sao?	other
+Book phòng sáng mai lúc 3h chiều ạ	book_room
+any free rooms	find_room
+huỷ phòng toà V lúc 9h	cancel_booking
+các phòng mình đặt thứ bảy	view_bookings
+đặt chỗ lúc 10 giờ cho 10 người	book_room
+ăn cơm chưa?	other
+xoá lịch đặt phòng C-102!	cancel_booking
+hiện giờ còn phòng yên tĩnh không	find_room
+khong can phong yen tinh chieu nay nua, huy cho em	cancel_booking
+huy lich phong toa V ngay kia a!	cancel_booking
+List my reservations	view_bookings
+thôi khỏi đặt phòng lab	cancel_booking
+cho 6 người mượn phòng toà V	book_room
+giữ chỗ phòng máy ngày mai	book_room
+what's on my calendar tomorrow morning nhé	view_bookings
+i don't need a quiet room anymore	cancel_booking
+how do i change my password ạ	other
+Còn phòng a-203 nào trống ngày kia không	find_room
+Do i have any bookings	view_bookings
+bye ạ	other
+can tin o dau nhé	other
+tìm phòng có máy chiếu sáng mai từ 2 đến 4 giờ nhé	find_room
+còn chỗ ngồi nào trống chiều mai không	find_room
+thoi nhé	other
+thư viện mở cửa không?	other
+giữ chỗ chỗ ngồi hôm nay cho em	book_room
+Chào bạn.	other
+giữ phòng thứ năm lúc 2 giờ	book_room
+what's on my calendar	view_bookings
+are there any labs open next week!	find_room
+lịch thi cuối kỳ?	other
+mình không dùng phòng học nhóm nữa	cancel_booking
+bỏ giữ chỗ phòng tự học thứ năm.	cancel_booking
+mở lịch của tôi.	view_bookings
+phong nao con slot 15/12?	find_room
+We can't make it, cancel a computer lab	cancel_booking
+bỏ giữ chỗ phòng hội thảo tuần sau	cancel_booking
+giang vien day mon nay la ai	other
+xem giúp mình đã đặt chưa	view_bookings
+thu ba con cho nao trong khong	find_room
+good morning	other
+huỷ lịch phòng sáng thứ 3 giúp em ạ	cancel_booking
+cảm ơn nhiều nhé nhé	other
+mo lich cua toi.	view_bookings
+any free rooms tonight around noon ạ	find_room
+tuan nay minh dat bao nhieu phong	view_bookings
+bye?	other
+schedule a room on monday at 7pm ạ	book_room
+bỏ lịch đặt 20/12 cho mình ạ	cancel_booking
+hôm nay mình có lịch phòng nào không	view_bookings
+Bạn làm được gì!	other
+huỷ giúp em lịch!	cancel_booking
+gửi xe ở đâu	other
+what rooms can fit 5 people!	find_room
+xem lich dat cua minh 20/12	view_bookings
+Đổi mật khẩu thế nào.	other
+ban la ai nhé	other
+hoc phi bao nhieu.	other
+em đặt phòng nào nhỉ	view_bookings
+hom nay co mua khong?	other
+cho 6 người mượn phòng có điều hoà sáng thứ 3 từ 2 đến 4 giờ	book_room
+thôi	other
+how are you!	other
+phong nao con slot tuan sau	find_room
+Mình không dùng phòng có bảng trắng thứ ba nữa	cancel_booking
+liệt kê phòng A-203 trống thứ bảy	find_room
+danh sách lịch đặt của mình	view_bookings
+cancel the seminar room on monday ạ	cancel_booking
+đặt chỗ thứ ba lúc 10 giờ cho hai đứa	book_room
+mình không dùng lab AI thứ ba nữa	cancel_booking
+phòng rộng nào có máy chiếu	find_room
+tạo lịch đặt phòng ở toà B mai từ 13h đến 15h	book_room
+Lịch của tôi thứ năm	view_bookings
+còn phòng nhỏ nào trống thứ 6 không	find_room
+thoi khoi dat phong A-203	cancel_booking
+tam biet nhé	other
+Có chỗ nào để ôn thi không	find_room
+do i have any bookings on the weekend	view_bookings
+phòng nào còn slot ạ	find_room
+toa nao con phong rong trong	find_room
+Cancel lịch mai nhé	cancel_booking
+không cần phòng tự học tuần sau nữa, huỷ	cancel_booking
+nhóm mình bận rồi, huỷ phòng chủ nhật	cancel_booking
+co phong hoi thao nao ranh khong	find_room
+remove my booking for a room!	cancel_booking
+mình đã đặt những phòng nào!	view_bookings
+cho mình 1 phòng nhỏ 15/12	book_room
+App này dùng sao!	other
+Bạn là ai?	other
+Xem giúp mình đã đặt chưa.	view_bookings
+còn phòng máy nào trống chiều nay không	find_room
+toà nào còn chỗ ngồi trống	find_room
+em muốn mượn phòng ở toà B từ 7 giờ tới 9 giờ cho em	book_room
+Ok cool	other
+do i have any bookings this friday	view_bookings
+mình buồn quá nhé	other
+huỷ booking phòng có bảng trắng cho mình	cancel_booking
+cancel lịch trưa nay nhé	cancel_booking
+tìm phòng 15:00	find_room
+em đặt phòng nào thứ bảy nhỉ ạ	view_bookings
+Huỷ booking phòng máy cho mình	cancel_booking
+Lịch đặt của em thế nào	view_bookings
+Book a quiet room for 5 people today at 10	book_room
+search for a room in building B on the weekend	find_room
+schedule a room tomorrow morning	book_room
+mình cần phòng C-102 lúc 9h thứ năm để bảo vệ thử	book_room
+diem thi co chua?	other
+cancel lịch mai giúp mình	cancel_booking
+I need to reserve a room with a projector today	book_room
+Đặt chỗ thứ ba lúc 3h chiều cho 3 người	book_room
+tim cho cho 2 ban de tu hoc	find_room
+nhom minh ban roi, huy phong trua nay	cancel_booking
+cho 4 nguoi muon lab AI chieu mai luc 7h toi	book_room
+Which rooms did i reserve nhé	view_bookings
+book phòng toà V thứ 4 nha	book_room
+lịch của tôi thứ 6	view_bookings
+bỏ lịch đặt thứ bảy dùm mình	cancel_booking
+get me a room this friday from 1 to 3pm	book_room
+my schedule on tuesday	view_bookings
+các phòng mình đặt sáng mai ạ	view_bookings
+Please cancel the reservation	cancel_booking
+mình lấy phòng ở toà B khung lúc 3h chiều tuần sau nhé	book_room
+Mình cần phòng có bảng trắng lúc 2 giờ chiều nay để học bài	book_room
+hold a room for us on tuesday at 3 o'clock	book_room
+Lịch của tôi mai	view_bookings
+học phí bao nhiêu?	other
+ban khoe khong nhé	other
+Book phòng ngày mai ạ!	book_room
+hay qua	other
+do i have any bookings tomorrow	view_bookings
+Huỷ lịch phòng có bảng trắng chiều nay nha	cancel_booking
+xem phong nho con trong khoang 14h chieu nay	find_room
+cac phong minh dat tuan sau	view_bookings
+mấy giờ rồi	other
+huỷ lịch phòng học nhóm cho mình	cancel_booking
+còn phòng nào trống cuối tuần không	find_room
+minh da dat nhung phong nao	view_bookings
+Mình buồn quá	other
+phòng nào phù hợp cho 3 người	find_room
+Cần đặt phòng máy cho 2 bạn thứ năm?	book_room
+chỗ nào yên tĩnh để họp câu lạc bộ	find_room
+are there any labs open on monday	find_room
+lịch của tôi mai	view_bookings
+bo lich dat duoc khong	cancel_booking
+xin chào ạ	other
+cuoi tuan luc 7h toi cho nhom minh mot phong toa V	book_room
+mình cần phòng C-102 từ 13h đến 15h cuối tuần để ôn thi	book_room
+thank you nhé	other
+huy lich phong toa V thu 2 tuan sau giup minh	cancel_booking
+cancel my booking today	cancel_booking
+get me a room tomorrow at 10!	book_room
+có chỗ nào không	find_room
+schedule a room with a projector next monday from 9 to 11	book_room
+lịch của tôi sáng mai	view_bookings
+list my reservations!	view_bookings
+em đặt phòng nào thứ ba nhỉ	view_bookings
+bỏ giữ chỗ phòng có bảng trắng	cancel_booking
+ăn cơm chưa nhé	other
+huỷ phòng C-102 thứ 4 lúc 10 giờ.	cancel_booking
+giữ phòng nhỏ thứ 2 tuần sau lúc 10 giờ	book_room
+bo giu cho phong	cancel_booking
+huỷ hết lịch trưa nay!	cancel_booking
+huỷ hết lịch chiều nay.	cancel_booking
+gợi ý phòng A-203	find_room
+how do i change my password?	other
+Bạn là ai	other
+xem lịch đặt của mình thứ 2	view_bookings
+dat phong nho 8 thanh vien chu nhat 8 gio sang de tu hoc	book_room
+chieu nay minh co lich phong nao khong	view_bookings
+có phòng yên tĩnh nào rảnh lúc 2 giờ không?	find_room
+Em muốn mượn phòng có điều hoà lúc 3h chiều dùm mình	book_room
+gợi ý phòng ở toà B để học nhóm	find_room
+giữ phòng lab hôm nay cho mình	book_room
+Đăng ký phòng c-102 15/12 lúc 3h chiều để học bài	book_room
+Rút lại lịch đặt mai	cancel_booking
+cancel my booking tomorrow nhé	cancel_booking
+cho hai đứa mượn phòng lab thứ 6	book_room
+không cần chỗ ngồi ngày kia nữa, huỷ với	cancel_booking
+đặt chỗ thứ năm 8 giờ sáng cho 10 người	book_room
+reserve a study room tomorrow for two hours?	book_room
+phong nao co may chieu.	find_room
+lịch của tôi	view_bookings
+lay phong co bang trang thu nam ạ	book_room
+reserve a room in building B on wednesday at 3 o'clock	book_room
+suggest a room in building B for studying	find_room
+ăn cơm chưa	other
+check my bookings	view_bookings
+cancel my booking on the weekend	cancel_booking
+ok.	other
+hien gio con phong co bang trang khong	find_room
+xem giup minh da dat chua	view_bookings
+get me a lab on wednesday	book_room
+thứ 2 tuần sau trong 2 tiếng cho 6 người một phòng ở toà B cho em	book_room
+Danh sách lịch đặt của mình	view_bookings
+get me a study room on the weekend at 7pm	book_room
+phong nao con slot chieu mai nhé	find_room
+đặt luôn phòng máy hôm nay	book_room
+không cần phòng lab 15/12 nữa, huỷ giúp mình	cancel_booking
+reserve the seminar room at 3 o'clock	book_room
+bo giu cho phong tu hoc ngay kia	cancel_booking
+which rooms are free	find_room
+lấy phòng yên tĩnh	book_room
+hủy đặt phòng mai giúp em	cancel_booking
+lịch học nhóm của mình hôm nay?	view_bookings
+huỷ lịch phòng máy 20/12 với	cancel_booking
+tìm phòng máy	find_room
+Em đặt phòng nào nhỉ	view_bookings
+lịch học nhóm của mình chiều mai	view_bookings
+good morning!	other
+hủy đặt phòng ngày kia cho em nhé	cancel_booking
+liet ke phong rong trong	find_room
+nhom minh ban roi, huy phong tuan sau	cancel_booking
+mình không dùng phòng nhỏ tối nay nữa nhé	cancel_booking
+huy giup em lich cuoi tuan	cancel_booking
+không cần phòng toà V chiều nay nữa, huỷ cho em	cancel_booking
+cảm ơn nhiều nhé?	other
+minh co lich phong nao khong	view_bookings
+Còn phòng có máy chiếu nào trống thứ ba không	find_room
+i need to reserve room A-203 on the weekend ạ	book_room
+xoá lịch đặt phòng ở toà B 15/12	cancel_booking
+search for a computer lab on tuesday	find_room
+what time is it!	other
+tuần này mình đặt bao nhiêu phòng?	view_bookings
+lich cua toi ngay kia	view_bookings
+Kiểm tra lịch đặt phòng của em ạ	view_bookings
+show available rooms nhé	find_room
+đặt luôn phòng lab ngày kia.	book_room
+thôi ạ	other
+Reserve giúp mình phòng rộng thứ 2	book_room
+are there any labs open on wednesday!	find_room
+huỷ phòng A-203 trưa nay	cancel_booking
+Hôm nay có mưa không?	other
+phòng toà V nào có máy chiếu	find_room
+đặt phòng lab 3 người sáng mai từ 2 đến 4 giờ!	book_room
+tao lich dat phong tu hoc khoang 14h	book_room
+huỷ lịch phòng hội thảo chiều nay nhé?	cancel_booking
+lịch của tôi chiều mai.	view_bookings
+cảm ơn nhiều nhé!	other
+phòng có điều hoà nào có máy chiếu	find_room
+Em đặt phòng nào sáng mai nhỉ	view_bookings
+kiếm giúp mình phòng rộng hôm nay	find_room
+mình có booking nào sắp tới không nhé	view_bookings
+bạn làm được gì	other
+we can't make it, cancel the seminar room	cancel_booking
+may gio roi	other
+huỷ phòng có điều hoà sáng thứ 3 8 giờ sáng	cancel_booking
+xem giúp mình đã đặt chưa nhé	view_bookings
+rút lại lịch đặt thứ bảy?	cancel_booking
+nhóm mình bận rồi, huỷ phòng tối nay	cancel_booking
+bỏ lịch đặt	cancel_booking
+xoá lịch đặt phòng lab tối nay	cancel_booking
+có phòng ở toà B nào rảnh từ 13h đến 15h không	find_room
+do i have any bookings this friday?	view_bookings
+nhóm mình bận rồi, huỷ phòng	cancel_booking
+phòng nào còn slot thứ 4	find_room
+i want to book a whiteboard room next monday ạ	book_room
+hôm nay có mưa không?	other
+gửi xe ở đâu ạ	other
+còn phòng máy nào trống mai không	find_room
+mấy giờ rồi!	other
+giảng viên dạy môn này là ai nhé	other
+huỷ lịch phòng có điều hoà tối nay giúp em?	cancel_booking
+ngày kia cho 8 thành viên một chỗ ngồi nha	book_room
+đặt lịch phòng B-104 ngày mai?	book_room
+what's on my calendar this afternoon	view_bookings
+tìm chỗ cho hai đứa	find_room
+tạo lịch đặt phòng ở toà B lúc 2 giờ	book_room
+các phòng mình đặt thứ 2 tuần sau	view_bookings
+xem lịch đặt của mình thứ ba	view_bookings
+huy dat phong thu 2 tuan sau cho em	cancel_booking
+liệt kê phòng rộng trống 15/12	find_room
+delete my booking tonight nhé	cancel_booking
+tuan nay minh dat bao nhieu phong.	view_bookings
+Phòng nào có máy chiếu	find_room
+How do i change my password	other
+lich cua toi 20/12	view_bookings
+minh can phong o toa B trong 2 tieng sang mai de hop cau lac bo	book_room
+Chào bạn!	other
+bạn làm được gì.	other
+do i have any bookings today	view_bookings
+xem lịch đặt của mình chủ nhật ạ	view_bookings
+we can't make it, cancel a room	cancel_booking
+đặt lịch phòng yên tĩnh 15/12	book_room
+cancel a quiet room for two hours	cancel_booking
+my schedule on wednesday	view_bookings
+Mấy giờ rồi	other
+Check my bookings.	view_bookings
+xoa lich dat phong may 20/12	cancel_booking
+wifi mật khẩu là gì!	other
+Đặt luôn phòng c-102 lúc 9h thứ 4	book_room
+đặt luôn chỗ ngồi ngày kia	book_room
+hold a lab for us at 3 o'clock	book_room
+co phong C-102 nao cho mot minh khong	find_room
+danh sách lịch đặt của mình ạ	view_bookings
+lịch đặt thứ 2 tuần sau của em thế nào	view_bookings
+phong yen tinh nao co may chieu	find_room
+ok cool!	other
+may gio roi nhé	other
+em muốn mượn phòng máy thứ 6 trong 2 tiếng cho mình	book_room
+who are you!	other
+lịch đặt của em thế nào	view_bookings
+Check my bookings nhé	view_bookings
+rut lai lich dat	cancel_booking
+which rooms did i reserve ạ	view_bookings
+can you book a whiteboard room this friday	book_room
+xếp lab AI cho 6 người hôm nay	book_room
+tạo lịch đặt phòng học nhóm thứ năm lúc 9h?	book_room
+can you book room A-203 from 9 to 11 on the weekend	book_room
+đăng ký chỗ ngồi để bảo vệ thử?	book_room
+what can you do	other
+đặt luôn phòng A-203 15:00 chủ nhật	book_room
+reserve a lab at 7pm	book_room
+ke chuyen cuoi di	other
+Điểm thi có chưa.	other
+xem lich dat cua minh thu 2 tuan sau	view_bookings
+xem phòng có bảng trắng còn trống sáng thứ 3!	find_room
+Thứ 2 tuần sau mình có lịch phòng nào không!	view_bookings
+đặt phòng B-104 8 thành viên chủ nhật	book_room
+tell me a joke	other
+bạn khỏe không!	other
+what's the weather.	other
+xoá lịch đặt phòng có máy chiếu	cancel_booking
+What's on my calendar!	view_bookings
+tìm chỗ cho 3 người để học bài	find_room
+thứ ba mình có lịch phòng nào không nhé	view_bookings
+minh muon dat phong yen tinh chu nhat trong 2 tieng!	book_room
+nhóm mình bận rồi, huỷ phòng hôm nay	cancel_booking
+reserve a study room next monday nhé	book_room
+chiều nay mình có lịch phòng nào không!	view_bookings
+gửi xe ở đâu.	other
+please reserve a computer lab for 8 students	book_room
+please cancel the reservation on the weekend	cancel_booking
+Tạo lịch đặt phòng thứ 4	book_room
+please cancel the reservation.	cancel_booking
+đổi ngôn ngữ nhé	other
+xoa lich dat cho ngoi chieu nay	cancel_booking
+Ok ạ	other
+có chỗ nào để bảo vệ thử không	find_room
+con phong hoi thao nao trong chu nhat khong	find_room
+huỷ giúp em lịch 9h30 cuối tuần	cancel_booking
+Đổi ngôn ngữ	other
+tìm phòng toà V hôm nay!	find_room
+i need to reserve a whiteboard room tonight	book_room
+Bye	other
+are there any labs open this friday	find_room
+lấy phòng nhỏ lúc 7h tối	book_room
+thứ 2 mình có lịch phòng nào không	view_bookings
+hủy đặt phòng thứ bảy	cancel_booking
+thu 2 tuan sau cho ca nhom mot phong yen tinh voi	book_room
+cho xem lich da dat	view_bookings
+đặt luôn phòng trong 2 tiếng sáng thứ 3?	book_room
+Thôi nhé	other
+các phòng mình đặt 20/12	view_bookings
+cancel my booking on monday	cancel_booking
+huỷ hết lịch thứ năm	cancel_booking
+không cần phòng máy trưa nay nữa, huỷ giúp em	cancel_booking
+lịch của tôi sáng thứ 3	view_bookings
+cho xem lich da dat!	view_bookings
+còn phòng A-203 nào trống thứ 2 tuần sau không	find_room
+lich thi cuoi ky.	other
+we can't make it, cancel a study room	cancel_booking
+cac phong minh dat chu nhat ạ	view_bookings
+wifi mat khau la gi	other
+Delete my booking this friday	cancel_booking
+hay quá nhé	other
+book a room in building B for just me next monday around noon	book_room
+lich dat thu bay cua em the nao	view_bookings
+gợi ý phòng lab	find_room
+thoi khoi dat phong lab	cancel_booking
+suggest a room with a projector for studying!	find_room
+bỏ giữ chỗ phòng có điều hoà	cancel_booking
+ok ạ	other
+mình không dùng phòng C-102 trưa nay nữa.	cancel_booking
+em đặt phòng nào 15/12 nhỉ	view_bookings
+ok nhé	other
+em đặt phòng nào tuần sau nhỉ	view_bookings
+tuần này mình đặt bao nhiêu phòng ạ	view_bookings
+App này dùng sao	other
+giữ phòng A-203 chiều mai	book_room
+bạn là ai?	other
+Nhóm mình bận rồi, huỷ phòng.	cancel_booking
+i need to reserve a study room next week at 10 nhé	book_room
+hôm nay trời đẹp quá ạ	other
+giu cho phong tu hoc tuan sau dum minh	book_room
+how do i change my password	other
+giữ phòng tự học sáng mai lúc 2 giờ nhé.	book_room
+never mind	other
+xem lịch đặt của mình 15/12 nhé	view_bookings
+huy booking phong hoi thao giup em	cancel_booking
+Em đặt phòng nào chiều nay nhỉ	view_bookings
+mấy giờ rồi.	other
+do i have any bookings on wednesday	view_bookings
+Giảng viên dạy môn này là ai.	other
+mình không dùng phòng ở toà B thứ 4 nữa ạ	cancel_booking
+xin chao ạ	other
+em muốn mượn chỗ ngồi tối nay nhé	book_room
+cac phong minh dat	view_bookings
+kiểm tra phòng C-102 thứ bảy lúc 3h chiều còn không.	find_room
+drop my reservation on tuesday	cancel_booking
+bo giu cho phong lab ngay kia	cancel_booking
+phòng yên tĩnh nào đang trống	find_room
+bạn khỏe không.	other
+is there a computer lab available tomorrow morning	find_room
+huỷ hết lịch chiều nay	cancel_booking
+đăng ký phòng C-102 thứ 2 tuần sau để họp câu lạc bộ	book_room
+huỷ lịch phòng có điều hoà thứ bảy	cancel_booking
+hay qua ạ	other
+cho mình 1 phòng ở toà B thứ năm	book_room
+hold a quiet room for us on tuesday ạ	book_room
+hủy đặt phòng cuối tuần dùm mình.	cancel_booking
+hôm nay có mưa không nhé	other
+drop my reservation this friday ạ	cancel_booking
+phòng nào còn slot	find_room
+liệt kê phòng trống sáng mai	find_room
+điểm thi có chưa?	other
+please reserve a whiteboard room for a group of 6	book_room
+Điểm thi có chưa	other
+kể chuyện cười đi	other
+mai mình có lịch phòng nào không	view_bookings
+drop my reservation tomorrow nhé	cancel_booking
+phòng nào phù hợp cho 6 người	find_room
+nhom minh ban roi, huy phong	cancel_booking
+giữ phòng mai cho em	book_room
+có phòng có điều hoà nào cho một mình không!	find_room
+có phòng ở toà B nào rảnh không ạ	find_room
+what did i book	view_bookings
+Các phòng mình đặt thứ ba	view_bookings
+is there a room available next week.	find_room
+mình buồn quá.	other
+các phòng mình đặt ngày mai!	view_bookings
+book phòng rộng sáng thứ 3 lúc 10 giờ được không	book_room
+hiện giờ còn phòng toà V không	find_room
+Huỷ booking phòng lab giúp mình	cancel_booking
+rút lại lịch đặt sáng mai	cancel_booking
+where is the canteen!	other
+reserve giúp mình phòng lab thứ bảy	book_room
+Mình có booking nào sắp tới không	view_bookings
+có phòng ở toà B nào rảnh từ 7 giờ tới 9 giờ không	find_room
+kiểm tra lịch đặt phòng của em ạ	view_bookings
+tuần này mình đặt bao nhiêu phòng.	view_bookings
+đặt chỗ thứ bảy từ 2 đến 4 giờ cho 2 bạn	book_room
+bỏ giữ chỗ phòng máy	cancel_booking
+xem chỗ ngồi còn trống 8 giờ sáng thứ 2 tuần sau?	find_room
+Đổi mật khẩu thế nào	other
+xoá lịch đặt phòng nhỏ thứ 6	cancel_booking
+kể chuyện cười đi!	other
+kiem giup minh phong hoi thao trua nay	find_room
+can you book room A-203 at 2pm this afternoon	book_room
+kiểm tra phòng máy tuần sau còn không!	find_room
+Please cancel the reservation on the weekend	cancel_booking
+cancel lịch nha	cancel_booking
+đặt lịch phòng rộng 20/12	book_room
+huỷ giúp em lịch trong 2 tiếng thứ bảy	cancel_booking
+bo lich dat giup em	cancel_booking
+huỷ lịch phòng rộng dùm mình	cancel_booking
+Xoá lịch đặt phòng học nhóm tuần sau nhé	cancel_booking
+mình cần phòng A-203 từ 2 đến 4 giờ mai để ôn thi	book_room
+chỗ nào yên tĩnh để học bài	find_room
+Please cancel the reservation next week ạ	cancel_booking
+suggest a study room for studying	find_room
+which rooms are free today	find_room
+lich dat tuan sau cua em the nao nhé	view_bookings
+can dat phong co bang trang cho nhom 5 nguoi de bao ve thu trua nay	book_room
+huỷ lịch phòng có máy chiếu trưa nay nha	cancel_booking
+Kiểm tra lịch đặt phòng của em?	view_bookings
+đăng ký phòng C-102 tuần sau 8 giờ sáng để bảo vệ thử!	book_room
+book a study room for two of us around noon	book_room
+bỏ lịch đặt ngày mai dùm mình	cancel_booking
+huỷ phòng 15:00	cancel_booking
+we can't make it, cancel a computer lab	cancel_booking
+thôi khỏi đặt phòng có máy chiếu	cancel_booking
+I don't need a whiteboard room this friday anymore ạ	cancel_booking
+cần đặt phòng lab cho nhóm mình để bảo vệ thử thứ 4	book_room
+Chỗ nào yên tĩnh để họp câu lạc bộ	find_room
+có chỗ nào để làm đồ án không	find_room
+cần đặt phòng yên tĩnh cho hai đứa chiều nay	book_room
+Cancel lịch thứ 4 được không	cancel_booking
+đăng ký phòng có máy chiếu ngày kia để học bài	book_room
+trong 2 tiếng cho 3 người một phòng A-203	book_room
+giữ phòng A-203 sáng mai lúc 9h cho em ạ	book_room
+Đăng ký phòng a-203 từ 7 giờ tới 9 giờ để ôn thi	book_room
+How are you nhé	other
+ok cool nhé	other
+i don't need a room in building B anymore	cancel_booking
+cancel lịch nha ạ	cancel_booking
+Không cần phòng nhỏ nữa, huỷ ạ	cancel_booking
+xoá lịch đặt chỗ ngồi nhé	cancel_booking
+có phòng rộng nào cho hai đứa không.	find_room
+có phòng B-104 nào cho 3 người không	find_room
+Reserve the seminar room this afternoon at 7pm	book_room
+danh sach lich dat cua minh!	view_bookings
+Kiểm tra lịch đặt phòng của em	view_bookings
+co phong lab nao ranh khong	find_room
+Đặt lịch phòng c-102 thứ bảy	book_room
+cần đặt phòng tự học cho 8 thành viên để ôn thi hôm nay nhé	book_room
+mình không dùng phòng có điều hoà thứ ba nữa?	cancel_booking
+lịch của tôi cuối tuần	view_bookings
+hoc phi bao nhieu	other
+gợi ý phòng ở toà B để ôn thi!	find_room
+Bạn là ai ạ	other
+Đăng ký phòng có bảng trắng sáng mai lúc 3h chiều để họp câu lạc bộ	book_room
+gợi ý phòng ở toà B để bảo vệ thử	find_room
+em đặt phòng nào thứ ba nhỉ nhé	view_bookings
+phòng có điều hoà nào đang trống	find_room
+huỷ giúp em lịch 15:00 chiều nay	cancel_booking
+tìm chỗ cho hai đứa để học bài!	find_room
+what rooms can fit two of us.	find_room
+xếp phòng C-102 cho 2 bạn	book_room
+diem thi co chua!	other
+còn phòng toà V nào trống không	find_room
+list my reservations.	view_bookings
+không cần phòng rộng 15/12 nữa, huỷ	cancel_booking
+is there a computer lab available today	find_room
+i want to book a quiet room next week	book_room
+cancel lịch sáng mai!	cancel_booking
+thôi khỏi đặt phòng yên tĩnh cuối tuần!	cancel_booking
+kiểm tra phòng tự học hôm nay còn không	find_room
+xoá lịch đặt phòng có bảng trắng thứ 4	cancel_booking
+thôi khỏi đặt phòng có máy chiếu sáng mai	cancel_booking
+huy booking phong co bang trang nhe	cancel_booking
+huy dat phong thu ba giup minh	cancel_booking
+thu vien mo cua khong nhé	other
+lịch đặt ngày kia của em thế nào	view_bookings
+App này dùng sao nhé	other
+đặt lịch phòng có điều hoà chiều mai	book_room
+hiện giờ còn phòng nhỏ không ạ	find_room
+huỷ giúp em lịch từ 7 giờ tới 9 giờ thứ ba	cancel_booking
+are there any labs open on wednesday nhé	find_room
+Hủy đặt phòng thứ ba	cancel_booking
+Are there any labs open tonight	find_room
+book a lab for 4 people this friday at 7pm	book_room
+xem lịch đặt của mình tuần sau	view_bookings
+any free rooms tomorrow morning around noon ạ	find_room
+mình muốn đặt phòng ngày kia giúp em	book_room
+lịch của tôi?	view_bookings
+mở lịch của tôi ạ	view_bookings
+lịch học nhóm của mình 20/12.	view_bookings
+bỏ lịch đặt mai nha	cancel_booking
+Are there any labs open	find_room
+Mình muốn đặt phòng lab tối nay lúc 2 giờ cho mình?	book_room
+nice nhé	other
+thoi khoi dat phong nho tuan sau	cancel_booking
+cho 8 thanh vien muon phong may sang thu 3 tu 7 gio toi 9 gio	book_room
+đăng xuất nhé	other
+tuần này mình đặt bao nhiêu phòng	view_bookings
+Đổi ngôn ngữ nhé	other
+mình cần phòng lab từ 2 đến 4 giờ	book_room
+chỗ nào yên tĩnh để học nhóm.	find_room
+huy phong hoc nhom sang thu 3 luc 2 gio.	cancel_booking
+xem lịch đặt của mình thứ bảy	view_bookings
+my schedule next monday	view_bookings
+Cho mình 1 phòng a-203 từ 13h đến 15h cuối tuần	book_room
+giảng viên dạy môn này là ai	other
+what's the weather ạ	other
+book room A-203 for 8 students tomorrow for two hours.	book_room
+các phòng mình đặt sáng thứ 3	view_bookings
+huỷ booking chỗ ngồi dùm mình	cancel_booking
+Các phòng mình đặt	view_bookings
+lịch đặt 20/12 của em thế nào	view_bookings
+my schedule	view_bookings
+Liệt kê phòng nhỏ trống 20/12!	find_room
+How are you	other
+any free rooms tomorrow.	find_room
+bỏ giữ chỗ phòng học nhóm tuần sau	cancel_booking
+không cần phòng hội thảo tối nay nữa, huỷ	cancel_booking
+đặt lịch phòng có điều hoà tuần sau ạ	book_room
+đặt lịch phòng có bảng trắng thứ 6 lúc 2 giờ nhé	book_room
+có phòng máy nào cho hai đứa không?	find_room
+Đặt phòng a-203 3 người chủ nhật để thuyết trình thử ạ	book_room
+app nay dung sao	other
+co phong toa V nao ranh luc 10 gio khong!	find_room
+lich cua toi hom nay.	view_bookings
+Đặt luôn phòng có bảng trắng trưa nay	book_room
+xem phòng rộng còn trống từ 13h đến 15h thứ bảy	find_room
+toà nào còn phòng toà V trống	find_room
+15/12 còn chỗ nào trống không	find_room
+ngày mai còn chỗ nào trống không	find_room
+kiếm giúp mình phòng yên tĩnh sáng thứ 3 nhé	find_room
+what rooms can fit just me	find_room
+Thư viện mở cửa không!	other
+tìm chỗ cho 2 bạn để ôn thi nhé	find_room
+chỗ nào yên tĩnh để họp câu lạc bộ ạ	find_room
+gợi ý phòng C-102 để bảo vệ thử	find_room
+cho xem lịch đã đặt.	view_bookings
+cho nhóm 5 người mượn phòng học nhóm thứ 2 tuần sau lúc 10 giờ	book_room
+check my bookings!	view_bookings
+delete my booking this friday	cancel_booking
+xem lich dat cua minh chieu nay	view_bookings
+xem lịch đặt của mình trưa nay nhé	view_bookings
+kiếm giúp mình phòng C-102 ạ	find_room
+diem thi co chua	other
+show available rooms this friday	find_room
+xem lich dat cua minh sang mai	view_bookings
+cho mình 1 phòng ở toà B từ 13h đến 15h chiều nay nhé	book_room
+tìm phòng lab hôm nay	find_room
+cac phong minh dat thu 4	view_bookings
+Em đặt phòng nào thứ 6 nhỉ	view_bookings
+hien gio con lab AI khong?	find_room
+xem lịch đặt của mình hôm nay ạ	view_bookings
+which rooms are free on monday	find_room
+is there a lab available	find_room
+các phòng mình đặt trưa nay	view_bookings
+danh sách lịch đặt của mình?	view_bookings
+có phòng B-104 nào rảnh không	find_room
+chào bạn ạ	other
+please reserve a whiteboard room for 8 students	book_room
+nhom minh ban roi, huy phong 15/12	cancel_booking
+tìm chỗ cho cả nhóm để bảo vệ thử	find_room
+xếp phòng A-203 cho một mình sáng mai	book_room
+do i have any bookings on monday	view_bookings
+cac phong minh dat sang thu 3?	view_bookings
+minh co booking nao sap toi khong	view_bookings
+schedule a study room next week for two hours	book_room
+co phong co may chieu nao ranh luc 10 gio khong	find_room
+is there a computer lab available on wednesday ạ	find_room
+kể chuyện cười đi.	other
+trưa nay khoảng 14h cho 6 người một phòng tự học cho em	book_room
+is there a quiet room available today	find_room
+can you book a room in building B at 7pm	book_room
+mình đã đặt những phòng nào nhé	view_bookings
+is there a quiet room available	find_room
+ban khoe khong?	other
+sang thu 3 minh co lich phong nao khong	view_bookings
+minh lay phong co dieu hoa khung chu nhat nhe	book_room
+Mình không dùng phòng tự học tuần sau nữa	cancel_booking
+xem lịch đặt của mình chủ nhật	view_bookings
+Thứ 4 mình có lịch phòng nào không	view_bookings
+bỏ lịch đặt tuần sau được không	cancel_booking
+rut lai lich dat ngay kia	cancel_booking
+điểm thi có chưa nhé	other
+are there any labs open this afternoon	find_room
+Giữ chỗ chỗ ngồi dùm mình!	book_room
+Cho 3 người mượn phòng c-102 tuần sau lúc 10 giờ?	book_room
+xem phòng máy còn trống trưa nay	find_room
+cancel lich hom nay giup minh	cancel_booking
+cancel a room with a projector on wednesday at 7pm.	cancel_booking
+Bỏ giữ chỗ phòng có bảng trắng ngày mai	cancel_booking
+huỷ giúp em lịch trong 2 tiếng chủ nhật?	cancel_booking
+do i have any bookings on monday.	view_bookings
+cac phong minh dat?	view_bookings
+liet ke phong rong trong toi nay	find_room
+liệt kê phòng nhỏ trống thứ bảy	find_room
+Mở lịch của tôi	view_bookings
+find a room with a projector for my team	find_room
+mình muốn đặt phòng toà V thứ 4 lúc 2 giờ với	book_room
+hold a room in building B for us tomorrow morning for two hours	book_room
+Gợi ý phòng có bảng trắng?	find_room
+lịch học nhóm của mình ạ	view_bookings
+Xem giúp mình đã đặt chưa	view_bookings
+hủy đặt phòng 20/12 nhé ạ	cancel_booking
+hôm nay có mưa không!	other
+đặt lịch phòng lab thứ 6 9h30.	book_room
+lấy phòng máy cho em	book_room
+an com chua!	other
+bỏ lịch đặt sáng mai cho mình.	cancel_booking
+Tuần này mình đặt bao nhiêu phòng	view_bookings
+which rooms are free next week	find_room
+dat phong yen tinh nhom minh 20/12	book_room
+find a room with a projector for two of us nhé	find_room
+huỷ booking phòng hội thảo giúp mình ạ	cancel_booking
+cho 8 thành viên mượn phòng nhỏ ngày mai	book_room
+phòng nào phù hợp cho 10 người	find_room
+em đặt phòng nào ngày kia nhỉ	view_bookings
+giảng viên dạy môn này là ai.	other
+huỷ lịch phòng học nhóm sáng thứ 3 ạ	cancel_booking
+Hi there	other
+cuoi tuan minh co lich phong nao khong nhé	view_bookings
+book phòng có bảng trắng thứ 2 tuần sau từ 9h-11h giúp mình	book_room
+Never mind	other
+get me a room with a projector at 7pm!	book_room
+Check my bookings	view_bookings
+giữ chỗ phòng máy thứ năm cho mình.	book_room
+show available rooms next monday	find_room
+lich dat chieu nay cua em the nao	view_bookings
+schedule room A-203 next monday	book_room
+help nhé	other
+what can you do?	other
+lịch thi cuối kỳ ạ	other
+huỷ giúp em lịch chủ nhật	cancel_booking
+cac phong minh dat.	view_bookings
+mình muốn đặt phòng lab chiều nay!	book_room
+i want to book a lab ạ	book_room
+What's on my calendar today	view_bookings
+Search for a study room tomorrow morning	find_room
+chỗ nào yên tĩnh?	find_room
+cho nao yen tinh	find_room
+em dat phong nao thu ba nhi	view_bookings
+what's on my calendar on tuesday	view_bookings
+Hôm nay có mưa không.	other
+which rooms are free on the weekend	find_room
+xin chao	other
+is there a study room available	find_room
+hủy đặt phòng được không.	cancel_booking
+tell me a joke?	other
+không cần phòng yên tĩnh ngày kia nữa, huỷ cho em.	cancel_booking
+app nay dung sao nhé	other
+tìm chỗ cho 6 người để ôn thi	find_room
+get me a quiet room on wednesday ạ	book_room
+mình lấy phòng tự học khung từ 13h đến 15h nhé	book_room
+minh co booking nao sap toi khong.	view_bookings
+dat luon phong tu hoc thu nam	book_room
+cancel lịch tuần sau dùm mình	cancel_booking
+có phòng có máy chiếu nào rảnh 9h30 không	find_room
+do i have any bookings	view_bookings
+toà nào còn phòng rộng trống	find_room
+cho 10 người mượn phòng yên tĩnh thứ 4	book_room
+app này dùng sao nhé	other
+thôi khỏi đặt phòng hội thảo ngày mai!	cancel_booking
+cho hai đứa mượn phòng B-104 chiều nay từ 2 đến 4 giờ ạ	book_room
+phong B-104 nao dang trong	find_room
+có phòng hội thảo nào cho nhóm mình không?	find_room
+huỷ hết lịch mai	cancel_booking
+mình có lịch phòng nào không!	view_bookings
+cho 6 người mượn phòng A-203 thứ 2 khoảng 14h	book_room
+bạn khỏe không?	other
+các phòng mình đặt chiều nay	view_bookings
+what's on my calendar on monday	view_bookings
+xoá lịch đặt phòng hội thảo 15/12	cancel_booking
+lich thi cuoi ky	other
+hom nay co mua khong!	other
+em muon muon phong hoi thao 20/12 giup minh nhé	book_room
+book a quiet room for my team from 1 to 3pm	book_room
+What's the weather	other
+cho xem lịch đã đặt	view_bookings
+thôi.	other
+phong co dieu hoa nao co may chieu	find_room
+is there a room in building B available next week.	find_room
+cancel lịch thứ 2	cancel_booking
+cancel lịch ngày mai.	cancel_booking
+gửi xe ở đâu nhé	other
+dang xuat	other
+Em đặt phòng nào thứ ba nhỉ!	view_bookings
+hiện giờ còn phòng C-102 không nhé	find_room
+reserve room A-203	book_room
+đặt phòng B-104 nhóm mình thứ năm để bảo vệ thử	book_room
+kiếm giúp mình phòng ngày kia	find_room
+get me a study room tonight at 3 o'clock	book_room
+đặt lịch chỗ ngồi trưa nay từ 9h-11h	book_room
+các phòng mình đặt	view_bookings
+huỷ giúp em lịch thứ 2	cancel_booking
+we can't make it, cancel a computer lab?	cancel_booking
+what rooms can fit a group of 6	find_room
+hold a study room for us at 2pm	book_room
+Phòng hội thảo nào đang trống	find_room
+rút lại lịch đặt thứ ba	cancel_booking
+em đặt phòng nào mai nhỉ	view_bookings
+list my reservations	view_bookings
+Thôi khỏi đặt chỗ ngồi cuối tuần nhé	cancel_booking
+phong nao phu hop cho 2 ban	find_room
+where is the canteen nhé	other
+Mình muốn đặt chỗ ngồi trưa nay khoảng 14h dùm mình!	book_room
+Hủy đặt phòng tối nay với	cancel_booking
+wifi mat khau la gi!	other
+Thứ 4 còn chỗ nào trống không ạ	find_room
+đăng ký phòng máy 15/12 để bảo vệ thử nhé	book_room
+chào bạn!	other
+which rooms are free tomorrow	find_room
+lịch thi cuối kỳ	other
+remove my booking for a quiet room	cancel_booking
+xem lich dat cua minh thu 2 tuan sau.	view_bookings
+có phòng toà V nào cho 10 người không.	find_room
+đặt luôn phòng nhỏ ngày kia	book_room
+get me a room tomorrow for two hours	book_room
+bye	other
+Em đặt phòng nào thứ bảy nhỉ ạ	view_bookings
+cho xem lich da dat.	view_bookings
+tìm chỗ cho 6 người để học nhóm ạ	find_room
+remove my booking for a computer lab	cancel_booking
+tam biet.	other
+huy dat phong thu bay dum minh.	cancel_booking
+suggest the seminar room for studying	find_room
+xem giúp mình đã đặt chưa.	view_bookings
+chiều nay cho nhóm mình một phòng có điều hoà nhé	book_room
+find a quiet room for a group of 6	find_room
+đặt chỗ lúc 10 giờ cho 6 người	book_room
+lịch học nhóm của mình thứ 6	view_bookings
+có phòng máy nào rảnh không	find_room
+lịch học nhóm của mình thứ 4 ạ	view_bookings
+tam biet!	other
+đặt phòng nhỏ cả nhóm hôm nay để học bài	book_room
+lấy phòng có máy chiếu hôm nay 15:00 giúp mình	book_room
+em đặt phòng nào chủ nhật nhỉ.	view_bookings
+thôi?	other
+Lấy chỗ ngồi chủ nhật 8 giờ sáng nhé	book_room
+dat phong hai dua thu nam	book_room
+Tìm chỗ cho cả nhóm?	find_room
+căn tin ở đâu.	other
+Good morning	other
+cac phong minh dat sang mai nhé	view_bookings
+phòng có máy chiếu nào đang trống	find_room
+hiện giờ còn phòng có bảng trắng không	find_room
+lich hoc nhom cua minh cuoi tuan nhé	view_bookings
+mở lịch của tôi!	view_bookings
+huỷ lịch chỗ ngồi ngày kia giúp em	cancel_booking
+cần đặt phòng lab cho 3 người để họp câu lạc bộ sáng thứ 3	book_room
+any free rooms this afternoon at 2pm	find_room
+cancel my booking on tuesday	cancel_booking
+I don't need a room in building b anymore ạ	cancel_booking
+huỷ phòng có máy chiếu thứ năm ạ	cancel_booking
+any free rooms on tuesday.	find_room
+giữ phòng hội thảo thứ năm lúc 10 giờ cho em	book_room
+Thôi khỏi đặt chỗ ngồi chiều mai	cancel_booking
+đăng xuất	other
+huỷ lịch phòng toà V hôm nay nha	cancel_booking
+i want to book a study room tomorrow morning	book_room
+Thank you!	other
+lich cua toi toi nay	view_bookings
+xem giúp mình đã đặt chưa ạ	view_bookings
+em muốn mượn chỗ ngồi 15/12 từ 7 giờ tới 9 giờ với	book_room
+nhóm mình bận rồi, huỷ phòng mai	cancel_booking
+remove my booking for a room	cancel_booking
+book a room with a projector for a group of 6 this afternoon from 9 to 11	book_room
+bỏ giữ chỗ chỗ ngồi chủ nhật	cancel_booking
+is there a whiteboard room available on the weekend	find_room
+remove my booking for a room in building B!	cancel_booking
+đổi mật khẩu thế nào!	other
+suggest a room with a projector for studying ạ	find_room
+lịch học nhóm của mình thứ 2 tuần sau	view_bookings
+reserve giúp mình phòng yên tĩnh ngày kia 9h30	book_room
+huỷ booking phòng B-104 cho em	cancel_booking
+help ạ	other
+mình lấy phòng C-102 khung từ 7 giờ tới 9 giờ nhé	book_room
+liet ke phong may trong cuoi tuan ạ	find_room
+which rooms are free next monday	find_room
+tìm chỗ cho nhóm 5 người để ôn thi	find_room
+cancel lịch thứ 2 tuần sau	cancel_booking
+lịch đặt thứ năm của em thế nào	view_bookings
+what rooms can fit 8 students	find_room
+Lịch thi cuối kỳ?	other
+thôi khỏi đặt phòng rộng trưa nay	cancel_booking
+danh sach lich dat cua minh	view_bookings
+find a whiteboard room for 4 people	find_room
+hay quá ạ	other
+cancel lịch tối nay được không	cancel_booking
+huy booking phong co bang trang	cancel_booking
+đặt lịch phòng nhỏ thứ năm lúc 10 giờ?	book_room
+lịch học nhóm của mình.	view_bookings
+reserve giúp mình phòng toà V trưa nay 9h30	book_room
+goi y phong lab	find_room
+toà nào còn phòng tự học trống nhé	find_room
+ke chuyen cuoi di ạ	other
+lịch đặt thứ 6 của em thế nào	view_bookings
+cho 4 nguoi muon phong hoi thao thu 2 tuan sau	book_room
+do i have any bookings next week	view_bookings
+wifi mật khẩu là gì nhé	other
+tạo lịch đặt phòng máy	book_room
+cuối tuần mình có lịch phòng nào không	view_bookings
+Bạn khỏe không ạ	other
+cancel a study room at 10.	cancel_booking
+lịch của tôi nhé	view_bookings
+are there any labs open next week	find_room
+không cần phòng lab thứ 6 nữa, huỷ dùm mình	cancel_booking
+diem thi co chua nhé	other
+my schedule tomorrow	view_bookings
+hủy đặt phòng thứ 6	cancel_booking
+co phong co may chieu nao cho 10 nguoi khong	find_room
+where is the canteen?	other
+do i have any bookings next monday	view_bookings
+huỷ booking phòng B-104 giúp mình	cancel_booking
+reserve giúp mình chỗ ngồi tối nay từ 7 giờ tới 9 giờ	book_room
+cảm ơn?	other
+tìm chỗ cho hai đứa để học nhóm	find_room
+what rooms can fit two of us	find_room
+bạn là ai!	other
+Schedule a study room next monday	book_room
+Giữ phòng c-102 ngày mai ạ	book_room
+rút lại lịch đặt	cancel_booking
+Học phí bao nhiêu nhé	other
+tạo lịch đặt phòng tự học thứ bảy 8 giờ sáng	book_room
+hom nay con cho nao trong khong!	find_room
+gợi ý phòng có điều hoà để làm đồ án	find_room
+đặt chỗ thứ năm cho 2 bạn	book_room
+Mình có lịch phòng nào không	view_bookings
+ban la ai.	other
+mo lich cua toi	view_bookings
+phòng hội thảo nào đang trống	find_room
+xin chào.	other
+kiem tra lich dat phong cua em nhé	view_bookings
+dat luon phong tu hoc chieu nay nhé	book_room
+xem phòng ở toà B còn trống 9h30 sáng thứ 3	find_room
+tìm chỗ cho 4 người để họp câu lạc bộ	find_room
+chiều mai còn chỗ nào trống không	find_room
+thank you.	other
+Who are you	other
+delete my booking on monday	cancel_booking
+thôi khỏi đặt phòng máy	cancel_booking
+đặt phòng toà V 3 người cuối tuần 9h30 để thuyết trình thử	book_room
+toa nao con phong co dieu hoa trong?	find_room
+tim cho cho 6 nguoi de on thi.	find_room
+Ok	other
+cảm ơn ạ	other
+bạn khỏe không nhé	other
+dat lich phong B-104 tuan sau	book_room
+xoá lịch đặt phòng máy ngày mai	cancel_booking
+hiện giờ còn phòng rộng không	find_room
+Reserve a room in building b next week?	book_room
+Lịch của tôi sáng mai	view_bookings
+đổi ngôn ngữ?	other
+an com chua	other
+lịch học nhóm của mình ngày mai	view_bookings
+Can you book room a-203 from 9 to 11 today ạ	book_room
+hủy đặt phòng thứ 2 dùm mình	cancel_booking
+is there a lab available nhé	find_room
+thu vien mo cua khong	other
+tìm phòng	find_room
+em đặt phòng nào thứ năm nhỉ!	view_bookings
+Help	other
+get me a computer lab!	book_room
+where is the canteen	other
+không cần phòng yên tĩnh thứ năm nữa, huỷ giúp em?	cancel_booking
+bạn khỏe không	other
+Hi there?	other
+xem lịch đặt của mình cuối tuần	view_bookings
+minh da dat nhung phong nao ạ	view_bookings
+phòng máy nào đang trống	find_room
+minh khong dung phong C-102 mai nua	cancel_booking
+reserve giup minh phong nho thu ba	book_room
+hoc phi bao nhieu?	other
+đặt chỗ thứ 6 9h30 cho 10 người	book_room
+lich hoc nhom cua minh thu 2 tuan sau	view_bookings
+rút lại lịch đặt thứ bảy	cancel_booking
+mình không dùng chỗ ngồi chủ nhật nữa?	cancel_booking
+còn phòng lab nào trống hôm nay không!	find_room
+Which rooms did i reserve.	view_bookings
+ngày mai mình có lịch phòng nào không	view_bookings
+giu phong hoi thao tuan sau 9h30 giup em	book_room
+khong can phong lab thu 2 nua, huy	cancel_booking
+kiem giup minh phong toa V tuan sau ạ	find_room
+còn phòng B-104 nào trống chiều mai không.	find_room
+xoá lịch đặt phòng tự học mai	cancel_booking
+bỏ giữ chỗ phòng có bảng trắng ngày mai	cancel_booking
+mình có lịch phòng nào không ạ	view_bookings
+có phòng hội thảo nào cho 4 người không nhé	find_room
+cần đặt phòng toà V cho 10 người để thuyết trình thử sáng thứ 3	book_room
+phòng nào phù hợp cho 2 bạn!	find_room
+mình không dùng phòng thứ bảy nữa.	cancel_booking
+kiem tra lich dat phong cua em	view_bookings
+can you book a computer lab from 1 to 3pm today	book_room
+i don't need a lab tomorrow anymore	cancel_booking
+cho 2 bạn mượn phòng nhỏ chiều mai lúc 10 giờ	book_room
+Lấy phòng rộng mai trong 2 tiếng cho mình	book_room
+lịch đặt chủ nhật của em thế nào	view_bookings
+lich dat cua em the nao	view_bookings
+căn tin ở đâu ạ	other
+Gửi xe ở đâu	other
+Liệt kê phòng học nhóm trống	find_room
+mình muốn đặt phòng máy thứ 2 tuần sau ạ	book_room
+goi y phong A-203 de hoc nhom	find_room
+what did i book this afternoon nhé	view_bookings
+các phòng mình đặt tối nay.	view_bookings
+ban lam duoc gi	other
+mình muốn đặt phòng yên tĩnh ngày kia 15:00 được không	book_room
+show available rooms next week	find_room
+đặt phòng ở toà B 6 người cuối tuần từ 13h đến 15h để học bài.	book_room
+Thank you	other
+Huỷ lịch phòng ở toà b hôm nay được không!	cancel_booking
+Phòng nào còn slot sáng mai?	find_room
+tìm phòng B-104 trưa nay trong 2 tiếng	find_room
+Tìm chỗ cho 6 người để tự học	find_room
+thư viện mở cửa không.	other
+lich dat cua em the nao.	view_bookings
+we can't make it, cancel the seminar room ạ	cancel_booking
+còn phòng B-104 nào trống thứ 2 tuần sau không	find_room
+cancel room A-203 at 10	cancel_booking
+mình có lịch phòng nào không	view_bookings
+what rooms can fit just me.	find_room
+can you book a computer lab this friday.	book_room
+Wifi mật khẩu là gì	other
+do i have any bookings this friday!	view_bookings
+lich cua toi 15/12	view_bookings
+i need to reserve a whiteboard room on wednesday at 10	book_room
+What did i book tomorrow	view_bookings
+what time is it nhé	other
+what rooms can fit my team	find_room
+mình có booking nào sắp tới không	view_bookings
+huỷ phòng ở toà B thứ 2 tuần sau 8 giờ sáng	cancel_booking
+kiểm tra phòng A-203 cuối tuần lúc 3h chiều còn không nhé	find_room
+thứ 2 tuần sau mình có lịch phòng nào không	view_bookings
+what's on my calendar this friday	view_bookings
+cho xem lich da dat?	view_bookings
+huỷ lịch phòng hội thảo thứ 4 ạ	cancel_booking
+mình đã đặt những phòng nào?	view_bookings
+minh khong dung phong hoc nhom hom nay nua	cancel_booking
+tạo lịch đặt phòng lab sáng mai	book_room
+Phòng nào phù hợp cho nhóm mình.	find_room
+my schedule?	view_bookings
+Thank you?	other
+tìm chỗ cho 4 người để thuyết trình thử	find_room
+xoa lich dat lab AI thu 2 tuan sau ạ	cancel_booking
+Giảng viên dạy môn này là ai	other
+show available rooms tomorrow?	find_room
+liệt kê phòng toà V trống	find_room
+hold a room in building B for us next week	book_room
+xem lịch đặt của mình 20/12 ạ	view_bookings
+đặt chỗ thứ ba cho 8 thành viên	book_room
+thứ 4 mình có lịch phòng nào không	view_bookings
+what did i book next monday	view_bookings
+mình muốn đặt phòng máy giúp em	book_room
+tạo lịch đặt phòng yên tĩnh 20/12 lúc 9h.	book_room
+mình có booking nào sắp tới không?	view_bookings
+điểm thi có chưa!	other
+hello nhé	other
+phòng nào phù hợp cho một mình	find_room
+search for the seminar room tomorrow morning	find_room
+mình có booking nào sắp tới không.	view_bookings
+where is the canteen ạ	other
+cho minh 1 phong co dieu hoa trong 2 tieng thu ba!	book_room
+đặt chỗ 15/12 từ 7 giờ tới 9 giờ cho cả nhóm	book_room
+xoa lich dat phong may trua nay	cancel_booking
+hủy đặt phòng thứ 2 nhé	cancel_booking
+Có phòng máy nào cho 2 bạn không	find_room
+huỷ hết lịch	cancel_booking
+Em muốn mượn phòng b-104 chiều mai 8 giờ sáng với nhé	book_room
+dat phong lab 2 ban tuan sau luc 7h toi de hoc nhom	book_room
+mình đã đặt những phòng nào	view_bookings
+what's on my calendar on the weekend nhé	view_bookings
+em muốn mượn phòng rộng thứ bảy	book_room
+thanks	other
+lịch đặt chiều mai của em thế nào ạ	view_bookings
+Hello nhé	other
+phong nao con slot ngay kia	find_room
+phong hoi thao nao co may chieu	find_room
+reserve giúp mình phòng có điều hoà tuần sau	book_room
+Hello	other
+tìm chỗ cho 10 người để thuyết trình thử	find_room
+Search for a quiet room this friday	find_room
+bỏ giữ chỗ phòng tự học chủ nhật	cancel_booking
+thôi khỏi đặt phòng A-203 thứ 2 tuần sau!	cancel_booking
+tạo lịch đặt phòng thứ 2 lúc 2 giờ	book_room
+drop my reservation	cancel_booking
+mình buồn quá!	other
+Các phòng mình đặt ngày mai.	view_bookings
+lịch của tôi thứ ba	view_bookings
+hien gio con phong tu hoc khong	find_room
+xoá lịch đặt phòng học nhóm	cancel_booking
+search for the seminar room!	find_room
+Schedule a quiet room on tuesday	book_room
+cancel room A-203 on wednesday for two hours!	cancel_booking
+book phòng trưa nay dùm mình	book_room
+sáng thứ 3 15:00 cho 6 người một phòng A-203 giúp em	book_room
+Đặt chỗ cho 10 người	book_room
+which rooms are free on tuesday	find_room
+không cần phòng lab thứ 2 nữa, huỷ với	cancel_booking
+help?	other
+cho mình 1 phòng B-104 lúc 10 giờ hôm nay?	book_room
+delete my booking next week	cancel_booking
+đăng ký phòng học nhóm cuối tuần để tự học	book_room
+an com chua nhé	other
+kiểm tra phòng hội thảo trưa nay 8 giờ sáng còn không	find_room
+đặt chỗ ngồi 3 người tuần sau 15:00 để bảo vệ thử?	book_room
+chỗ nào yên tĩnh để ôn thi	find_room
+chào bạn	other
+huy booking phong cho minh	cancel_booking
+mở lịch của tôi	view_bookings
+Đăng xuất	other
+bỏ giữ chỗ phòng học nhóm mai	cancel_booking
+căn tin ở đâu	other
+em đặt phòng nào sáng thứ 3 nhỉ	view_bookings
+book a computer lab for 8 students tomorrow from 1 to 3pm	book_room
+xoa lich dat phong may toi nay?	cancel_booking
+what did i book this afternoon	view_bookings
+tìm chỗ cho 6 người	find_room
+kiem tra lich dat phong cua em ạ	view_bookings

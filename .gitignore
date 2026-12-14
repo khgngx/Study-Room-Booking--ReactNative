@@ -41,3 +41,9 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Python env for ml/ training
+.venv/
+ml/artifacts/
+ai-service/models/*
+!ai-service/models/.gitkeep

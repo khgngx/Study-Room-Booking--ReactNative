@@ -14,6 +14,7 @@ import { ManageRoomsScreen } from '../screens/shared/ManageRoomsScreen';
 import { ProfileScreen } from '../screens/shared/ProfileScreen';
 import { ScanScreen } from '../screens/staff/ScanScreen';
 import { ShiftBookingsScreen } from '../screens/staff/ShiftBookingsScreen';
+import { AssistantScreen } from '../screens/student/AssistantScreen';
 import { MyBookingsScreen } from '../screens/student/MyBookingsScreen';
 import { RoomDetailScreen } from '../screens/student/RoomDetailScreen';
 import { RoomListScreen } from '../screens/student/RoomListScreen';
@@ -90,6 +91,7 @@ function ExploreNavigator() {
     <ExploreStack.Navigator screenOptions={stackOptions()}>
       <ExploreStack.Screen name="RoomList" component={RoomListScreen} options={{ headerShown: false }} />
       <ExploreStack.Screen name="RoomDetail" component={RoomDetailScreen} options={{ title: '' }} />
+      <ExploreStack.Screen name="Assistant" component={AssistantScreen} options={{ title: translate('Trợ lý AI') }} />
     </ExploreStack.Navigator>
   );
 }

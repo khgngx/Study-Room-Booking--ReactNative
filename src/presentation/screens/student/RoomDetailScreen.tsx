@@ -14,7 +14,8 @@ import { PresencePill } from '../../components/PresencePill';
 import { CustomTimeSheet } from '../../components/CustomTimeSheet';
 import { DaySchedule, scheduleOffset, type ScheduleBooking } from '../../components/DaySchedule';
 import { Hatch } from '../../components/Hatch';
-import { EQUIPMENT_ICON, EQUIPMENT_LABEL, formatLocation, givenName, READ_ONLY_MESSAGE, ROOM_TYPE_LABEL } from '../../components/labels';
+import { EQUIPMENT_ICON, EQUIPMENT_LABEL, formatLocation, givenName, ROOM_TYPE_LABEL } from '../../components/labels';
+import { bookingFailureMessage as failureMessage, formatOpeningHours, type BookingFailure } from '../../components/bookingMessages';
 import { Divider, EmptyState, ReadOnlyBanner } from '../../components/Layout';
 import { QRPassModal } from '../../components/QRPassModal';
 import { ROOM_TONE_DOT } from '../../components/RoomCard';
@@ -38,14 +39,14 @@ import { toggleSelection } from '../../../domain/selection';
 import { generateSlots } from '../../../domain/slots';
 import { dateFromKey, formatDateKey, formatDuration, formatMinutes, formatRange, minutesOfDay, nextDateKeys } from '../../../domain/time';
 import { getDayRange, getDaySegments, getScheduleStart, subtractRanges } from '../../../domain/timeline';
-import type { Booking, Policy } from '../../../domain/types';
+import type { Booking } from '../../../domain/types';
 import { useNow } from '../../hooks/useNow';
 import { useCanAct } from '../../hooks/usePresence';
 import type { ExploreStackParams } from '../../navigation/types';
 import { confirmDestructive, showMessage } from '../../../services/dialog';
 import { pickImage, resolveImage } from '../../../services/images';
 import { useAccountStore } from '../../store/useAccountStore';
-import { useBookingStore, type CreateBookingResult } from '../../store/useBookingStore';
+import { useBookingStore } from '../../store/useBookingStore';
 import { useMaintenanceReportStore } from '../../store/useMaintenanceReportStore';
 import { usePolicyStore } from '../../store/usePolicyStore';
 import { useRoomStore } from '../../store/useRoomStore';
@@ -55,41 +56,6 @@ import { colors, radius, spacing } from '../../theme/tokens';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
-
-type BookingFailure = Extract<CreateBookingResult, { ok: false }>['reason'];
-
-const formatOpeningHours = (policy: Policy) => policy.openingWindows.map((window) => `${window.start} – ${window.end}`).join(', ');
-
-function failureMessage(reason: BookingFailure, policy: Policy): string {
-  switch (reason) {
-    case 'maintenance':
-      return 'Phòng đang bảo trì nên chưa thể đặt.';
-    case 'past':
-      return 'Giờ bắt đầu đã qua. Vui lòng chọn giờ muộn hơn.';
-    case 'mine':
-      return 'Bạn đã đặt phòng này trong khoảng giờ đó rồi.';
-    case 'booked':
-      return 'Khoảng giờ này trùng với lượt đặt của người khác.';
-    case 'user_overlap':
-      return 'Bạn đã có phòng khác trong khoảng giờ này.';
-    case 'daily_limit':
-      return `Bạn đã đặt đủ ${policy.maxBookingsPerDay} ca cho ngày này.`;
-    case 'too_short':
-      return `Mỗi ca cần ít nhất ${MIN_BOOKING_MINUTES} phút và giờ kết thúc phải sau giờ bắt đầu.`;
-    case 'too_long':
-      return `Mỗi ca tối đa ${formatDuration(policy.slotMinutes)}.`;
-    case 'too_far':
-      return `Chỉ đặt trước được tối đa ${BOOKING_HORIZON_DAYS} ngày.`;
-    case 'outside_hours':
-      return `Chỉ đặt được trọn trong một khoảng mở cửa: ${formatOpeningHours(policy)}.`;
-    case 'forbidden':
-      return 'Chỉ tài khoản sinh viên mới đặt được phòng.';
-    case 'inactive':
-      return READ_ONLY_MESSAGE;
-    case 'room_not_found':
-      return 'Phòng này không còn tồn tại.';
-  }
-}
 
 /** Custom times default to the next five-minute mark, so "now" is never offered as a start. */
 const NEXT_START_STEP = 5;

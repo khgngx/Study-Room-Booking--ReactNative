@@ -65,3 +65,17 @@ jest.mock('@sentry/react-native', () => ({
   captureException: jest.fn(),
   wrap: (component) => component,
 }));
+
+// expo-audio's recorder is a native SharedObject absent under jest-expo; tests never record.
+jest.mock('expo-audio', () => ({
+  AudioQuality: { MIN: 0, LOW: 32, MEDIUM: 64, HIGH: 96, MAX: 127 },
+  IOSOutputFormat: { LINEARPCM: 'lpcm', MPEG4AAC: 'aac ' },
+  requestRecordingPermissionsAsync: jest.fn(async () => ({ granted: false, status: 'denied', canAskAgain: true, expires: 'never' })),
+  setAudioModeAsync: jest.fn(async () => undefined),
+  useAudioRecorder: jest.fn(() => ({
+    prepareToRecordAsync: jest.fn(async () => undefined),
+    record: jest.fn(),
+    stop: jest.fn(async () => undefined),
+    uri: null,
+  })),
+}));

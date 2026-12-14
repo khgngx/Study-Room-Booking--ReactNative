@@ -122,6 +122,7 @@ export function RoomListScreen({ navigation }: NativeStackScreenProps<ExploreSta
             {summary}
           </AppText>
         </View>
+        <IconButton icon="sparkles-outline" label="Trợ lý AI: đặt phòng bằng câu nói" onPress={() => navigation.navigate('Assistant')} />
         <IconButton icon={searchOpen ? 'close' : 'search'} label={searchOpen ? 'Đóng tìm kiếm' : 'Tìm phòng'} onPress={searchOpen ? closeSearch : () => setSearchOpen(true)} />
         <IconButton icon="options-outline" label={`Bộ lọc, đang bật ${advancedCount}`} badge={advancedCount} onPress={() => setSheetOpen(true)} />
       </View>
