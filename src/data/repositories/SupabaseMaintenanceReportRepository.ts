@@ -30,6 +30,20 @@ function fromRow(row: DbReportRow): MaintenanceReport {
   };
 }
 
+const REMOTE_REHYDRATE_TIMEOUT_MS = 4_000;
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return Promise.race([
+    promise,
+    new Promise<T>((_resolve, reject) => {
+      timer = setTimeout(() => reject(new Error('Rehydrate timeout')), ms);
+    }),
+  ]).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
+}
+
 function upsertReport(reports: MaintenanceReport[], incoming: MaintenanceReport): MaintenanceReport[] {
   const index = reports.findIndex((item) => item.id === incoming.id);
   if (index === -1) return [incoming, ...reports];
@@ -63,19 +77,24 @@ export class SupabaseMaintenanceReportRepository implements ManagedMaintenanceRe
 
   async rehydrate(): Promise<void> {
     try {
-      const { data: sessionData } = await this.client.auth.getSession();
-      if (!sessionData.session) {
-        this.box.setState({ reports: [] });
-        return;
-      }
-      const { data, error } = await this.client
-        .from('maintenance_reports')
-        .select('*')
-        .order('created_at', { ascending: false });
-      if (error) throw toDomainError(error);
-      this.box.setState({ reports: ((data ?? []) as DbReportRow[]).map(fromRow) });
+      await withTimeout(
+        (async () => {
+          const { data: sessionData } = await this.client.auth.getSession();
+          if (!sessionData.session) {
+            this.box.setState({ reports: [] });
+            return;
+          }
+          const { data, error } = await this.client
+            .from('maintenance_reports')
+            .select('*')
+            .order('created_at', { ascending: false });
+          if (error) throw toDomainError(error);
+          this.box.setState({ reports: ((data ?? []) as DbReportRow[]).map(fromRow) });
+        })(),
+        REMOTE_REHYDRATE_TIMEOUT_MS,
+      );
     } catch {
-      // Extensions migration may not have been run yet; stay clean.
+      // Extensions migration may not have been run yet or request timed out; stay clean.
     } finally {
       this.box.markHydrated();
     }

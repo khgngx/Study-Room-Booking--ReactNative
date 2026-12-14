@@ -222,11 +222,29 @@ export function subscribeRepositoriesHydration(listener: () => void): () => void
   return () => unsubscribers.forEach((unsubscribe) => unsubscribe());
 }
 
+let inflightRehydrate: Promise<void> | null = null;
+let pendingRehydrate = false;
+
 export async function rehydrateRepositories(): Promise<void> {
-  await Promise.allSettled([
-    outboxRepositoryInstance.rehydrate(),
-    ...managedRepositories.map((repo) => repo.rehydrate()),
-  ]);
+  if (inflightRehydrate) {
+    pendingRehydrate = true;
+    return inflightRehydrate;
+  }
+
+  const run = async () => {
+    do {
+      pendingRehydrate = false;
+      await Promise.allSettled([
+        outboxRepositoryInstance.rehydrate(),
+        ...managedRepositories.map((repo) => repo.rehydrate()),
+      ]);
+    } while (pendingRehydrate);
+  };
+
+  inflightRehydrate = run().finally(() => {
+    inflightRehydrate = null;
+  });
+  return inflightRehydrate;
 }
 
 /**
@@ -267,10 +285,16 @@ export function startConnectivitySync(): () => void {
 }
 
 if (isSupabaseBackend) {
+  let lastAuthUserId: string | null | undefined;
   // Kick off initial hydration immediately so App.tsx never stalls waiting for auth events.
   void rehydrateRepositories();
   authService.onAuthStateChange((userId) => {
-    void bookingRepository.setSession(userId ? { userId } : null);
-    void rehydrateRepositories();
+    // Never invoke Supabase client queries synchronously inside onAuthStateChange (supabase-js v2 auth lock).
+    setTimeout(() => {
+      if (userId === lastAuthUserId && userId === null) return;
+      lastAuthUserId = userId;
+      void bookingRepository.setSession(userId ? { userId } : null);
+      void rehydrateRepositories();
+    }, 0);
   });
 }

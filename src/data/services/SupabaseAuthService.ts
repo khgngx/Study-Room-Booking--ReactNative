@@ -10,6 +10,28 @@ import type {
 import type { User } from '../../domain/types';
 
 const normalizeEmail = (email: string) => email.trim().toLowerCase();
+const AUTH_TIMEOUT_MS = 12_000;
+const PROFILE_LOOKUP_TIMEOUT_MS = 4_000;
+const SIGN_OUT_TIMEOUT_MS = 3_000;
+
+class TimeoutError extends Error {
+  constructor(message = 'Request timeout') {
+    super(message);
+    this.name = 'TimeoutError';
+  }
+}
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return Promise.race([
+    promise,
+    new Promise<T>((_resolve, reject) => {
+      timer = setTimeout(() => reject(new TimeoutError()), ms);
+    }),
+  ]).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
+}
 
 function classifyAuthError(message: string): AuthFailureReason {
   const lower = message.toLowerCase();
@@ -36,10 +58,20 @@ export class SupabaseAuthService implements AuthService {
 
   async signInWithPassword(email: string, password: string): Promise<AuthResult> {
     const normalized = normalizeEmail(email);
-    const { data, error } = await this.client.auth.signInWithPassword({
-      email: normalized,
-      password,
-    });
+    let data: { user: { id: string; email?: string | null; user_metadata?: Record<string, unknown> } | null };
+    let error: { message?: string } | null;
+
+    try {
+      const response = await withTimeout(
+        this.client.auth.signInWithPassword({ email: normalized, password }),
+        AUTH_TIMEOUT_MS,
+      );
+      data = response.data;
+      error = response.error;
+    } catch (caught) {
+      const message = caught instanceof Error ? caught.message : 'Network request failed';
+      return { ok: false, reason: 'network_error', message };
+    }
 
     if (error || !data.user) {
       return {
@@ -49,7 +81,13 @@ export class SupabaseAuthService implements AuthService {
       };
     }
 
-    const profile = await this.users.findById(data.user.id);
+    let profile: User | undefined;
+    try {
+      profile = await withTimeout(this.users.findById(data.user.id), PROFILE_LOOKUP_TIMEOUT_MS);
+    } catch {
+      profile = undefined;
+    }
+
     const user: User = profile ?? {
       id: data.user.id,
       name: (data.user.user_metadata?.name as string | undefined) || normalized.split('@')[0],
@@ -59,6 +97,12 @@ export class SupabaseAuthService implements AuthService {
       studentId: (data.user.user_metadata?.student_id as string | undefined) || undefined,
     };
 
+    try {
+      await this.users.add(user);
+    } catch {
+      // Keep sign-in succeeding even if local cache persistence fails transiently.
+    }
+
     return { ok: true, user };
   }
 
@@ -67,16 +111,32 @@ export class SupabaseAuthService implements AuthService {
     const trimmedName = name.trim();
     const trimmedStudentId = studentId?.trim() || undefined;
 
-    const { data, error } = await this.client.auth.signUp({
-      email: normalized,
-      password,
-      options: {
-        data: {
-          name: trimmedName,
-          student_id: trimmedStudentId ?? null,
-        },
-      },
-    });
+    let data: {
+      user: { id: string; email?: string | null; identities?: unknown[] | null } | null;
+      session: unknown;
+    };
+    let error: { message?: string } | null;
+
+    try {
+      const response = await withTimeout(
+        this.client.auth.signUp({
+          email: normalized,
+          password,
+          options: {
+            data: {
+              name: trimmedName,
+              student_id: trimmedStudentId ?? null,
+            },
+          },
+        }),
+        AUTH_TIMEOUT_MS,
+      );
+      data = response.data;
+      error = response.error;
+    } catch (caught) {
+      const message = caught instanceof Error ? caught.message : 'Network request failed';
+      return { ok: false, reason: 'network_error', message };
+    }
 
     if (error || !data.user) {
       return {
@@ -91,7 +151,15 @@ export class SupabaseAuthService implements AuthService {
       return { ok: false, reason: 'email_taken' };
     }
 
-    const profile = data.session ? await this.users.findById(data.user.id) : undefined;
+    let profile: User | undefined;
+    if (data.session) {
+      try {
+        profile = await withTimeout(this.users.findById(data.user.id), PROFILE_LOOKUP_TIMEOUT_MS);
+      } catch {
+        profile = undefined;
+      }
+    }
+
     const user: User = profile ?? {
       id: data.user.id,
       name: trimmedName,
@@ -100,13 +168,22 @@ export class SupabaseAuthService implements AuthService {
       presence: 'online',
       studentId: trimmedStudentId,
     };
-    await this.users.add(user);
+
+    try {
+      await this.users.add(user);
+    } catch {
+      // Keep sign-up succeeding even if local cache persistence fails transiently.
+    }
 
     return { ok: true, user };
   }
 
   async signOut(): Promise<void> {
-    await this.client.auth.signOut();
+    try {
+      await withTimeout(this.client.auth.signOut(), SIGN_OUT_TIMEOUT_MS);
+    } catch {
+      // Sign-out clears local session even if the network call fails or times out.
+    }
   }
 
   async getCurrentUserId(): Promise<string | null> {

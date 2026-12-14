@@ -34,7 +34,9 @@ export const useAccountStore = create<AccountState>()((_, get) => ({
   signInWithPassword: async (email, password) => {
     const result = await authService.signInWithPassword(email, password);
     if (result.ok && isSupabaseBackend) {
-      await rehydrateRepositories();
+      await repositories.users.add(result.user);
+      await repositories.bookings.setSession({ userId: result.user.id });
+      void rehydrateRepositories();
     }
     return result;
   },
@@ -58,7 +60,9 @@ export const useAccountStore = create<AccountState>()((_, get) => ({
   signUpStudent: async (input) => {
     const result = await authService.signUpStudent(input);
     if (result.ok && isSupabaseBackend) {
-      await rehydrateRepositories();
+      await repositories.users.add(result.user);
+      await repositories.bookings.setSession({ userId: result.user.id });
+      void rehydrateRepositories();
     }
     return result;
   },

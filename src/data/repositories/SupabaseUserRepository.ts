@@ -54,7 +54,14 @@ export class SupabaseUserRepository implements ManagedUserRepository {
         .order('name', { ascending: true });
 
       if (error) throw toDomainError(error);
-      this.box.setState({ users: ((data ?? []) as DbProfileRow[]).map(profileFromRow) });
+      const fetched = ((data ?? []) as DbProfileRow[]).map(profileFromRow);
+      const currentUserId = sessionData.session.user.id;
+      const existingSelf = this.box.getSnapshot().users.find((u) => u.id === currentUserId);
+      const users =
+        existingSelf && !fetched.some((u) => u.id === currentUserId)
+          ? [...fetched, existingSelf]
+          : fetched;
+      this.box.setState({ users });
     } finally {
       this.box.markHydrated();
     }
