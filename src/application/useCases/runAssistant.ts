@@ -40,7 +40,7 @@ export interface RoomSuggestion {
   score: number;
 }
 
-export type AssistantFailure = 'empty' | 'forbidden' | 'voice_unavailable' | 'transcription_failed';
+export type AssistantFailure = 'empty' | 'forbidden' | 'voice_unavailable' | 'transcription_failed' | 'no_speech';
 
 export type AssistantResult =
   | { ok: false; reason: AssistantFailure; steps: AssistantStep[] }
@@ -112,6 +112,8 @@ export class RunAssistantUseCase {
         return { ok: false, reason: 'transcription_failed', steps };
       }
       steps.push({ name: 'transcribe', source: 'model', ms: this.elapsed() - started });
+      // The service answers silence (a muted microphone) with an empty transcript.
+      if (text.length === 0) return { ok: false, reason: 'no_speech', steps };
     } else {
       text = input.text.trim();
     }

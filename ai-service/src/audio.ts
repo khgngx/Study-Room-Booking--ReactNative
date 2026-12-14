@@ -105,3 +105,21 @@ export function resampleLinear(samples: Float32Array, fromRate: number, toRate: 
   }
   return output;
 }
+
+const FRAME_SECONDS = 0.03;
+
+/**
+ * RMS of the loudest 30 ms frame. A whole-clip average would let a short command drown in the
+ * silence around it; the loudest frame tells "someone spoke" apart from a muted microphone.
+ */
+export function loudestFrameRms(samples: Float32Array, sampleRate = WHISPER_SAMPLE_RATE): number {
+  const frameLength = Math.max(1, Math.round(sampleRate * FRAME_SECONDS));
+  let loudest = 0;
+  for (let start = 0; start < samples.length; start += frameLength) {
+    const end = Math.min(start + frameLength, samples.length);
+    let sumOfSquares = 0;
+    for (let index = start; index < end; index++) sumOfSquares += samples[index] * samples[index];
+    loudest = Math.max(loudest, Math.sqrt(sumOfSquares / (end - start)));
+  }
+  return loudest;
+}

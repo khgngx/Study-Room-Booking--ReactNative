@@ -1,6 +1,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 
-import { AudioFormatError, decodeWav, WHISPER_SAMPLE_RATE } from './audio.ts';
+import { AudioFormatError, decodeWav, loudestFrameRms, WHISPER_SAMPLE_RATE } from './audio.ts';
+import { collapseRepeatedPhrases } from './transcript.ts';
 import { TranscoderUnavailableError, transcodeToPcm } from './transcode.ts';
 import { loadConfig, type ServiceConfig } from './config.ts';
 import { classifyIntent, classifyIntentFineTuned } from './intent.ts';
@@ -10,6 +11,11 @@ import { parseIntentRequest, parseRankRequest, parseTranscribeLanguage, RequestE
 
 /** Voice commands are short; 30 s is also Whisper's native window, so no chunking is needed. */
 const MAX_AUDIO_SECONDS = 30;
+/**
+ * About -50 dBFS for the loudest 30 ms frame. Deliberately low: it only catches a muted or blocked
+ * microphone (which measures ~0), and leaves anything louder, quiet speech included, to Whisper.
+ */
+const SILENCE_RMS = 0.003;
 
 class HttpError extends Error {
   readonly status: number;
@@ -95,10 +101,14 @@ export function createAiServer(config: ServiceConfig, models = new ModelRegistry
         const seconds = samples.length / WHISPER_SAMPLE_RATE;
         if (seconds > MAX_AUDIO_SECONDS) throw new HttpError(413, `Audio is ${seconds.toFixed(1)} s; the limit is ${MAX_AUDIO_SECONDS} s.`);
         if (seconds < 0.3) throw new HttpError(400, 'Audio is too short to contain speech.');
+        const durationSeconds = Math.round(seconds * 10) / 10;
+        // Whisper invents text for silence (often one phrase on repeat), so a muted or dead
+        // microphone is answered with an empty transcript instead of running the model.
+        if (loudestFrameRms(samples) < SILENCE_RMS) return { text: '', durationSeconds };
         const recognizer = await models.speechRecognizer();
         const output = await recognizer(samples, language ? { language, task: 'transcribe' } : { task: 'transcribe' });
-        const text = (Array.isArray(output) ? output[0] : output).text.trim();
-        return { text, durationSeconds: Math.round(seconds * 10) / 10 };
+        const text = collapseRepeatedPhrases((Array.isArray(output) ? output[0] : output).text.trim());
+        return { text, durationSeconds };
       }
       default:
         throw new HttpError(404, `No route for ${key}.`);

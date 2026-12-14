@@ -2,11 +2,12 @@ import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import { after, before, describe, it } from 'node:test';
 
-import { AudioFormatError, decodeWav, resampleLinear } from './audio.ts';
+import { AudioFormatError, decodeWav, loudestFrameRms, resampleLinear } from './audio.ts';
 import type { ServiceConfig } from './config.ts';
 import { classifyIntentFineTuned } from './intent.ts';
 import type { ModelRegistry } from './models.ts';
 import { createAiServer } from './server.ts';
+import { collapseRepeatedPhrases } from './transcript.ts';
 import { parseRankRequest, parseTranscribeLanguage, RequestError } from './validation.ts';
 
 function wav(samples: number[], sampleRate: number, channels = 1): Uint8Array {
@@ -109,6 +110,7 @@ describe('HTTP API (fake models)', () => {
     ffmpegPath: '/nonexistent/ffmpeg',
     maxJsonBytes: 10_000,
   };
+  const speech = { text: ' xin chào ', calls: 0 };
   const fakeModels = {
     intentClassifier: async () => async (_text: string, labels: string[]) => ({
       sequence: _text,
@@ -120,7 +122,10 @@ describe('HTTP API (fake models)', () => {
       dims: [texts.length, 2],
       data: new Float32Array(texts.flatMap((text) => (/quiet|query/.test(text) ? [1, 0] : [0, 1]))),
     }),
-    speechRecognizer: async () => async () => ({ text: ' xin chào ' }),
+    speechRecognizer: async () => async () => {
+      speech.calls++;
+      return { text: speech.text };
+    },
   } as unknown as ModelRegistry;
 
   let baseUrl = '';
@@ -158,9 +163,26 @@ describe('HTTP API (fake models)', () => {
     ]);
   });
 
+  const tone = (seconds: number, amplitude: number) =>
+    Buffer.from(wav(Array.from({ length: seconds * 16_000 }, (_, i) => amplitude * Math.sin((2 * Math.PI * 440 * i) / 16_000)), 16_000));
+
   it('transcribes WAV audio and trims the text', async () => {
-    const response = await post('/v1/transcribe', Buffer.from(wav(new Array(16_000).fill(0), 16_000)), 'audio/wav');
+    speech.text = ' xin chào ';
+    const response = await post('/v1/transcribe', tone(1, 0.3), 'audio/wav');
     assert.deepEqual(await response.json(), { text: 'xin chào', durationSeconds: 1 });
+  });
+
+  it('answers an empty transcript for silence without running Whisper', async () => {
+    const before = speech.calls;
+    const response = await post('/v1/transcribe', Buffer.from(wav(new Array(16_000).fill(0), 16_000)), 'audio/wav');
+    assert.deepEqual(await response.json(), { text: '', durationSeconds: 1 });
+    assert.equal(speech.calls, before);
+  });
+
+  it('collapses a phrase Whisper got stuck repeating', async () => {
+    speech.text = ' Một mục tiêu, một mục tiêu, một mục tiêu, một mục tiêu, một mục tiêu';
+    const response = await post('/v1/transcribe', tone(1, 0.3), 'audio/wav');
+    assert.equal(((await response.json()) as { text: string }).text, 'Một mục tiêu');
   });
 
   it('answers 415 for audio it cannot decode, 400 for bad JSON, 413 for oversized bodies, 404 for unknown routes', async () => {
@@ -178,5 +200,29 @@ describe('HTTP API (fake models)', () => {
     const response = await fetch(`${baseUrl}/v1/intent`, { method: 'OPTIONS' });
     assert.equal(response.status, 204);
     assert.equal(response.headers.get('access-control-allow-origin'), '*');
+  });
+});
+
+describe('loudestFrameRms', () => {
+  it('is 0 for silence and finds a short loud burst inside a quiet clip', () => {
+    assert.equal(loudestFrameRms(new Float32Array(16_000)), 0);
+    // One 30 ms frame (480 samples, aligned to the frame grid) of a full-scale square wave at half volume.
+    const clip = new Float32Array(16_000);
+    for (let i = 9_600; i < 10_080; i++) clip[i] = i % 2 ? 0.5 : -0.5;
+    assert.ok(Math.abs(loudestFrameRms(clip) - 0.5) < 1e-6);
+  });
+});
+
+describe('collapseRepeatedPhrases', () => {
+  it('keeps ordinary sentences, including a word said twice', () => {
+    const sentence = 'Đặt phòng cho bốn người sáng mai lúc 9 giờ, có máy chiếu.';
+    assert.equal(collapseRepeatedPhrases(sentence), sentence);
+    assert.equal(collapseRepeatedPhrases('rất rất yên tĩnh'), 'rất rất yên tĩnh');
+  });
+
+  it('collapses 3+ back-to-back copies of a phrase, ignoring case and punctuation', () => {
+    assert.equal(collapseRepeatedPhrases('Một mục tiêu, một mục tiêu, một mục tiêu,'), 'Một mục tiêu');
+    assert.equal(collapseRepeatedPhrases('đặt phòng A-101 cảm ơn cảm ơn cảm ơn'), 'đặt phòng A-101 cảm ơn');
+    assert.equal(collapseRepeatedPhrases(''), '');
   });
 });

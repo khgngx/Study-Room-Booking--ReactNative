@@ -68,6 +68,7 @@ export const EXACT: Record<string, string> = {
   'Chỉ tài khoản sinh viên mới dùng được trợ lý đặt phòng.': 'Only student accounts can use the booking assistant.',
   'Nhận giọng nói cần máy chủ AI. Hãy gõ yêu cầu thay vì nói.': 'Voice needs the AI server. Please type your request instead.',
   'Không nhận được giọng nói. Hãy thử nói lại hoặc gõ yêu cầu.': 'Could not recognise your voice. Try again or type the request.',
+  'Không nghe thấy tiếng nói. Hãy kiểm tra micro rồi nói lại.': 'No speech was heard. Check your microphone and try again.',
   'Mình chưa hiểu yêu cầu này. Hãy nói rõ ngày, giờ, số người hoặc thiết bị cần dùng.': "I didn't get that. Say the day, time, group size or equipment you need.",
   'Không có phòng nào đáp ứng đủ yêu cầu. Thử bớt số người hoặc thiết bị.': 'No room meets every requirement. Try fewer people or less equipment.',
   'Không có lịch đặt sắp tới nào khớp yêu cầu.': 'No upcoming booking matches.',
