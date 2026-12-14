@@ -177,7 +177,9 @@ function CropStage({ image, viewport, zoom, offset, onPan }: CropStageProps) {
         onStartShouldSetResponder={() => true}
         onMoveShouldSetResponder={() => true}
         onResponderTerminationRequest={() => false}
-        onResponderGrant={track}
+        onResponderGrant={(event) => {
+          track(event);
+        }}
         onResponderMove={(event) => {
           const step = track(event);
           onPan((current) => clampOffset({ x: current.x + step.x, y: current.y + step.y }, image, viewport, zoom));
