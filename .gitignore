@@ -47,3 +47,6 @@ yarn-error.*
 ml/artifacts/
 ai-service/models/*
 !ai-service/models/.gitkeep
+
+# Supabase CLI local state
+supabase/.temp/
