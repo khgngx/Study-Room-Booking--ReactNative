@@ -69,6 +69,11 @@ curl -s localhost:7860/v1/transcribe?language=vi -H 'Content-Type: audio/wav' --
 - `audio/mp4` (AAC, what Android records) and other compressed types, decoded with `ffmpeg`. The
   Docker image includes it; locally, without ffmpeg on the PATH, these get 415.
 
+Whisper invents text for silence, often one phrase on repeat. So a clip whose loudest 30 ms frame is
+below ~-50 dBFS (a muted microphone) is answered `{"text": ""}` without running the model, and a
+phrase repeated 3+ times back to back in a transcript is collapsed to one copy. The app shows
+"no speech heard" for an empty transcript.
+
 ## Deploy to Hugging Face Spaces
 
 1. Create a Space with SDK **Docker** (CPU basic is enough).

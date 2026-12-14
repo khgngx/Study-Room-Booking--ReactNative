@@ -144,4 +144,12 @@ describe('RunAssistantUseCase', () => {
     expect(await setup(null).execute({ userId: 'staff-1', text: 'đặt phòng' })).toMatchObject({ ok: false, reason: 'forbidden' });
     expect(await setup(null).execute({ userId: 'student-1', text: '   ' })).toMatchObject({ ok: false, reason: 'empty' });
   });
+
+  it('reports no_speech when the recording was silent', async () => {
+    const ai = new FakeAiService();
+    ai.transcribed = '';
+    const result = await setup(ai).execute({ userId: 'student-1', voice: { bytes: new Uint8Array([1]), mimeType: 'audio/wav' as const } });
+    expect(result).toMatchObject({ ok: false, reason: 'no_speech' });
+    expect(result.steps.map((step) => step.name)).toEqual(['transcribe']);
+  });
 });
