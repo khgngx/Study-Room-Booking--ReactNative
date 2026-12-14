@@ -11,6 +11,20 @@ import type {
 } from '../repositories/types';
 import type { LocalDatabase } from './types';
 
+const REMOTE_REHYDRATE_TIMEOUT_MS = 4_000;
+
+function withTimeout(promise: Promise<void>, ms: number): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return Promise.race([
+    promise,
+    new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, ms);
+    }),
+  ]).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
+}
+
 export class CachedRoomRepository implements ManagedRoomRepository {
   private readonly box: ReactiveBox<PersistedRoomsState>;
   private static readonly KEY = 'rooms:snapshot';
@@ -53,7 +67,7 @@ export class CachedRoomRepository implements ManagedRoomRepository {
       const cached = await this.db.getCache<PersistedRoomsState>(CachedRoomRepository.KEY);
       if (cached) this.box.setState(cached);
       if (await this.connectivity.isOnline()) {
-        await this.remote.rehydrate().catch(() => undefined);
+        await withTimeout(this.remote.rehydrate().catch(() => undefined), REMOTE_REHYDRATE_TIMEOUT_MS);
       }
     } finally {
       this.box.markHydrated();
@@ -127,7 +141,7 @@ export class CachedUserRepository implements ManagedUserRepository {
       const cached = await this.db.getCache<PersistedAccountsState>(CachedUserRepository.KEY);
       if (cached) this.box.setState(cached);
       if (await this.connectivity.isOnline()) {
-        await this.remote.rehydrate().catch(() => undefined);
+        await withTimeout(this.remote.rehydrate().catch(() => undefined), REMOTE_REHYDRATE_TIMEOUT_MS);
       }
     } finally {
       this.box.markHydrated();
@@ -208,7 +222,7 @@ export class CachedPolicyRepository implements ManagedPolicyRepository {
       const cached = await this.db.getCache<PersistedPolicyState>(CachedPolicyRepository.KEY);
       if (cached) this.box.setState(cached);
       if (await this.connectivity.isOnline()) {
-        await this.remote.rehydrate().catch(() => undefined);
+        await withTimeout(this.remote.rehydrate().catch(() => undefined), REMOTE_REHYDRATE_TIMEOUT_MS);
       }
     } finally {
       this.box.markHydrated();
