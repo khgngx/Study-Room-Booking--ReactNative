@@ -149,6 +149,16 @@ Demo accounts (password: `123456`):
 
 <p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
+## AI Assistant
+
+Students can book by typing or saying what they need ("đặt phòng 6 người chiều mai từ 2 đến 4 giờ, có máy chiếu"). Tap the ✨ button on the room list. Three Hugging Face models run in a pipeline behind the `AiService` interface:
+
+1. **Speech to text**: Whisper small. Web records with MediaRecorder; iOS and Android with `expo-audio`.
+2. **Intent**: XLM-RoBERTa fine-tuned on 1,700 generated sentences (92.3% alone, 94.2% combined with a keyword baseline, on 104 hand-written test sentences). Date, time, group size, building and equipment are filled in by rules.
+3. **Room ranking**: multilingual MiniLM embeddings over the room descriptions, after hard filters (capacity, equipment, maintenance) and an availability check.
+
+The assistant only proposes rooms. Nothing is booked or cancelled until the student confirms, and then the same `CreateBooking` / `CancelBooking` use cases run. If `EXPO_PUBLIC_AI_SERVICE_URL` is unset or the service is down, it falls back to rules. See [`ai-service/README.md`](ai-service/README.md) to run or deploy the model API, and [`ml/`](ml/) for the evaluation.
+
 ## Roadmap
 
 - [x] Student room discovery, timeline, and conflict-free booking

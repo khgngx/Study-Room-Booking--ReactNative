@@ -9,9 +9,12 @@ import {
   LeaveWaitlistUseCase,
   MarkNoShowUseCase,
   ResolveMaintenanceReportUseCase,
+  RunAssistantUseCase,
   SubmitMaintenanceReportUseCase,
   SyncOutboxUseCase,
 } from '../application/useCases';
+import { getAiServiceUrl } from '../data/ai/config';
+import { HttpAiService } from '../data/ai/HttpAiService';
 import {
   CachedPolicyRepository,
   CachedRoomRepository,
@@ -118,6 +121,9 @@ if (isSupabaseBackend) {
 }
 
 const reminderService = new ExpoReminderService();
+const aiServiceUrl = getAiServiceUrl();
+// Null keeps the assistant on its offline rule baseline (no voice) until a service URL is set.
+const aiService = aiServiceUrl ? new HttpAiService(aiServiceUrl) : null;
 const managedRepositories = [
   bookingRepository,
   roomRepository,
@@ -197,6 +203,13 @@ export const useCases = {
     reports: maintenanceReportRepository,
     rooms: roomRepository,
     users: userRepository,
+  }),
+  runAssistant: new RunAssistantUseCase({
+    ai: aiService,
+    rooms: roomRepository,
+    bookings: bookingRepository,
+    users: userRepository,
+    policies: policyRepository,
   }),
 };
 

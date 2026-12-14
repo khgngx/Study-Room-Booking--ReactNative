@@ -1,0 +1,626 @@
+[
+ {
+  "text": "đặt cho mình phòng 6 người chiều mai từ 2 giờ đến 4 giờ",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.984
+ },
+ {
+  "text": "book a room for 4 people tomorrow at 9am",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.984
+ },
+ {
+  "text": "giữ giúp mình phòng lab AI thứ 6 lúc 9h",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.989
+ },
+ {
+  "text": "mình muốn mượn phòng hội thảo sáng thứ 3",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.99
+ },
+ {
+  "text": "cho nhóm 5 người một phòng có máy chiếu lúc 15h",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.985
+ },
+ {
+  "text": "reserve the seminar room on friday afternoon",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.987
+ },
+ {
+  "text": "lấy phòng A-203 từ 13h đến 15h hôm nay",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.986
+ },
+ {
+  "text": "em cần phòng để họp nhóm đồ án tối nay",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.945
+ },
+ {
+  "text": "xếp cho tụi mình một phòng học nhóm 8h sáng mai",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.987
+ },
+ {
+  "text": "đăng ký phòng tự học đôi chiều nay",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.988
+ },
+ {
+  "text": "I need a lab with GPUs next monday at 10",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.986
+ },
+ {
+  "text": "book phòng B-104 lúc 7h tối",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.985
+ },
+ {
+  "text": "còn phòng nào trống có máy chiếu không",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.989
+ },
+ {
+  "text": "tìm phòng yên tĩnh để học bài tối nay",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.985
+ },
+ {
+  "text": "có phòng nào cho 10 người ở toà B không",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.986
+ },
+ {
+  "text": "phòng nào đang trống bây giờ",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.988
+ },
+ {
+  "text": "gợi ý cho mình phòng có điều hoà",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.976
+ },
+ {
+  "text": "is there any free room with a whiteboard",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.988
+ },
+ {
+  "text": "show me available labs tomorrow",
+  "gold": "find_room",
+  "pred": "book_room",
+  "confidence": 0.731
+ },
+ {
+  "text": "chỗ nào yên tĩnh để tự học không bạn",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.989
+ },
+ {
+  "text": "toà V còn phòng hội thảo trống không",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.988
+ },
+ {
+  "text": "which rooms are free this afternoon",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.988
+ },
+ {
+  "text": "huỷ lịch phòng A-101 sáng nay giúp mình",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.988
+ },
+ {
+  "text": "cancel my booking",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.988
+ },
+ {
+  "text": "bỏ lịch đặt ngày mai đi",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.988
+ },
+ {
+  "text": "mình không cần phòng chiều nay nữa",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.989
+ },
+ {
+  "text": "hủy giúp em phòng lab thứ 6",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.989
+ },
+ {
+  "text": "please cancel the reservation for tomorrow",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.989
+ },
+ {
+  "text": "xoá lịch đặt phòng B-202",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.984
+ },
+ {
+  "text": "nhóm mình không đi được, huỷ phòng tối nay",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.984
+ },
+ {
+  "text": "tuần này mình đã đặt những phòng nào",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.993
+ },
+ {
+  "text": "cho xem lịch của tôi",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.991
+ },
+ {
+  "text": "mình có lịch đặt phòng nào sắp tới không",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.992
+ },
+ {
+  "text": "show my bookings",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.989
+ },
+ {
+  "text": "what rooms did I book this week",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.988
+ },
+ {
+  "text": "lịch đặt phòng của em ngày mai thế nào",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.992
+ },
+ {
+  "text": "kiểm tra giúp mình các phòng đã đặt",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.991
+ },
+ {
+  "text": "xem lịch đặt của mình",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.993
+ },
+ {
+  "text": "xin chào bạn khỏe không",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.986
+ },
+ {
+  "text": "cảm ơn nhé",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.991
+ },
+ {
+  "text": "hôm nay trời đẹp quá",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.986
+ },
+ {
+  "text": "hello there",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.984
+ },
+ {
+  "text": "bạn là ai vậy",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.989
+ },
+ {
+  "text": "thank you so much",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.981
+ },
+ {
+  "text": "chiều thứ năm nhóm tụi em cần chỗ ngồi họp 2 tiếng",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.99
+ },
+ {
+  "text": "mai 8h có ai đặt A-305 chưa, nếu chưa thì cho mình lấy",
+  "gold": "book_room",
+  "pred": "view_bookings",
+  "confidence": 0.649
+ },
+ {
+  "text": "làm ơn chốt cho mình phòng lab mạng sáng thứ 7",
+  "gold": "book_room",
+  "pred": "cancel_booking",
+  "confidence": 0.984
+ },
+ {
+  "text": "đăng kí giúp mình phòng thuyết trình lúc 4h chiều mai",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.989
+ },
+ {
+  "text": "mình cần 1 chỗ cho 3 đứa ôn thi tối mai từ 7 tới 9",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.99
+ },
+ {
+  "text": "can i get room C-204 on thursday from 2 to 4",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.982
+ },
+ {
+  "text": "please set up a booking for the AI lab tomorrow morning",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.987
+ },
+ {
+  "text": "cho em giữ chỗ phòng tự học đôi ngày 18/12",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.987
+ },
+ {
+  "text": "dat phong hoi thao toa V chieu thu 6",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.985
+ },
+ {
+  "text": "sắp xếp cho lớp mình phòng 20 người sáng thứ hai tuần sau",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.989
+ },
+ {
+  "text": "toi can phong co may chieu luc 9h sang mai",
+  "gold": "book_room",
+  "pred": "find_room",
+  "confidence": 0.965
+ },
+ {
+  "text": "book giúp tớ phòng nhóm 4 người",
+  "gold": "book_room",
+  "pred": "book_room",
+  "confidence": 0.988
+ },
+ {
+  "text": "giờ này có lab nào không ai dùng không",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.982
+ },
+ {
+  "text": "toà C còn chỗ trống chiều nay ko",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.988
+ },
+ {
+  "text": "mình muốn biết phòng nào đủ 12 chỗ",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.976
+ },
+ {
+  "text": "are any seminar rooms open on friday",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.989
+ },
+ {
+  "text": "phòng nào có máy Mac vậy",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.988
+ },
+ {
+  "text": "chỗ nào có điều hoà mà còn trống",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.989
+ },
+ {
+  "text": "liệt kê giúp các phòng lab còn slot sáng mai",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.988
+ },
+ {
+  "text": "tim phong trong co bang trang",
+  "gold": "find_room",
+  "pred": "view_bookings",
+  "confidence": 0.972
+ },
+ {
+  "text": "I'm looking for a quiet place to read",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.979
+ },
+ {
+  "text": "khu nhà B còn phòng nhỏ nào không",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.989
+ },
+ {
+  "text": "tối nay chỗ nào học được nhỉ",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.745
+ },
+ {
+  "text": "phòng nào gần sảnh toà C",
+  "gold": "find_room",
+  "pred": "find_room",
+  "confidence": 0.988
+ },
+ {
+  "text": "hủy cái lịch thứ 4 của mình đi",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.985
+ },
+ {
+  "text": "thôi không đặt phòng C-102 nữa",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.99
+ },
+ {
+  "text": "nhóm em đổi kế hoạch rồi, bỏ cái lịch chiều mai giúp em",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.987
+ },
+ {
+  "text": "xin huỷ lượt đặt sáng thứ 6",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.99
+ },
+ {
+  "text": "cancel everything i booked for friday",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.987
+ },
+ {
+  "text": "huy lich dat phong B-202",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.988
+ },
+ {
+  "text": "mình xin rút lịch phòng lab tối nay",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.989
+ },
+ {
+  "text": "không cần phòng lúc 3h nữa đâu",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.984
+ },
+ {
+  "text": "release my room for tomorrow afternoon",
+  "gold": "cancel_booking",
+  "pred": "book_room",
+  "confidence": 0.985
+ },
+ {
+  "text": "bỏ đặt chỗ hôm nay nhé",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.989
+ },
+ {
+  "text": "huỷ giùm em lịch học nhóm ngày 20/12",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.987
+ },
+ {
+  "text": "we won't come, please free up the room",
+  "gold": "cancel_booking",
+  "pred": "cancel_booking",
+  "confidence": 0.982
+ },
+ {
+  "text": "cho mình coi các lượt đặt còn hiệu lực",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.989
+ },
+ {
+  "text": "mai mình có đặt phòng không nhỉ",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.989
+ },
+ {
+  "text": "mình đặt phòng nào lúc 2h chiều mai vậy",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.959
+ },
+ {
+  "text": "show what i have reserved next week",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.987
+ },
+ {
+  "text": "lich dat phong cua toi",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.988
+ },
+ {
+  "text": "mã đặt phòng hôm nay của em là gì",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.992
+ },
+ {
+  "text": "tháng này em đặt bao nhiêu lần rồi",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.993
+ },
+ {
+  "text": "do i have something booked tonight",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.985
+ },
+ {
+  "text": "mở danh sách phòng tôi đã giữ",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.987
+ },
+ {
+  "text": "lịch tuần này của tớ có gì",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.989
+ },
+ {
+  "text": "nhắc lại giúp mình giờ đặt phòng ngày mai",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.898
+ },
+ {
+  "text": "check whether my booking went through",
+  "gold": "view_bookings",
+  "pred": "view_bookings",
+  "confidence": 0.988
+ },
+ {
+  "text": "haha vui ghê",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.99
+ },
+ {
+  "text": "bạn có biết nấu ăn không",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.98
+ },
+ {
+  "text": "cho mình hỏi số điện thoại phòng đào tạo",
+  "gold": "other",
+  "pred": "find_room",
+  "confidence": 0.964
+ },
+ {
+  "text": "good night",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.975
+ },
+ {
+  "text": "mật khẩu wifi toà A là gì",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.97
+ },
+ {
+  "text": "làm sao để đổi ảnh đại diện",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.956
+ },
+ {
+  "text": "ừ",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.982
+ },
+ {
+  "text": "what is VKU",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.986
+ },
+ {
+  "text": "sao app chậm thế",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.976
+ },
+ {
+  "text": "mình muốn góp ý về ứng dụng",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.65
+ },
+ {
+  "text": "khi nào có điểm môn mạng",
+  "gold": "other",
+  "pred": "other",
+  "confidence": 0.931
+ },
+ {
+  "text": "thời tiết ngày mai thế nào",
+  "gold": "other",
+  "pred": "view_bookings",
+  "confidence": 0.913
+ }
+]

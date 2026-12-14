@@ -1,0 +1,105 @@
+text	intent
+đặt cho mình phòng 6 người chiều mai từ 2 giờ đến 4 giờ	book_room
+book a room for 4 people tomorrow at 9am	book_room
+giữ giúp mình phòng lab AI thứ 6 lúc 9h	book_room
+mình muốn mượn phòng hội thảo sáng thứ 3	book_room
+cho nhóm 5 người một phòng có máy chiếu lúc 15h	book_room
+reserve the seminar room on friday afternoon	book_room
+lấy phòng A-203 từ 13h đến 15h hôm nay	book_room
+em cần phòng để họp nhóm đồ án tối nay	book_room
+xếp cho tụi mình một phòng học nhóm 8h sáng mai	book_room
+đăng ký phòng tự học đôi chiều nay	book_room
+I need a lab with GPUs next monday at 10	book_room
+book phòng B-104 lúc 7h tối	book_room
+còn phòng nào trống có máy chiếu không	find_room
+tìm phòng yên tĩnh để học bài tối nay	find_room
+có phòng nào cho 10 người ở toà B không	find_room
+phòng nào đang trống bây giờ	find_room
+gợi ý cho mình phòng có điều hoà	find_room
+is there any free room with a whiteboard	find_room
+show me available labs tomorrow	find_room
+chỗ nào yên tĩnh để tự học không bạn	find_room
+toà V còn phòng hội thảo trống không	find_room
+which rooms are free this afternoon	find_room
+huỷ lịch phòng A-101 sáng nay giúp mình	cancel_booking
+cancel my booking	cancel_booking
+bỏ lịch đặt ngày mai đi	cancel_booking
+mình không cần phòng chiều nay nữa	cancel_booking
+hủy giúp em phòng lab thứ 6	cancel_booking
+please cancel the reservation for tomorrow	cancel_booking
+xoá lịch đặt phòng B-202	cancel_booking
+nhóm mình không đi được, huỷ phòng tối nay	cancel_booking
+tuần này mình đã đặt những phòng nào	view_bookings
+cho xem lịch của tôi	view_bookings
+mình có lịch đặt phòng nào sắp tới không	view_bookings
+show my bookings	view_bookings
+what rooms did I book this week	view_bookings
+lịch đặt phòng của em ngày mai thế nào	view_bookings
+kiểm tra giúp mình các phòng đã đặt	view_bookings
+xem lịch đặt của mình	view_bookings
+xin chào bạn khỏe không	other
+cảm ơn nhé	other
+hôm nay trời đẹp quá	other
+hello there	other
+bạn là ai vậy	other
+thank you so much	other
+chiều thứ năm nhóm tụi em cần chỗ ngồi họp 2 tiếng	book_room
+mai 8h có ai đặt A-305 chưa, nếu chưa thì cho mình lấy	book_room
+làm ơn chốt cho mình phòng lab mạng sáng thứ 7	book_room
+đăng kí giúp mình phòng thuyết trình lúc 4h chiều mai	book_room
+mình cần 1 chỗ cho 3 đứa ôn thi tối mai từ 7 tới 9	book_room
+can i get room C-204 on thursday from 2 to 4	book_room
+please set up a booking for the AI lab tomorrow morning	book_room
+cho em giữ chỗ phòng tự học đôi ngày 18/12	book_room
+dat phong hoi thao toa V chieu thu 6	book_room
+sắp xếp cho lớp mình phòng 20 người sáng thứ hai tuần sau	book_room
+toi can phong co may chieu luc 9h sang mai	book_room
+book giúp tớ phòng nhóm 4 người	book_room
+giờ này có lab nào không ai dùng không	find_room
+toà C còn chỗ trống chiều nay ko	find_room
+mình muốn biết phòng nào đủ 12 chỗ	find_room
+are any seminar rooms open on friday	find_room
+phòng nào có máy Mac vậy	find_room
+chỗ nào có điều hoà mà còn trống	find_room
+liệt kê giúp các phòng lab còn slot sáng mai	find_room
+tim phong trong co bang trang	find_room
+I'm looking for a quiet place to read	find_room
+khu nhà B còn phòng nhỏ nào không	find_room
+tối nay chỗ nào học được nhỉ	find_room
+phòng nào gần sảnh toà C	find_room
+hủy cái lịch thứ 4 của mình đi	cancel_booking
+thôi không đặt phòng C-102 nữa	cancel_booking
+nhóm em đổi kế hoạch rồi, bỏ cái lịch chiều mai giúp em	cancel_booking
+xin huỷ lượt đặt sáng thứ 6	cancel_booking
+cancel everything i booked for friday	cancel_booking
+huy lich dat phong B-202	cancel_booking
+mình xin rút lịch phòng lab tối nay	cancel_booking
+không cần phòng lúc 3h nữa đâu	cancel_booking
+release my room for tomorrow afternoon	cancel_booking
+bỏ đặt chỗ hôm nay nhé	cancel_booking
+huỷ giùm em lịch học nhóm ngày 20/12	cancel_booking
+we won't come, please free up the room	cancel_booking
+cho mình coi các lượt đặt còn hiệu lực	view_bookings
+mai mình có đặt phòng không nhỉ	view_bookings
+mình đặt phòng nào lúc 2h chiều mai vậy	view_bookings
+show what i have reserved next week	view_bookings
+lich dat phong cua toi	view_bookings
+mã đặt phòng hôm nay của em là gì	view_bookings
+tháng này em đặt bao nhiêu lần rồi	view_bookings
+do i have something booked tonight	view_bookings
+mở danh sách phòng tôi đã giữ	view_bookings
+lịch tuần này của tớ có gì	view_bookings
+nhắc lại giúp mình giờ đặt phòng ngày mai	view_bookings
+check whether my booking went through	view_bookings
+haha vui ghê	other
+bạn có biết nấu ăn không	other
+cho mình hỏi số điện thoại phòng đào tạo	other
+good night	other
+mật khẩu wifi toà A là gì	other
+làm sao để đổi ảnh đại diện	other
+ừ	other
+what is VKU	other
+sao app chậm thế	other
+mình muốn góp ý về ứng dụng	other
+khi nào có điểm môn mạng	other
+thời tiết ngày mai thế nào	other

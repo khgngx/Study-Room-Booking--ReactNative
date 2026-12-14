@@ -71,3 +71,13 @@ export {
   type IdGenerator,
   type StaffActionResult,
 } from './types';
+export {
+  RunAssistantUseCase,
+  RunAssistantUseCase as RunAssistant,
+  type AssistantFailure,
+  type AssistantResult,
+  type AssistantStep,
+  type RoomSuggestion,
+  type RunAssistantDeps,
+  type RunAssistantInput,
+} from './runAssistant';

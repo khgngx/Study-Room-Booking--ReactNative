@@ -1,0 +1,24 @@
+{
+  "name": "study-room-ai-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hugging Face model API for the study-room app: Whisper speech-to-text, mDeBERTa zero-shot intent, multilingual MiniLM semantic room ranking.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "warmup": "node src/warmup.ts",
+    "eval": "node src/evaluate.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "~6.0.3"
+  }
+}
