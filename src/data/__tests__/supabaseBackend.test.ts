@@ -416,6 +416,44 @@ describe('SupabaseAuthService & SupabaseStorageService', () => {
     unsubscribe();
   });
 
+  it('persists fallback user in repository when profile lookup fails or returns empty, and handles network rejections', async () => {
+    const { client, state } = createFakeSupabase({ profiles: [] });
+    (client.auth.signInWithPassword as jest.Mock).mockResolvedValueOnce({
+      data: {
+        user: {
+          id: '44444444-4444-4444-4444-444444444444',
+          email: 'new@vku.udn.vn',
+          user_metadata: { name: 'New Student', student_id: '24IT001' },
+        },
+        session: { user: { id: '44444444-4444-4444-4444-444444444444' } },
+      },
+      error: null,
+    });
+    state.sessionUserId = '44444444-4444-4444-4444-444444444444';
+
+    const users = new SupabaseUserRepository(client);
+    const auth = new SupabaseAuthService(client, users);
+
+    const res = await auth.signInWithPassword('new@vku.udn.vn', 'secret123');
+    expect(res.ok).toBe(true);
+    expect(users.getSnapshot().users).toHaveLength(1);
+    expect(users.getSnapshot().users[0]).toMatchObject({
+      id: '44444444-4444-4444-4444-444444444444',
+      name: 'New Student',
+      email: 'new@vku.udn.vn',
+      studentId: '24IT001',
+    });
+
+    // Rehydrating when profiles table has no row for this user must not kick them out.
+    await users.rehydrate();
+    expect(users.getSnapshot().users.some((u) => u.id === '44444444-4444-4444-4444-444444444444')).toBe(true);
+
+    // Thrown fetch error returns network_error instead of unhandled rejection.
+    (client.auth.signInWithPassword as jest.Mock).mockRejectedValueOnce(new TypeError('Network request failed'));
+    const netErr = await auth.signInWithPassword('new@vku.udn.vn', 'secret123');
+    expect(netErr).toMatchObject({ ok: false, reason: 'network_error' });
+  });
+
   it('uploads avatars and room images to their buckets and cleans up Supabase URLs', async () => {
     globalThis.fetch = jest.fn(async () => ({
       arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer,

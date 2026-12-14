@@ -16,12 +16,12 @@ import type { LocalDatabase } from './types';
 const CACHE_KEY_BOOKINGS = 'bookings:snapshot';
 const REMOTE_REHYDRATE_TIMEOUT_MS = 4_000;
 
-function withTimeout(promise: Promise<void>, ms: number): Promise<void> {
+function withTimeout(promise: Promise<void>, ms: number): Promise<boolean> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   return Promise.race([
-    promise,
-    new Promise<void>((resolve) => {
-      timer = setTimeout(resolve, ms);
+    promise.then(() => true),
+    new Promise<boolean>((resolve) => {
+      timer = setTimeout(() => resolve(false), ms);
     }),
   ]).finally(() => {
     if (timer) clearTimeout(timer);
@@ -120,8 +120,10 @@ export class OfflineBookingRepository implements ManagedBookingRepository {
       const online = await this.connectivity.isOnline();
       if (online) {
         try {
-          await withTimeout(this.remote.rehydrate(), REMOTE_REHYDRATE_TIMEOUT_MS);
-          await this.applyRemoteSnapshot(this.remote.getSnapshot());
+          const completed = await withTimeout(this.remote.rehydrate(), REMOTE_REHYDRATE_TIMEOUT_MS);
+          if (completed) {
+            await this.applyRemoteSnapshot(this.remote.getSnapshot());
+          }
         } catch {
           // Stay on local SQLite cache when network fails mid-hydration.
         }
@@ -230,9 +232,10 @@ export class OfflineBookingRepository implements ManagedBookingRepository {
   }
 
   async setSession(session: BookingSession | null): Promise<void> {
-    await this.remote.setSession(session);
     const current = this.box.getSnapshot();
-    await this.replaceSnapshot({ ...current, session });
+    this.box.setState({ ...current, session });
+    await this.remote.setSession(session);
+    await this.db.setCache(CACHE_KEY_BOOKINGS, this.box.getSnapshot());
   }
 
   /** Reverts an optimistic local booking when the server rejects a queued mutation (conflict / RLS). */
@@ -252,7 +255,7 @@ export class OfflineBookingRepository implements ManagedBookingRepository {
     const mutations = await this.outbox.getAll();
     const mergedBookings = overlayPendingMutations(remoteSnapshot.bookings, mutations);
     const next: PersistedBookingsState = {
-      session: remoteSnapshot.session ?? this.box.getSnapshot().session,
+      session: remoteSnapshot.session,
       bookings: mergedBookings,
     };
     this.box.setState(next);

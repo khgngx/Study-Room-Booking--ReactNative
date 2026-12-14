@@ -60,6 +60,10 @@ export function LoginScreen({ navigation }: NativeStackScreenProps<AuthStackPara
       );
       shake.setValue(0);
       Animated.timing(shake, { toValue: 1, duration: 360, easing: Easing.linear, useNativeDriver: USE_NATIVE_DRIVER }).start();
+    } catch {
+      setError('Không kết nối được máy chủ. Vui lòng thử lại.');
+      shake.setValue(0);
+      Animated.timing(shake, { toValue: 1, duration: 360, easing: Easing.linear, useNativeDriver: USE_NATIVE_DRIVER }).start();
     } finally {
       setSubmitting(false);
     }

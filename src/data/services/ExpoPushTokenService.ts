@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import Constants from 'expo-constants';
+import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
@@ -12,7 +12,13 @@ export class ExpoPushTokenService {
   constructor(private readonly client: SupabaseClient | null) {}
 
   async registerForUser(userId: string): Promise<string | null> {
-    if (Platform.OS === 'web' || !this.client) return null;
+    if (
+      Platform.OS === 'web' ||
+      !this.client ||
+      Constants.executionEnvironment === ExecutionEnvironment.StoreClient
+    ) {
+      return null;
+    }
 
     try {
       const existing = await Notifications.getPermissionsAsync();

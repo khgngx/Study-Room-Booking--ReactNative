@@ -217,4 +217,25 @@ describe('Offline-first repositories (SQLite cache + Outbox)', () => {
     await cachedPolicy.rehydrate();
     expect((await cachedPolicy.get()).maxBookingsPerDay).toBe(6);
   });
+
+  it('clears cached session cleanly on sign-out without restoring stale session from remote', async () => {
+    const db = new MemoryLocalDatabase();
+    const outbox = new LocalOutboxRepository(db);
+    const { repo: remote } = createFakeRemoteBookings(false);
+    const connectivity: ConnectivityService = {
+      isOnline: async () => true,
+      subscribe: () => () => undefined,
+    };
+
+    const offlineRepo = new OfflineBookingRepository(db, outbox, remote, connectivity);
+    await offlineRepo.rehydrate();
+    expect(await offlineRepo.getSession()).toEqual({ userId: 'u-1' });
+
+    await offlineRepo.setSession(null);
+    // Allow any async remote subscription callbacks to settle.
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(await offlineRepo.getSession()).toBeNull();
+    expect(await remote.getSession()).toBeNull();
+  });
 });

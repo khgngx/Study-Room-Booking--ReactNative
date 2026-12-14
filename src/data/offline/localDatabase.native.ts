@@ -5,6 +5,19 @@ import { createLocalDatabase as createFallbackDatabase } from './localDatabase.w
 import type { LocalDatabase } from './types';
 
 const DB_NAME = 'vku-study-rooms.db';
+const SQLITE_INIT_TIMEOUT_MS = 3_000;
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return Promise.race([
+    promise,
+    new Promise<T>((_resolve, reject) => {
+      timer = setTimeout(() => reject(new Error('SQLite init timeout')), ms);
+    }),
+  ]).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
+}
 
 interface OutboxRow {
   id: string;
@@ -28,7 +41,7 @@ class SqliteLocalDatabase implements LocalDatabase {
 
   private getDb(): Promise<SQLite.SQLiteDatabase | null> {
     if (!this.dbPromise) {
-      this.dbPromise = this.init().catch(() => null);
+      this.dbPromise = withTimeout(this.init(), SQLITE_INIT_TIMEOUT_MS).catch(() => null);
     }
     return this.dbPromise;
   }

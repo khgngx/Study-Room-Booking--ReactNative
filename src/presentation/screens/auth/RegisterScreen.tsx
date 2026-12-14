@@ -45,6 +45,8 @@ export function RegisterScreen() {
       } else {
         setErrors({ email: 'Không thể hoàn tất thao tác. Vui lòng thử lại.' });
       }
+    } catch {
+      setErrors({ email: 'Không kết nối được máy chủ. Vui lòng thử lại.' });
     } finally {
       setSubmitting(false);
     }

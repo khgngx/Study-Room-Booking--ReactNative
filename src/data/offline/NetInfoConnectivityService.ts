@@ -5,9 +5,9 @@ import type { ConnectivityService } from '../../domain/repositories';
 const FETCH_TIMEOUT_MS = 2_000;
 
 function isStateOnline(state: NetInfoState): boolean {
-  if (state.isConnected === false) return false;
-  if (state.isInternetReachable === false) return false;
-  return true;
+  // Rely on isConnected rather than isInternetReachable, which probes Google's endpoint
+  // and frequently reports false positives on iOS / campus Wi-Fi even when Supabase is reachable.
+  return state.isConnected !== false;
 }
 
 export class NetInfoConnectivityService implements ConnectivityService {

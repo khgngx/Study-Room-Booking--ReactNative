@@ -51,6 +51,20 @@ function toInsertRow(entry: WaitlistEntry): DbWaitlistRow {
   };
 }
 
+const REMOTE_REHYDRATE_TIMEOUT_MS = 4_000;
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return Promise.race([
+    promise,
+    new Promise<T>((_resolve, reject) => {
+      timer = setTimeout(() => reject(new Error('Rehydrate timeout')), ms);
+    }),
+  ]).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
+}
+
 function upsertEntry(entries: WaitlistEntry[], incoming: WaitlistEntry): WaitlistEntry[] {
   const index = entries.findIndex((item) => item.id === incoming.id);
   if (index === -1) return [...entries, incoming];
@@ -84,21 +98,26 @@ export class SupabaseWaitlistRepository implements ManagedWaitlistRepository {
 
   async rehydrate(): Promise<void> {
     try {
-      const { data: sessionData } = await this.client.auth.getSession();
-      if (!sessionData.session) {
-        this.box.setState({ entries: [] });
-        return;
-      }
+      await withTimeout(
+        (async () => {
+          const { data: sessionData } = await this.client.auth.getSession();
+          if (!sessionData.session) {
+            this.box.setState({ entries: [] });
+            return;
+          }
 
-      const { data, error } = await this.client
-        .from('waitlist')
-        .select('*')
-        .order('created_at', { ascending: true });
+          const { data, error } = await this.client
+            .from('waitlist')
+            .select('*')
+            .order('created_at', { ascending: true });
 
-      if (error) throw toDomainError(error);
-      this.box.setState({ entries: ((data ?? []) as DbWaitlistRow[]).map(fromRow) });
+          if (error) throw toDomainError(error);
+          this.box.setState({ entries: ((data ?? []) as DbWaitlistRow[]).map(fromRow) });
+        })(),
+        REMOTE_REHYDRATE_TIMEOUT_MS,
+      );
     } catch {
-      // Waitlist table may not be migrated yet; keep app running cleanly.
+      // Waitlist table may not be migrated yet or request timed out; keep app running cleanly.
     } finally {
       this.box.markHydrated();
     }
