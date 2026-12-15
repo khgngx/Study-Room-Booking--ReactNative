@@ -47,41 +47,79 @@ export function useVoiceRecorder(): VoiceRecorder {
   const chunksRef = useRef<Blob[]>([]);
   const stoppedRef = useRef<Promise<Blob> | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mountedRef = useRef(true);
+  const startingRef = useRef(false);
 
   const releaseMicrophone = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = null;
-    recorderRef.current?.stream.getTracks().forEach((track) => track.stop());
-    recorderRef.current = null;
+    const recorder = recorderRef.current;
+    if (recorder) {
+      if (recorder.state === 'recording') {
+        try {
+          recorder.stop();
+        } catch {
+          // Ignore stop failure during teardown.
+        }
+      }
+      recorder.stream.getTracks().forEach((track) => track.stop());
+      recorderRef.current = null;
+    }
   }, []);
 
-  useEffect(() => releaseMicrophone, [releaseMicrophone]);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      releaseMicrophone();
+    };
+  }, [releaseMicrophone]);
 
   const start = useCallback(async () => {
-    if (!isSupported() || recorderRef.current) return;
+    if (!isSupported() || recorderRef.current || startingRef.current) return;
+    startingRef.current = true;
     setError(null);
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
     } catch (cause) {
+      startingRef.current = false;
+      if (!mountedRef.current) return;
       const denied = cause instanceof DOMException && (cause.name === 'NotAllowedError' || cause.name === 'SecurityError');
       setError(denied ? 'Trình duyệt chưa cho phép dùng micro. Hãy bật quyền micro cho trang này.' : 'Không mở được micro trên thiết bị này.');
       return;
     }
-    const recorder = new MediaRecorder(stream);
-    chunksRef.current = [];
-    recorder.ondataavailable = (event) => {
-      if (event.data.size > 0) chunksRef.current.push(event.data);
-    };
-    stoppedRef.current = new Promise<Blob>((resolve) => {
-      recorder.onstop = () => resolve(new Blob(chunksRef.current, { type: recorder.mimeType }));
-    });
-    recorderRef.current = recorder;
-    recorder.start();
-    setStatus('recording');
-    timerRef.current = setTimeout(() => {
-      if (recorder.state === 'recording') recorder.stop();
-    }, MAX_RECORDING_MS);
+
+    if (!mountedRef.current) {
+      stream.getTracks().forEach((track) => track.stop());
+      startingRef.current = false;
+      return;
+    }
+
+    try {
+      const recorder = new MediaRecorder(stream);
+      chunksRef.current = [];
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) chunksRef.current.push(event.data);
+      };
+      stoppedRef.current = new Promise<Blob>((resolve, reject) => {
+        recorder.onstop = () => resolve(new Blob(chunksRef.current, { type: recorder.mimeType }));
+        recorder.onerror = () => reject(new Error('MediaRecorder failed while recording.'));
+      });
+      recorderRef.current = recorder;
+      recorder.start();
+      setStatus('recording');
+      timerRef.current = setTimeout(() => {
+        if (recorder.state === 'recording') recorder.stop();
+      }, MAX_RECORDING_MS);
+    } catch {
+      stream.getTracks().forEach((track) => track.stop());
+      recorderRef.current = null;
+      stoppedRef.current = null;
+      if (mountedRef.current) setError('Không mở được micro trên thiết bị này.');
+    } finally {
+      startingRef.current = false;
+    }
   }, []);
 
   const stop = useCallback(async (): Promise<VoiceClip | null> => {
@@ -94,12 +132,12 @@ export function useVoiceRecorder(): VoiceRecorder {
       const blob = await stopped;
       return await toWavClip(blob);
     } catch {
-      setError('Không đọc được đoạn ghi âm. Hãy thử nói lại.');
+      if (mountedRef.current) setError('Không đọc được đoạn ghi âm. Hãy thử nói lại.');
       return null;
     } finally {
       releaseMicrophone();
       stoppedRef.current = null;
-      setStatus('idle');
+      if (mountedRef.current) setStatus('idle');
     }
   }, [releaseMicrophone]);
 

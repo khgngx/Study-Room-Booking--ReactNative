@@ -59,34 +59,70 @@ export function useVoiceRecorder(): VoiceRecorder {
   const [status, setStatus] = useState<RecorderStatus>('idle');
   const [error, setError] = useState<string | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mountedRef = useRef(true);
+  const startingRef = useRef(false);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = null;
   }, []);
-  useEffect(() => clearTimer, [clearTimer]);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      clearTimer();
+      if (recorder.isRecording) {
+        void recorder.stop().catch(() => undefined);
+      }
+      void setAudioModeAsync({ allowsRecording: false }).catch(() => undefined);
+    };
+  }, [clearTimer, recorder]);
 
   const start = useCallback(async () => {
+    if (startingRef.current || recorder.isRecording) return;
+    startingRef.current = true;
     setError(null);
-    const permission = await requestRecordingPermissionsAsync();
-    if (!permission.granted) {
-      setError('Ứng dụng chưa được phép dùng micro. Hãy bật quyền micro trong Cài đặt.');
-      return;
-    }
+    let audioModeEnabled = false;
     try {
-      await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
-      await recorder.prepareToRecordAsync();
-      recorder.record();
-    } catch {
-      setError('Không mở được micro trên thiết bị này.');
-      return;
+      const permission = await requestRecordingPermissionsAsync();
+      if (!mountedRef.current) return;
+      if (!permission.granted) {
+        setError('Ứng dụng chưa được phép dùng micro. Hãy bật quyền micro trong Cài đặt.');
+        return;
+      }
+      try {
+        await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+        audioModeEnabled = true;
+        if (!mountedRef.current) {
+          void setAudioModeAsync({ allowsRecording: false }).catch(() => undefined);
+          return;
+        }
+        await recorder.prepareToRecordAsync();
+        if (!mountedRef.current) {
+          void setAudioModeAsync({ allowsRecording: false }).catch(() => undefined);
+          return;
+        }
+        recorder.record();
+      } catch {
+        if (audioModeEnabled) {
+          void setAudioModeAsync({ allowsRecording: false }).catch(() => undefined);
+        }
+        if (mountedRef.current) setError('Không mở được micro trên thiết bị này.');
+        return;
+      }
+      clearTimer();
+      setStatus('recording');
+      // Past the limit the recording simply stops; the user still taps the button to send it.
+      timerRef.current = setTimeout(() => {
+        recorder.stop().catch(() => {
+          if (mountedRef.current) setError('Không dừng được ghi âm. Hãy thử lại.');
+        });
+      }, MAX_RECORDING_MS);
+    } finally {
+      startingRef.current = false;
     }
-    setStatus('recording');
-    // Past the limit the recording simply stops; the user still taps the button to send it.
-    timerRef.current = setTimeout(() => {
-      recorder.stop().catch(() => setError('Không dừng được ghi âm. Hãy thử lại.'));
-    }, MAX_RECORDING_MS);
-  }, [recorder]);
+  }, [clearTimer, recorder]);
 
   const stop = useCallback(async (): Promise<VoiceClip | null> => {
     clearTimer();
@@ -98,15 +134,19 @@ export function useVoiceRecorder(): VoiceRecorder {
       if (!uri) return null;
       const file = new File(uri);
       const bytes = new Uint8Array(await file.arrayBuffer());
-      // Recordings are cache files; the clip now lives in memory, so the file is not kept.
-      file.delete();
+      // Recordings are cache files; the clip now lives in memory, so delete is best-effort.
+      try {
+        file.delete();
+      } catch {
+        // Ignore OS cache cleanup failure; we already have the audio bytes in memory.
+      }
       return bytes.byteLength > 0 ? { bytes, mimeType: MIME_TYPE } : null;
     } catch {
-      setError('Không đọc được đoạn ghi âm. Hãy thử nói lại.');
+      if (mountedRef.current) setError('Không đọc được đoạn ghi âm. Hãy thử nói lại.');
       return null;
     } finally {
-      void setAudioModeAsync({ allowsRecording: false });
-      setStatus('idle');
+      void setAudioModeAsync({ allowsRecording: false }).catch(() => undefined);
+      if (mountedRef.current) setStatus('idle');
     }
   }, [recorder, clearTimer]);
 
