@@ -74,6 +74,7 @@ function extractDate(folded: string, now: Date): string | undefined {
     if (!numeric[3] && toDateKey(candidate) < toDateKey(now)) {
       year += 1;
       candidate = new Date(year, month - 1, day);
+      if (candidate.getMonth() !== month - 1) return undefined; // e.g. 29/2 rolled into a non-leap year.
     }
     return toDateKey(candidate);
   }
@@ -112,7 +113,7 @@ interface ClockReading {
 }
 
 function toMinutes({ hour, minute, meridiem }: ClockReading, dayPart: DayPart | undefined): number | undefined {
-  if (hour > 24 || minute > 59) return undefined;
+  if (hour < 0 || hour > 24 || minute < 0 || minute > 59 || (hour === 24 && minute > 0)) return undefined;
   let hours = hour;
   if (meridiem === 'pm' && hours < 12) hours += 12;
   else if (meridiem === 'am' && hours === 12) hours = 0;
@@ -122,7 +123,8 @@ function toMinutes({ hour, minute, meridiem }: ClockReading, dayPart: DayPart | 
     // Rooms open 07:30–21:00, so a bare "2 giờ" means 14:00, never 02:00.
     else if (!dayPart && hours >= 1 && hours <= 6) hours += 12;
   }
-  return hours * 60 + minute;
+  const total = hours * 60 + minute;
+  return total <= 24 * 60 ? total : undefined;
 }
 
 const MARKER = String.raw`(?::|h(?![a-z])|g(?![a-z])|gio(?![a-z])|o'?clock)`;

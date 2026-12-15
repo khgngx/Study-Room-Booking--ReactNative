@@ -10,7 +10,9 @@ export function parseTime(time: string): number {
   if (!match) throw new Error(`Invalid time "${time}", expected HH:mm`);
   const hours = Number(match[1]);
   const minutes = Number(match[2]);
-  if (hours > 24 || minutes > 59) throw new Error(`Invalid time "${time}", out of range`);
+  if (hours > 24 || minutes > 59 || (hours === 24 && minutes > 0)) {
+    throw new Error(`Invalid time "${time}", out of range`);
+  }
   return hours * 60 + minutes;
 }
 

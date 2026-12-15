@@ -1,4 +1,16 @@
-import { dayPart, formatDuration, formatTimeEntry, maskTimeInput, monthWeeks, resolveTimeInput, weekOf } from '../time';
+import { dayPart, formatDuration, formatTimeEntry, maskTimeInput, monthWeeks, parseTime, resolveTimeInput, weekOf } from '../time';
+
+describe('parseTime', () => {
+  it('accepts valid times including 00:00 and 24:00', () => {
+    expect(parseTime('00:00')).toBe(0);
+    expect(parseTime('07:30')).toBe(450);
+    expect(parseTime('24:00')).toBe(1440);
+  });
+
+  it.each(['24:01', '24:30', '25:00', '12:60', 'abc'])('rejects out-of-range or malformed %p', (text) => {
+    expect(() => parseTime(text)).toThrow();
+  });
+});
 
 describe('maskTimeInput', () => {
   it.each([

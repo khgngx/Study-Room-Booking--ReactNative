@@ -104,6 +104,13 @@ describe('extractBookingSlots', () => {
     expect(extractBookingSlots('từ 9 đến 1 giờ', NOW)).toMatchObject({ startMinutes: at(9), endMinutes: at(13) });
   });
 
+  it('rejects impossible 24:xx clock times, negative kem times, and non-leap 29/2 rollovers', () => {
+    expect(extractBookingSlots('đặt phòng lúc 24:30', NOW).startMinutes).toBeUndefined();
+    expect(extractBookingSlots('đặt phòng lúc 0 giờ kém', NOW).startMinutes).toBeUndefined();
+    const afterLeapDay = new Date(2028, 2, 1, 8, 0); // 1 Mar 2028 (2029 is not a leap year)
+    expect(extractBookingSlots('đặt phòng ngày 29/2', afterLeapDay).dateKey).toBeUndefined();
+  });
+
   it('leaves everything unset for text with no booking details', () => {
     expect(extractBookingSlots('xin chào', NOW)).toEqual({ equipment: [] });
   });
