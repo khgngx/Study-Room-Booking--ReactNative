@@ -7,6 +7,7 @@ import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
 import { Chip } from '../../components/Chip';
 import { EQUIPMENT_ICON, EQUIPMENT_LABEL, ROOM_TYPE_LABEL } from '../../components/labels';
+import { EmptyState } from '../../components/Layout';
 import { TextField } from '../../components/TextField';
 import { placeholderImage } from '../../../data/seed';
 import { BUILDINGS, EQUIPMENT, ROOM_TYPES, type Building, type Equipment, type RoomType } from '../../../domain/types';
@@ -65,6 +66,10 @@ export function RoomFormScreen({ navigation, route }: NativeStackScreenProps<Roo
   };
   const [errors, setErrors] = useState<{ code?: string; name?: string; floor?: string; capacity?: string }>({});
 
+  if (route.params.roomId && !existing) {
+    return <EmptyState icon="alert-circle-outline" title="Không tìm thấy phòng" message="Phòng này có thể đã bị xoá." />;
+  }
+
   const save = () => {
     const parsedFloor = parseIntInRange(floor, FLOOR_RANGE);
     const parsedCapacity = parseIntInRange(capacity, CAPACITY_RANGE);
@@ -107,10 +112,16 @@ export function RoomFormScreen({ navigation, route }: NativeStackScreenProps<Roo
       confirmLabel: 'Xoá phòng',
       cancelLabel: 'Giữ lại',
       onConfirm: () => {
-        void cancelUpcomingForRoom(existing.id);
-        deleteRoom(existing.id);
-        discardImage(existing.imageUrl);
-        navigation.goBack();
+        void (async () => {
+          try {
+            await cancelUpcomingForRoom(existing.id);
+          } catch {
+            // Proceed with room deletion even if cancelling reminders/bookings fails transiently.
+          }
+          deleteRoom(existing.id);
+          discardImage(existing.imageUrl);
+          navigation.goBack();
+        })();
       },
     });
   };

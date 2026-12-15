@@ -92,6 +92,8 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
   const [reportOpen, setReportOpen] = useState(false);
   const [reportText, setReportText] = useState('');
   const [reportPhoto, setReportPhoto] = useState<string | undefined>();
+  const [sendingReport, setSendingReport] = useState(false);
+  const [waitlistBusyKey, setWaitlistBusyKey] = useState<string | null>(null);
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   // Where the schedule sits inside the scroll content: its section, then its place in that section.
   const scheduleTop = useRef({ section: 0, schedule: 0 });
@@ -164,14 +166,22 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
   const toggleWaitlist = async (slot: MinuteRange) => {
     if (!room || !userId) return;
     const key = `${slot.startMinutes}-${slot.endMinutes}`;
-    const existingId = activeWaitlistBySlot.get(key);
-    if (existingId) {
-      await leaveWaitlist({ userId, entryId: existingId });
-      return;
-    }
-    const result = await joinWaitlist({ userId, roomId: room.id, dateKey, slot });
-    if (result.ok) {
-      showMessage('Đã vào hàng chờ', 'Ứng dụng sẽ báo ngay khi khung giờ này trống.');
+    if (waitlistBusyKey === key) return;
+    setWaitlistBusyKey(key);
+    try {
+      const existingId = activeWaitlistBySlot.get(key);
+      if (existingId) {
+        await leaveWaitlist({ userId, entryId: existingId });
+        return;
+      }
+      const result = await joinWaitlist({ userId, roomId: room.id, dateKey, slot });
+      if (result.ok) {
+        showMessage('Đã vào hàng chờ', 'Ứng dụng sẽ báo ngay khi khung giờ này trống.');
+      }
+    } catch {
+      showMessage('Không thực hiện được', 'Không kết nối được máy chủ. Vui lòng thử lại.');
+    } finally {
+      setWaitlistBusyKey(null);
     }
   };
 
@@ -255,71 +265,101 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
       message: `${formatRange(booking.startMinutes, booking.endMinutes)}, ${formatDateKey(booking.dateKey)}. Khung giờ sẽ được mở lại cho người khác.`,
       confirmLabel: 'Huỷ ca',
       cancelLabel: 'Giữ lại',
-      onConfirm: () => void cancelBooking(booking.id),
+      onConfirm: () => {
+        void cancelBooking(booking.id).catch(() => {
+          showMessage('Không thực hiện được', 'Không kết nối được máy chủ. Vui lòng thử lại.');
+        });
+      },
     });
   };
 
   const book = async () => {
-    if (activeSelections.length === 0) return;
+    if (submitting || activeSelections.length === 0) return;
     setSubmitting(true);
     const booked: Booking[] = [];
     const failures: string[] = [];
     const groupMembers = normalizeGroupMembers(groupInput);
-    // One at a time: each booking is checked against the ones just made.
-    for (const slot of activeSelections) {
-      if (repeatWeeks > 1) {
-        const series = await createRecurringBooking({
-          roomId: room.id,
-          startDateKey: dateKey,
-          slot,
-          weeks: repeatWeeks,
-          groupMembers,
-        });
-        booked.push(...series.created);
-        for (const skip of series.skipped) {
-          failures.push(`${formatDateKey(skip.dateKey)} ${formatRange(slot.startMinutes, slot.endMinutes)}: ${failureMessage(skip.reason, policy)}`);
+    try {
+      // One at a time: each booking is checked against the ones just made.
+      for (const slot of activeSelections) {
+        if (repeatWeeks > 1) {
+          const series = await createRecurringBooking({
+            roomId: room.id,
+            startDateKey: dateKey,
+            slot,
+            weeks: repeatWeeks,
+            groupMembers,
+          });
+          booked.push(...series.created);
+          for (const skip of series.skipped) {
+            failures.push(`${formatDateKey(skip.dateKey)} ${formatRange(slot.startMinutes, slot.endMinutes)}: ${failureMessage(skip.reason, policy)}`);
+          }
+        } else {
+          const result = await createBooking({ roomId: room.id, dateKey, slot, groupMembers });
+          if (result.ok) booked.push(result.booking);
+          else failures.push(`${formatRange(slot.startMinutes, slot.endMinutes)}: ${failureMessage(result.reason, policy)}`);
         }
-      } else {
-        const result = await createBooking({ roomId: room.id, dateKey, slot, groupMembers });
-        if (result.ok) booked.push(result.booking);
-        else failures.push(`${formatRange(slot.startMinutes, slot.endMinutes)}: ${failureMessage(result.reason, policy)}`);
       }
+    } catch {
+      failures.push('Không kết nối được máy chủ. Vui lòng thử lại.');
+    } finally {
+      setSubmitting(false);
     }
-    setSubmitting(false);
-    setSelections([]);
-    setGroupInput('');
-    setRepeatWeeks(1);
+    if (booked.length > 0 || failures.length === 0) {
+      setSelections([]);
+      setGroupInput('');
+      setRepeatWeeks(1);
+    }
     if (failures.length > 0) {
       const title = booked.length > 0 ? `Đã đặt ${booked.length} ca` : 'Chưa đặt được phòng';
       showMessage(title, failures.join('\n'));
     } else if (booked.length === 1) {
       setPass(booked[0]);
-    } else {
+    } else if (booked.length > 1) {
       showMessage(`Đã đặt ${booked.length} ca`, 'Mỗi ca có một mã QR riêng. Mở tab Lịch của tôi để lấy mã khi check-in.');
     }
   };
 
   const attachReportPhoto = async () => {
-    const uri = await pickImage('issue');
-    if (uri) setReportPhoto(uri);
+    try {
+      const uri = await pickImage('issue');
+      if (uri) setReportPhoto(uri);
+    } catch {
+      showMessage('Chưa đổi được ảnh', 'Không đọc được ảnh vừa chọn. Vui lòng thử ảnh khác.');
+    }
   };
 
   const sendReport = async () => {
-    if (!room) return;
-    const result = await submitReport({
-      userId: userId ?? null,
-      roomId: room.id,
-      description: reportText,
-      photoUrl: reportPhoto,
-    });
-    if (!result.ok) {
-      showMessage('Chưa gửi được báo hỏng', 'Vui lòng mô tả sự cố ít nhất 3 ký tự.');
-      return;
+    if (!room || sendingReport) return;
+    setSendingReport(true);
+    try {
+      const result = await submitReport({
+        userId: userId ?? null,
+        roomId: room.id,
+        description: reportText,
+        photoUrl: reportPhoto,
+      });
+      if (!result.ok) {
+        const message =
+          result.reason === 'invalid_description'
+            ? 'Vui lòng mô tả sự cố ít nhất 3 ký tự.'
+            : result.reason === 'inactive'
+              ? failureMessage('inactive', policy)
+              : result.reason === 'room_not_found'
+                ? 'Phòng này có thể đã bị xoá.'
+                : 'Không thể hoàn tất thao tác. Vui lòng thử lại.';
+        showMessage('Chưa gửi được báo hỏng', message);
+        return;
+      }
+      setReportOpen(false);
+      setReportText('');
+      setReportPhoto(undefined);
+      showMessage('Đã gửi báo hỏng', 'Nhân viên phụ trách toà nhà sẽ kiểm tra phòng sớm.');
+    } catch {
+      showMessage('Chưa gửi được báo hỏng', 'Không kết nối được máy chủ. Vui lòng thử lại.');
+    } finally {
+      setSendingReport(false);
     }
-    setReportOpen(false);
-    setReportText('');
-    setReportPhoto(undefined);
-    showMessage('Đã gửi báo hỏng', 'Nhân viên phụ trách toà nhà sẽ kiểm tra phòng sớm.');
   };
 
   return (
@@ -448,7 +488,7 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
                       <Button
                         label={waitingId ? 'Rời hàng chờ' : 'Vào hàng chờ'}
                         variant={waitingId ? 'tertiary' : 'secondary'}
-                        disabled={!canAct}
+                        disabled={!canAct || waitlistBusyKey === `${slot.startMinutes}-${slot.endMinutes}`}
                         onPress={() => void toggleWaitlist(slot)}
                       />
                     </View>
@@ -520,7 +560,7 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
           />
           <View style={styles.repeatRow}>
             <Button label={reportPhoto ? 'Đổi ảnh sự cố' : 'Đính kèm ảnh'} variant="secondary" onPress={() => void attachReportPhoto()} style={styles.grow} />
-            <Button label="Gửi báo hỏng" onPress={() => void sendReport()} style={styles.grow} />
+            <Button label="Gửi báo hỏng" disabled={sendingReport} onPress={() => void sendReport()} style={styles.grow} />
           </View>
         </View>
       </Modal>

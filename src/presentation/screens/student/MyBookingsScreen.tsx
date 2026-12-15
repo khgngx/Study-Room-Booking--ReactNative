@@ -58,16 +58,24 @@ export function MyBookingsScreen() {
       message: 'Khung giờ sẽ được mở lại cho người khác.',
       confirmLabel: 'Huỷ đặt phòng',
       cancelLabel: 'Giữ lại',
-      onConfirm: () => void cancelBooking(booking.id),
+      onConfirm: () => {
+        void cancelBooking(booking.id).catch(() => {
+          showMessage('Không thực hiện được', 'Không kết nối được máy chủ. Vui lòng thử lại.');
+        });
+      },
     });
   };
 
   const addToCalendar = async (booking: Booking) => {
-    const room = rooms.find((candidate) => candidate.id === booking.roomId);
-    const ics = bookingToIcs(booking, room);
-    const outcome = await exportIcsFile(`vku-${room?.code ?? booking.code}-${booking.dateKey}.ics`, ics);
-    if (outcome === 'unavailable') {
-      showMessage('Không thể xuất lịch', 'Thiết bị không hỗ trợ chia sẻ tệp lịch.');
+    try {
+      const room = rooms.find((candidate) => candidate.id === booking.roomId);
+      const ics = bookingToIcs(booking, room);
+      const outcome = await exportIcsFile(`vku-${room?.code ?? booking.code}-${booking.dateKey}.ics`, ics);
+      if (outcome === 'unavailable') {
+        showMessage('Không thể xuất lịch', 'Thiết bị không hỗ trợ chia sẻ tệp lịch.');
+      }
+    } catch {
+      showMessage('Không thể xuất lịch', 'Không thể hoàn tất thao tác. Vui lòng thử lại.');
     }
   };
 

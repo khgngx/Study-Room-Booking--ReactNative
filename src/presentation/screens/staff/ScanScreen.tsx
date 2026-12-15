@@ -30,6 +30,7 @@ export function ScanScreen() {
   const checkIn = useBookingStore((state) => state.checkIn);
   const [code, setCode] = useState('');
   const [lookup, setLookup] = useState<Lookup | null>(null);
+  const [confirming, setConfirming] = useState(false);
   // The camera fires many frames per second; a ref blocks re-entry before state settles.
   const scanLocked = useRef(false);
 
@@ -51,6 +52,7 @@ export function ScanScreen() {
 
   const onManual = () => {
     const wanted = code.trim().toUpperCase();
+    if (wanted.length === 0) return;
     scanLocked.current = true;
     resolve((booking) => booking.code === wanted);
   };
@@ -58,13 +60,23 @@ export function ScanScreen() {
   const reset = () => {
     setLookup(null);
     setCode('');
+    setConfirming(false);
     scanLocked.current = false;
   };
 
   const confirm = async () => {
-    if (!lookup?.booking) return;
-    const result = await checkIn(lookup.booking.id);
-    setLookup({ ...lookup, validation: result, checkedIn: result.ok });
+    if (!lookup?.booking || lookup.checkedIn || confirming) return;
+    const target = lookup;
+    const bookingId = target.booking!.id;
+    setConfirming(true);
+    try {
+      const result = await checkIn(bookingId);
+      setLookup({ ...target, validation: result, checkedIn: result.ok });
+    } catch {
+      setLookup({ ...target, validation: { ok: false, reason: 'not_found' }, checkedIn: false });
+    } finally {
+      setConfirming(false);
+    }
   };
 
   return (
@@ -113,7 +125,9 @@ export function ScanScreen() {
                 </AppText>
               </>
             ) : null}
-            {lookup.validation.ok && !lookup.checkedIn ? <Button label="Xác nhận check-in" onPress={() => void confirm()} /> : null}
+            {lookup.validation.ok && !lookup.checkedIn ? (
+              <Button label="Xác nhận check-in" disabled={confirming} onPress={() => void confirm()} />
+            ) : null}
             <Button label="Quét mã khác" variant="secondary" onPress={reset} />
           </View>
         ) : (
