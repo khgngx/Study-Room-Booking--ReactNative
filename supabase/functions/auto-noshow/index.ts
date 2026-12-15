@@ -5,6 +5,8 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const EXPO_PUSH_ENDPOINT = 'https://exp.host/--/api/v2/push/send';
+const EXPO_PUSH_BATCH_SIZE = 100;
+const JSON_HEADERS = { 'Content-Type': 'application/json' };
 
 interface FreedBookingRow {
   booking_id: string;
@@ -26,13 +28,21 @@ Deno.serve(async (req) => {
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
   const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
   if (!supabaseUrl || !serviceRoleKey) {
-    return new Response(JSON.stringify({ error: 'Missing Supabase server env vars' }), { status: 500 });
+    return new Response(JSON.stringify({ error: 'Missing Supabase server env vars' }), {
+      status: 500,
+      headers: JSON_HEADERS,
+    });
   }
 
   let graceMinutes = 15;
   try {
     const body = await req.json();
-    if (typeof body?.graceMinutes === 'number' && body.graceMinutes >= 1) {
+    if (
+      typeof body?.graceMinutes === 'number' &&
+      Number.isInteger(body.graceMinutes) &&
+      body.graceMinutes >= 1 &&
+      body.graceMinutes <= 1440
+    ) {
       graceMinutes = body.graceMinutes;
     }
   } catch {
@@ -45,50 +55,80 @@ Deno.serve(async (req) => {
   });
 
   if (error) {
-    return new Response(JSON.stringify({ error: error.message }), { status: 500 });
+    return new Response(JSON.stringify({ error: error.message }), { status: 500, headers: JSON_HEADERS });
   }
 
   const freed = (data ?? []) as FreedBookingRow[];
   const userIds = Array.from(new Set(freed.flatMap((row) => row.notified_user_ids ?? [])));
 
   let pushed = 0;
+  let pushErrors = 0;
   if (userIds.length > 0) {
-    const { data: tokenRows } = await supabase
-      .from('push_tokens')
-      .select('user_id, token')
-      .in('user_id', userIds);
+    // Respect user presence: only online users receive push alerts.
+    const { data: onlineProfiles, error: profileError } = await supabase
+      .from('profiles')
+      .select('id')
+      .in('id', userIds)
+      .eq('presence', 'online');
 
-    const tokensByUser = new Map<string, string[]>();
-    for (const row of tokenRows ?? []) {
-      const list = tokensByUser.get(row.user_id) ?? [];
-      list.push(row.token);
-      tokensByUser.set(row.user_id, list);
+    if (profileError) {
+      return new Response(JSON.stringify({ error: profileError.message }), {
+        status: 500,
+        headers: JSON_HEADERS,
+      });
     }
 
-    const messages = freed.flatMap((slot) =>
-      (slot.notified_user_ids ?? []).flatMap((uid) =>
-        (tokensByUser.get(uid) ?? []).map((to) => ({
-          to,
-          sound: 'default',
-          title: `Phòng ${slot.room_code} vừa trống chỗ`,
-          body: `Khung giờ ${formatMinutes(slot.start_minutes)}–${formatMinutes(slot.end_minutes)} ngày ${slot.date_key} đã mở lại do khách trước vắng mặt.`,
-          data: { roomId: slot.room_id, dateKey: slot.date_key },
-        })),
-      ),
-    );
+    const onlineUserIds = (onlineProfiles ?? []).map((row) => row.id);
+    if (onlineUserIds.length > 0) {
+      const { data: tokenRows, error: tokenError } = await supabase
+        .from('push_tokens')
+        .select('user_id, token')
+        .in('user_id', onlineUserIds);
 
-    if (messages.length > 0) {
-      await fetch(EXPO_PUSH_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(messages),
-      });
-      pushed = messages.length;
+      if (tokenError) {
+        return new Response(JSON.stringify({ error: tokenError.message }), {
+          status: 500,
+          headers: JSON_HEADERS,
+        });
+      }
+
+      const tokensByUser = new Map<string, string[]>();
+      for (const row of tokenRows ?? []) {
+        const list = tokensByUser.get(row.user_id) ?? [];
+        list.push(row.token);
+        tokensByUser.set(row.user_id, list);
+      }
+
+      const messages = freed.flatMap((slot) =>
+        (slot.notified_user_ids ?? []).flatMap((uid) =>
+          (tokensByUser.get(uid) ?? []).map((to) => ({
+            to,
+            sound: 'default',
+            title: `Phòng ${slot.room_code} vừa trống chỗ`,
+            body: `Khung giờ ${formatMinutes(slot.start_minutes)}–${formatMinutes(slot.end_minutes)} ngày ${slot.date_key} đã mở lại do khách trước vắng mặt.`,
+            data: { roomId: slot.room_id, dateKey: slot.date_key },
+          })),
+        ),
+      );
+
+      for (let i = 0; i < messages.length; i += EXPO_PUSH_BATCH_SIZE) {
+        const batch = messages.slice(i, i + EXPO_PUSH_BATCH_SIZE);
+        const pushRes = await fetch(EXPO_PUSH_ENDPOINT, {
+          method: 'POST',
+          headers: JSON_HEADERS,
+          body: JSON.stringify(batch),
+        });
+        if (pushRes.ok) {
+          pushed += batch.length;
+        } else {
+          pushErrors += batch.length;
+        }
+      }
     }
   }
 
   return new Response(
-    JSON.stringify({ ok: true, markedNoShow: freed.length, pushSent: pushed }),
-    { headers: { 'Content-Type': 'application/json' } },
+    JSON.stringify({ ok: true, markedNoShow: freed.length, pushSent: pushed, pushErrors }),
+    { headers: JSON_HEADERS },
   );
 });
