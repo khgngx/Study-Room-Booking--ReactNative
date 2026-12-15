@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { AppText } from '../../components/AppText';
@@ -83,14 +83,18 @@ export function ProfileScreen({ navigation }: NativeStackScreenProps<ProfileStac
   const presence = usePresence();
   const canAct = useCanAct();
   const now = useNow();
-  const [name, setName] = useState(user?.name ?? '');
-  const [studentId, setStudentId] = useState(user?.studentId ?? '');
+  const profileKey = `${user?.id ?? ''}:${user?.name ?? ''}:${user?.studentId ?? ''}`;
+  const [draft, setDraft] = useState(() => ({
+    key: profileKey,
+    name: user?.name ?? '',
+    studentId: user?.studentId ?? '',
+  }));
   const [editingAvatar, setEditingAvatar] = useState(false);
 
-  useEffect(() => {
-    setName(user?.name ?? '');
-    setStudentId(user?.studentId ?? '');
-  }, [user?.id, user?.name, user?.studentId]);
+  const name = draft.key === profileKey ? draft.name : (user?.name ?? '');
+  const studentId = draft.key === profileKey ? draft.studentId : (user?.studentId ?? '');
+  const setName = (next: string) => setDraft({ key: profileKey, name: next, studentId });
+  const setStudentId = (next: string) => setDraft({ key: profileKey, name, studentId: next });
 
   if (!user) return null;
 
