@@ -6,6 +6,7 @@ import { AudioFormatError, decodeWav, loudestFrameRms, resampleLinear } from './
 import type { ServiceConfig } from './config.ts';
 import { classifyIntentFineTuned } from './intent.ts';
 import type { ModelRegistry } from './models.ts';
+import { EmbeddingCache, rankDocuments } from './rank.ts';
 import { createAiServer } from './server.ts';
 import { collapseRepeatedPhrases } from './transcript.ts';
 import { parseRankRequest, parseTranscribeLanguage, RequestError } from './validation.ts';
@@ -45,8 +46,33 @@ describe('decodeWav', () => {
     assert.ok(Math.abs(samples[100] - 0.3) < 0.001);
   });
 
+  it('reads streamed WAV data chunks whose declared size is 0', () => {
+    const streamed = wav([0, 0.5, -0.5], 16_000);
+    new DataView(streamed.buffer, streamed.byteOffset, streamed.byteLength).setUint32(40, 0, true);
+    const samples = decodeWav(streamed);
+    assert.deepEqual([...samples].map((value) => Math.round(value * 100) / 100), [0, 0.5, -0.5]);
+  });
+
   it('rejects anything that is not WAV', () => {
     assert.throws(() => decodeWav(new TextEncoder().encode('OggS not a wav file')), AudioFormatError);
+  });
+});
+
+describe('rankDocuments', () => {
+  it('succeeds even when the embedding cache capacity is smaller than the batch', async () => {
+    const cache = new EmbeddingCache(2);
+    const fakeEmbedder = (async (texts: string[]) => ({
+      dims: [texts.length, 2],
+      data: new Float32Array(texts.flatMap((text) => (text.includes('projector') ? [1, 0] : [0, 1]))),
+    })) as unknown as Parameters<typeof rankDocuments>[0];
+
+    const ranked = await rankDocuments(fakeEmbedder, cache, 'projector', [
+      { id: 'r1', text: 'quiet room' },
+      { id: 'r2', text: 'room with projector' },
+      { id: 'r3', text: 'seminar hall' },
+    ]);
+    assert.equal(ranked[0].id, 'r2');
+    assert.equal(ranked[0].score, 1);
   });
 });
 

@@ -31,8 +31,12 @@ export function decodeWav(bytes: Uint8Array): Float32Array {
     const chunkId = readTag(view, offset);
     const declaredSize = view.getUint32(offset + 4, true);
     const body = offset + 8;
+    const remaining = view.byteLength - body;
     // Browsers that stream WAV write 0 or 0xFFFFFFFF as the data size; read to the end in that case.
-    const size = Math.min(declaredSize, view.byteLength - body);
+    const size =
+      chunkId === 'data' && (declaredSize === 0 || declaredSize === 0xffffffff)
+        ? remaining
+        : Math.min(declaredSize, remaining);
 
     if (chunkId === 'fmt ') {
       if (size < 16) throw new AudioFormatError('WAV fmt chunk is truncated.');

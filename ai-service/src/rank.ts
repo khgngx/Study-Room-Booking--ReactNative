@@ -28,7 +28,7 @@ export class EmbeddingCache {
   }
 
   set(text: string, vector: Float32Array): void {
-    if (this.vectors.size >= this.capacity) {
+    if (!this.vectors.has(text) && this.vectors.size >= this.capacity) {
       const oldest = this.vectors.keys().next().value;
       if (oldest !== undefined) this.vectors.delete(oldest);
     }
@@ -41,15 +41,31 @@ async function embed(
   cache: EmbeddingCache,
   texts: string[],
 ): Promise<Float32Array[]> {
-  const missing = [...new Set(texts.filter((text) => !cache.get(text)))];
+  // Retain vectors for this call locally so mid-batch cache eviction cannot drop an earlier text.
+  const resolved = new Map<string, Float32Array>();
+  const missing: string[] = [];
+  for (const text of texts) {
+    if (resolved.has(text)) continue;
+    const cached = cache.get(text);
+    if (cached) {
+      resolved.set(text, cached);
+    } else {
+      resolved.set(text, new Float32Array(0));
+      missing.push(text);
+    }
+  }
   if (missing.length > 0) {
     // Mean pooling + L2 normalisation is how paraphrase-multilingual-MiniLM was trained to be used.
     const tensor = await embedder(missing, { pooling: 'mean', normalize: true });
     const dimension = tensor.dims[tensor.dims.length - 1];
     const data = tensor.data as Float32Array;
-    missing.forEach((text, row) => cache.set(text, data.slice(row * dimension, (row + 1) * dimension)));
+    missing.forEach((text, row) => {
+      const vector = data.slice(row * dimension, (row + 1) * dimension);
+      resolved.set(text, vector);
+      cache.set(text, vector);
+    });
   }
-  return texts.map((text) => cache.get(text) as Float32Array);
+  return texts.map((text) => resolved.get(text) as Float32Array);
 }
 
 /** Vectors are unit length, so the dot product is the cosine similarity. */
