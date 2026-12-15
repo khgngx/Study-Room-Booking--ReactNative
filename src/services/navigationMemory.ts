@@ -12,12 +12,21 @@ const STORAGE_KEY = 'vku-navigation';
  */
 export function rememberNavigation(userId: string | null, state: NavigationState | undefined): void {
   if (Platform.OS !== 'web' || !state) return;
-  window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ userId, state }));
+  try {
+    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ userId, state }));
+  } catch {
+    // Storage may be unavailable in private browsing or sandboxed iframes.
+  }
 }
 
 export function recallNavigation(userId: string | null): InitialState | undefined {
   if (Platform.OS !== 'web') return undefined;
-  const raw = window.sessionStorage.getItem(STORAGE_KEY);
+  let raw: string | null;
+  try {
+    raw = window.sessionStorage.getItem(STORAGE_KEY);
+  } catch {
+    return undefined;
+  }
   if (!raw) return undefined;
   try {
     const saved: unknown = JSON.parse(raw);

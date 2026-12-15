@@ -51,7 +51,7 @@ export function DashboardScreen() {
 
   const exportReport = async () => {
     // The file lists who booked what, so it is gated like the screen itself.
-    if (!user || !can(user.role, 'stats.view')) return;
+    if (exporting || !user || !can(user.role, 'stats.view')) return;
     setExporting(true);
     try {
       const rows = buildBookingsReport({ bookings, rooms, users, dateKeys, statusLabel: BOOKING_STATUS_LABEL });
@@ -79,8 +79,14 @@ export function DashboardScreen() {
     { key: 'cancelled', label: BOOKING_STATUS_LABEL.cancelled, value: stats.statusCounts.cancelled, color: 'borderStrong' },
   ];
   const daily = stats.daily.map((day) => ({ key: day.dateKey, label: rangeDays <= 7 ? weekdayLabel(day.dateKey) : dayOfMonth(day.dateKey), value: day.count }));
-  const busiestDay = stats.daily.reduce((best, day) => (day.count > best.count ? day : best), stats.daily[0]);
-  const busiestHour = stats.byHour.reduce((best, hour) => (hour.count > best.count ? hour : best), stats.byHour[0]);
+  const busiestDay = stats.daily.reduce<(typeof stats.daily)[number] | undefined>(
+    (best, day) => (!best || day.count > best.count ? day : best),
+    undefined,
+  );
+  const busiestHour = stats.byHour.reduce<(typeof stats.byHour)[number] | undefined>(
+    (best, hour) => (!best || hour.count > best.count ? hour : best),
+    undefined,
+  );
   const topCount = stats.topRooms[0]?.count ?? 0;
   const empty = stats.totalBookings === 0;
 
@@ -119,19 +125,19 @@ export function DashboardScreen() {
           ))}
         </View>
 
-        <Panel title="Lượt đặt theo ngày" note={empty ? undefined : `Đông nhất: ${formatDateKey(busiestDay.dateKey)} với ${busiestDay.count} lượt.`}>
-          <ColumnChart data={daily} color="primary" summary={`Lượt đặt theo ngày trong ${rangeDays} ngày, cao nhất ${busiestDay.count} lượt.`} />
+        <Panel title="Lượt đặt theo ngày" note={empty || !busiestDay ? undefined : `Đông nhất: ${formatDateKey(busiestDay.dateKey)} với ${busiestDay.count} lượt.`}>
+          <ColumnChart data={daily} color="primary" summary={`Lượt đặt theo ngày trong ${rangeDays} ngày, cao nhất ${busiestDay?.count ?? 0} lượt.`} />
         </Panel>
 
         <Panel title="Kết quả các lượt đặt">
           <DonutChart segments={statusSegments} total={String(stats.totalBookings)} caption="lượt đặt" />
         </Panel>
 
-        <Panel title="Giờ cao điểm" note={empty ? undefined : `Đông nhất lúc ${busiestHour.hour}h với ${busiestHour.count} lượt đang dùng phòng.`}>
+        <Panel title="Giờ cao điểm" note={empty || !busiestHour ? undefined : `Đông nhất lúc ${busiestHour.hour}h với ${busiestHour.count} lượt đang dùng phòng.`}>
           <ColumnChart
             data={stats.byHour.map((hour) => ({ key: String(hour.hour), label: `${hour.hour}h`, value: hour.count }))}
             color="success"
-            summary={`Số lượt đặt đang diễn ra theo từng giờ, cao nhất lúc ${busiestHour.hour} giờ.`}
+            summary={`Số lượt đặt đang diễn ra theo từng giờ, cao nhất lúc ${busiestHour?.hour ?? 0} giờ.`}
           />
         </Panel>
 

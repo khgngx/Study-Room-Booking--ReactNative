@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { AppText } from '../../components/AppText';
@@ -87,6 +87,11 @@ export function ProfileScreen({ navigation }: NativeStackScreenProps<ProfileStac
   const [studentId, setStudentId] = useState(user?.studentId ?? '');
   const [editingAvatar, setEditingAvatar] = useState(false);
 
+  useEffect(() => {
+    setName(user?.name ?? '');
+    setStudentId(user?.studentId ?? '');
+  }, [user?.id, user?.name, user?.studentId]);
+
   if (!user) return null;
 
   const trimmedName = name.trim();
@@ -104,7 +109,12 @@ export function ProfileScreen({ navigation }: NativeStackScreenProps<ProfileStac
       showMessage('Đang tắt thông báo', 'Ở trạng thái Đang bận bạn không nhận thông báo. Chuyển sang Trực tiếp để thử.');
       return;
     }
-    const scheduled = await sendTestReminder();
+    let scheduled = false;
+    try {
+      scheduled = await sendTestReminder();
+    } catch {
+      scheduled = false;
+    }
     showMessage(
       scheduled ? 'Đã hẹn thông báo thử' : 'Chưa bật thông báo',
       scheduled ? 'Thông báo sẽ hiện sau khoảng 10 giây.' : 'Hãy cho phép ứng dụng gửi thông báo trong phần Cài đặt.',
