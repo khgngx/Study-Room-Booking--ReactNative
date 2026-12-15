@@ -15,17 +15,20 @@ export const usePolicyStore = create<PolicyState>()(() => ({
   policy: initial.policy,
 
   updatePolicy: (changes) => {
-    void repositories.policies.update(changes);
+    void repositories.policies.update(changes).catch(() => undefined);
   },
 }));
 
 repositories.policies.subscribe((snapshot) => {
   syncingFromRepo = true;
-  usePolicyStore.setState({ policy: snapshot.policy });
-  syncingFromRepo = false;
+  try {
+    usePolicyStore.setState({ policy: snapshot.policy });
+  } finally {
+    syncingFromRepo = false;
+  }
 });
 
 usePolicyStore.subscribe((state, prev) => {
   if (syncingFromRepo || state.policy === prev.policy) return;
-  void repositories.policies.replaceSnapshot({ policy: state.policy });
+  void repositories.policies.replaceSnapshot({ policy: state.policy }).catch(() => undefined);
 });

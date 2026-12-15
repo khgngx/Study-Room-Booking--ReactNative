@@ -53,7 +53,7 @@ export const useAccountStore = create<AccountState>()((_, get) => ({
       role: 'student',
       studentId: studentId.trim() || undefined,
     };
-    void repositories.users.add(user);
+    void repositories.users.add(user).catch(() => undefined);
     return { ok: true, user };
   },
 
@@ -68,38 +68,43 @@ export const useAccountStore = create<AccountState>()((_, get) => ({
   },
 
   updateProfile: (id, changes) => {
-    void repositories.users.update(id, changes);
+    void repositories.users.update(id, changes).catch(() => undefined);
   },
 
   setAvatar: (id, avatarUrl) => {
-    void repositories.users.update(id, { avatarUrl });
+    void repositories.users.update(id, { avatarUrl }).catch(() => undefined);
   },
 
   setPresence: (id, presence) => {
-    void repositories.users.update(id, { presence });
+    void repositories.users.update(id, { presence }).catch(() => undefined);
   },
 
   setRole: (id, role) => {
     const current = get().users.find((user) => user.id === id);
     if (!current) return;
-    void repositories.users.update(id, {
-      role,
-      assignedBuildings: role === 'lab_staff' ? (current.assignedBuildings ?? []) : undefined,
-    });
+    void repositories.users
+      .update(id, {
+        role,
+        assignedBuildings: role === 'lab_staff' ? (current.assignedBuildings ?? []) : undefined,
+      })
+      .catch(() => undefined);
   },
 
   setAssignedBuildings: (id, buildings) => {
-    void repositories.users.update(id, { assignedBuildings: buildings });
+    void repositories.users.update(id, { assignedBuildings: buildings }).catch(() => undefined);
   },
 }));
 
 repositories.users.subscribe((snapshot) => {
   syncingFromRepo = true;
-  useAccountStore.setState({ users: snapshot.users });
-  syncingFromRepo = false;
+  try {
+    useAccountStore.setState({ users: snapshot.users });
+  } finally {
+    syncingFromRepo = false;
+  }
 });
 
 useAccountStore.subscribe((state, prev) => {
   if (syncingFromRepo || state.users === prev.users) return;
-  void repositories.users.replaceSnapshot({ users: state.users });
+  void repositories.users.replaceSnapshot({ users: state.users }).catch(() => undefined);
 });

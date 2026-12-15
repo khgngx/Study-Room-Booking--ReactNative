@@ -26,16 +26,16 @@ export const useRoomStore = create<RoomState>()((_, get) => ({
 
   addRoom: (draft) => {
     const room: Room = { ...draft, id: createId('room') };
-    void repositories.rooms.add(room);
+    void repositories.rooms.add(room).catch(() => undefined);
     return room;
   },
 
   updateRoom: (id, changes) => {
-    void repositories.rooms.update(id, changes);
+    void repositories.rooms.update(id, changes).catch(() => undefined);
   },
 
   deleteRoom: (id) => {
-    void repositories.rooms.remove(id);
+    void repositories.rooms.remove(id).catch(() => undefined);
   },
 
   setMaintenance: ({ id, underMaintenance, actor, note }) => {
@@ -43,18 +43,23 @@ export const useRoomStore = create<RoomState>()((_, get) => ({
     if (!target) return { ok: false, reason: 'room_not_found' };
     const access = getMaintenanceAccess(actor, target);
     if (access !== 'allowed') return { ok: false, reason: access };
-    void repositories.rooms.update(id, { underMaintenance, maintenanceNote: underMaintenance ? note : undefined });
+    void repositories.rooms
+      .update(id, { underMaintenance, maintenanceNote: underMaintenance ? note : undefined })
+      .catch(() => undefined);
     return { ok: true };
   },
 }));
 
 repositories.rooms.subscribe((snapshot) => {
   syncingFromRepo = true;
-  useRoomStore.setState({ rooms: snapshot.rooms });
-  syncingFromRepo = false;
+  try {
+    useRoomStore.setState({ rooms: snapshot.rooms });
+  } finally {
+    syncingFromRepo = false;
+  }
 });
 
 useRoomStore.subscribe((state, prev) => {
   if (syncingFromRepo || state.rooms === prev.rooms) return;
-  void repositories.rooms.replaceSnapshot({ rooms: state.rooms });
+  void repositories.rooms.replaceSnapshot({ rooms: state.rooms }).catch(() => undefined);
 });

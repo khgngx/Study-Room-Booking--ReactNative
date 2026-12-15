@@ -46,12 +46,12 @@ export const useBookingStore = create<BookingState>()((_, get) => ({
   bookings: initial.bookings,
 
   signIn: (userId) => {
-    void repositories.bookings.setSession({ userId });
+    void repositories.bookings.setSession({ userId }).catch(() => undefined);
   },
 
   signOut: () => {
-    void authService.signOut();
-    void repositories.bookings.setSession(null);
+    void authService.signOut().catch(() => undefined);
+    void repositories.bookings.setSession(null).catch(() => undefined);
   },
 
   changePresence: (presence) =>
@@ -91,12 +91,15 @@ export const useBookingStore = create<BookingState>()((_, get) => ({
 
 repositories.bookings.subscribe((snapshot) => {
   syncingFromRepo = true;
-  useBookingStore.setState({ session: snapshot.session, bookings: snapshot.bookings });
-  syncingFromRepo = false;
+  try {
+    useBookingStore.setState({ session: snapshot.session, bookings: snapshot.bookings });
+  } finally {
+    syncingFromRepo = false;
+  }
 });
 
 useBookingStore.subscribe((state, prev) => {
   if (syncingFromRepo) return;
   if (state.bookings === prev.bookings && state.session === prev.session) return;
-  void repositories.bookings.replaceSnapshot({ session: state.session, bookings: state.bookings });
+  void repositories.bookings.replaceSnapshot({ session: state.session, bookings: state.bookings }).catch(() => undefined);
 });

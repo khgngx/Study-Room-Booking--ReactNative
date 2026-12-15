@@ -41,6 +41,13 @@ connectivityService.subscribe((isOnline) => {
   useSyncStore.setState({ isOnline });
 });
 
+void connectivityService
+  .isOnline()
+  .then((isOnline) => {
+    useSyncStore.setState({ isOnline });
+  })
+  .catch(() => undefined);
+
 export function selectPendingBookingIds(mutations: OutboxMutation[]): string[] {
   return mutations
     .filter((m) => m.status === 'pending' || m.status === 'syncing')
