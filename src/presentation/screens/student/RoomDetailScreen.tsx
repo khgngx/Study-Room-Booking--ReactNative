@@ -300,7 +300,7 @@ export function RoomDetailScreen({ navigation, route }: NativeStackScreenProps<E
   };
 
   const attachReportPhoto = async () => {
-    const uri = await pickImage('room');
+    const uri = await pickImage('issue');
     if (uri) setReportPhoto(uri);
   };
 

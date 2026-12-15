@@ -454,8 +454,10 @@ describe('SupabaseAuthService & SupabaseStorageService', () => {
     expect(netErr).toMatchObject({ ok: false, reason: 'network_error' });
   });
 
-  it('uploads avatars and room images to their buckets and cleans up Supabase URLs', async () => {
+  it('uploads avatars, room images, and issue photos to their buckets and cleans up Supabase URLs', async () => {
     globalThis.fetch = jest.fn(async () => ({
+      ok: true,
+      status: 200,
       arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer,
       headers: { get: () => 'image/jpeg' },
     })) as unknown as typeof fetch;
@@ -474,10 +476,36 @@ describe('SupabaseAuthService & SupabaseStorageService', () => {
     const roomUrl = await storage.uploadImage({ kind: 'room', uri: 'data:image/png;base64,AAA' });
     expect(roomUrl).toContain('/storage/v1/object/public/room-images/rooms/');
 
+    const issueUrl = await storage.uploadImage({
+      kind: 'issue',
+      uri: 'file:///broken-ac.jpg',
+      ownerId: '11111111-1111-1111-1111-111111111111',
+    });
+    expect(issueUrl).toContain('/storage/v1/object/public/issue-photos/issues/11111111-1111-1111-1111-111111111111/');
+    expect(state.uploadedFiles[2]).toMatchObject({ bucket: 'issue-photos', contentType: 'image/jpeg' });
+
     expect(parseSupabaseStorageUrl('https://picsum.photos/seed/vku-A-101/800/800')).toBeNull();
+    expect(parseSupabaseStorageUrl('https://demo.supabase.co/storage/v1/object/public/avatars/%E0%A4%A')).toBeNull();
     await storage.deleteImageByUrl(avatarUrl);
     expect(state.removedFiles).toHaveLength(1);
     expect(state.removedFiles[0].bucket).toBe('avatars');
+
+    globalThis.fetch = jest.fn(async () => ({
+      ok: false,
+      status: 404,
+      arrayBuffer: async () => new ArrayBuffer(0),
+      headers: { get: () => 'text/html' },
+    })) as unknown as typeof fetch;
+    await expect(storage.uploadImage({ kind: 'issue', uri: 'https://example.com/missing.jpg' })).rejects.toThrow(
+      'HTTP 404',
+    );
+
+    globalThis.fetch = jest.fn(async () => ({
+      ok: true,
+      status: 200,
+      arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer,
+      headers: { get: () => 'image/jpeg' },
+    })) as unknown as typeof fetch;
 
     state.storageUploadError = { code: PG_INSUFFICIENT_PRIVILEGE, message: 'rls denied' };
     await expect(storage.uploadImage({ kind: 'room', uri: 'file:///room.jpg' })).rejects.toBeInstanceOf(

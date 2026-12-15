@@ -9,11 +9,12 @@ import type { CropRect } from '../domain/crop';
 const LOCAL_PREFIX = 'local:';
 const IMAGE_FOLDER = 'images';
 
-export type ImageKind = 'avatar' | 'room';
+export type ImageKind = 'avatar' | 'room' | 'issue';
 
 const SPEC: Record<ImageKind, { aspect: [number, number]; maxEdge: number }> = {
   avatar: { aspect: [1, 1], maxEdge: 400 },
   room: { aspect: [4, 3], maxEdge: 800 },
+  issue: { aspect: [4, 3], maxEdge: 1024 },
 };
 const JPEG_QUALITY = 0.7;
 
@@ -35,10 +36,15 @@ function renderToDataUrl(source: string, maxEdge: number, crop?: CropRect): Prom
       const region = crop
         ? { x: crop.originX, y: crop.originY, width: crop.size, height: crop.size }
         : { x: 0, y: 0, width: image.width, height: image.height };
-      const scale = Math.min(1, maxEdge / Math.max(region.width, region.height));
+      const maxDimension = Math.max(region.width, region.height);
+      if (maxDimension <= 0) {
+        reject(new Error('The picked image has invalid dimensions'));
+        return;
+      }
+      const scale = Math.min(1, maxEdge / maxDimension);
       const canvas = document.createElement('canvas');
-      canvas.width = Math.round(region.width * scale);
-      canvas.height = Math.round(region.height * scale);
+      canvas.width = Math.max(1, Math.round(region.width * scale));
+      canvas.height = Math.max(1, Math.round(region.height * scale));
       const context = canvas.getContext('2d');
       if (!context) {
         reject(new Error('Canvas is unavailable, cannot resize the picked image'));
@@ -63,7 +69,7 @@ export async function chooseImage(kind: ImageKind, { cropInApp = false } = {}): 
     aspect: SPEC[kind].aspect,
     quality: JPEG_QUALITY,
   });
-  if (result.canceled) return null;
+  if (result.canceled || !result.assets?.length) return null;
   const [asset] = result.assets;
   return { uri: asset.uri, width: asset.width, height: asset.height };
 }
@@ -72,7 +78,7 @@ export async function chooseImage(kind: ImageKind, { cropInApp = false } = {}): 
 export async function storeImage(kind: ImageKind, picked: PickedImage, crop?: CropRect): Promise<string> {
   if (storageService) {
     const uploadUri = Platform.OS === 'web' ? await renderToDataUrl(picked.uri, SPEC[kind].maxEdge, crop) : picked.uri;
-    const ownerId = kind === 'avatar' ? ((await authService.getCurrentUserId()) ?? undefined) : undefined;
+    const ownerId = kind === 'avatar' || kind === 'issue' ? ((await authService.getCurrentUserId()) ?? undefined) : undefined;
     return storageService.uploadImage({ kind, uri: uploadUri, ownerId });
   }
 
@@ -81,7 +87,7 @@ export async function storeImage(kind: ImageKind, picked: PickedImage, crop?: Cr
   const folder = new Directory(Paths.document, IMAGE_FOLDER);
   if (!folder.exists) folder.create({ intermediates: true });
   const source = new File(picked.uri);
-  const name = `${kind}-${Date.now()}${source.extension || '.jpg'}`;
+  const name = `${kind}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}${source.extension || '.jpg'}`;
   await source.copy(new File(folder, name));
   return `${LOCAL_PREFIX}${name}`;
 }
@@ -106,6 +112,10 @@ export function discardImage(value: string | undefined): void {
     return;
   }
   if (!value.startsWith(LOCAL_PREFIX)) return;
-  const file = new File(Paths.document, IMAGE_FOLDER, value.slice(LOCAL_PREFIX.length));
-  if (file.exists) file.delete();
+  try {
+    const file = new File(Paths.document, IMAGE_FOLDER, value.slice(LOCAL_PREFIX.length));
+    if (file.exists) file.delete();
+  } catch {
+    // Best-effort cleanup of local image files.
+  }
 }
