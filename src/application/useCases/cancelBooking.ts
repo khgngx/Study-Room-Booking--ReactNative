@@ -27,7 +27,7 @@ export class CancelBookingUseCase {
     if (booking.status !== 'confirmed') return { ok: false, reason: 'not_confirmed' };
 
     await this.deps.bookings.update(bookingId, { status: 'cancelled', notificationId: undefined });
-    await this.deps.reminders.cancelReminder(booking.notificationId);
+    await this.deps.reminders.cancelReminder(booking.notificationId).catch(() => undefined);
     return { ok: true };
   }
 }

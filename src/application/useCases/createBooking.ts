@@ -122,9 +122,15 @@ export class CreateBookingUseCase {
     if (!reserved.ok) return reserved;
 
     const { booking, user, room, reminderMinutes } = reserved;
-    const notificationId = receivesNotifications(user)
-      ? await this.deps.reminders.scheduleCheckInReminder(booking, room, reminderMinutes)
-      : null;
+    let notificationId: string | null = null;
+    if (receivesNotifications(user)) {
+      try {
+        notificationId = await this.deps.reminders.scheduleCheckInReminder(booking, room, reminderMinutes);
+      } catch {
+        // OS reminder failure must not fail an already-persisted booking.
+        notificationId = null;
+      }
+    }
     if (!notificationId) return { ok: true, booking };
 
     // Guard against concurrent cancellation or presence change while scheduling the OS notification.
@@ -133,7 +139,7 @@ export class CreateBookingUseCase {
       this.deps.users.findById(user.id),
     ]);
     if (!latestBooking || latestBooking.status !== 'confirmed' || !latestUser || !receivesNotifications(latestUser)) {
-      await this.deps.reminders.cancelReminder(notificationId);
+      await this.deps.reminders.cancelReminder(notificationId).catch(() => undefined);
       return { ok: true, booking: latestBooking ?? booking };
     }
 

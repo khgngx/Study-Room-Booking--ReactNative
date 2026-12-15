@@ -52,30 +52,42 @@ export async function scheduleCheckInReminder(
   room: Pick<Room, 'code'>,
   minutesBefore: number,
 ): Promise<string | null> {
-  const fireAt = dateFromKey(booking.dateKey, booking.startMinutes - minutesBefore);
-  if (fireAt.getTime() <= Date.now()) return null;
-  if (!(await ensurePermission())) return null;
-  return scheduleNotificationAsync({
-    content: {
-      title: translate(`Sắp đến giờ check-in phòng ${room.code}`),
-      body: translate(`Ca ${formatRange(booking.startMinutes, booking.endMinutes)} bắt đầu sau ${minutesBefore} phút. Mở mã QR để check-in.`),
-      data: { bookingId: booking.id },
-    },
-    trigger: { type: SchedulableTriggerInputTypes.DATE, date: fireAt, channelId: CHANNEL_ID },
-  });
+  try {
+    const fireAt = dateFromKey(booking.dateKey, booking.startMinutes - minutesBefore);
+    if (fireAt.getTime() <= Date.now()) return null;
+    if (!(await ensurePermission())) return null;
+    return await scheduleNotificationAsync({
+      content: {
+        title: translate(`Sắp đến giờ check-in phòng ${room.code}`),
+        body: translate(`Ca ${formatRange(booking.startMinutes, booking.endMinutes)} bắt đầu sau ${minutesBefore} phút. Mở mã QR để check-in.`),
+        data: { bookingId: booking.id },
+      },
+      trigger: { type: SchedulableTriggerInputTypes.DATE, date: fireAt, channelId: CHANNEL_ID },
+    });
+  } catch {
+    return null;
+  }
 }
 
 export async function cancelReminder(notificationId: string | undefined): Promise<void> {
   if (!supported || !notificationId) return;
-  await cancelScheduledNotificationAsync(notificationId);
+  try {
+    await cancelScheduledNotificationAsync(notificationId);
+  } catch {
+    // Notification may already have fired or been dismissed by the OS.
+  }
 }
 
 /** Dev helper for demos: fires a sample reminder after a few seconds. */
 export async function sendTestReminder(seconds = 10): Promise<boolean> {
-  if (!(await ensurePermission())) return false;
-  await scheduleNotificationAsync({
-    content: { title: translate('Sắp đến giờ check-in phòng A101'), body: translate('Đây là thông báo thử.') },
-    trigger: { type: SchedulableTriggerInputTypes.TIME_INTERVAL, seconds, channelId: CHANNEL_ID },
-  });
-  return true;
+  try {
+    if (!(await ensurePermission())) return false;
+    await scheduleNotificationAsync({
+      content: { title: translate('Sắp đến giờ check-in phòng A101'), body: translate('Đây là thông báo thử.') },
+      trigger: { type: SchedulableTriggerInputTypes.TIME_INTERVAL, seconds, channelId: CHANNEL_ID },
+    });
+    return true;
+  } catch {
+    return false;
+  }
 }

@@ -165,4 +165,16 @@ describe('CreateBookingUseCase', () => {
     expect(reminders.cancelled).toEqual(['notif-late']);
     expect((await bookings.findById(created.id))?.notificationId).toBeUndefined();
   });
+
+  it('still returns ok when the OS reminder scheduler throws after persisting the booking', async () => {
+    const { bookings, reminders, useCase } = setup();
+    reminders.scheduleCheckInReminder = jest.fn(async () => {
+      throw new Error('OS notification channel unavailable');
+    });
+
+    const result = await useCase.execute({ userId: 'student-1', roomId: 'room-a', dateKey: tomorrow, slot: slots[0] });
+    expect(result.ok).toBe(true);
+    expect(await bookings.getAll()).toHaveLength(1);
+    if (result.ok) expect(result.booking.notificationId).toBeUndefined();
+  });
 });
