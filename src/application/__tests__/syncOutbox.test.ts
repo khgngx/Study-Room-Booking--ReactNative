@@ -213,4 +213,43 @@ describe('SyncOutboxUseCase', () => {
     expect(await outbox.getAll()).toEqual([]);
     expect(computeRetryBackoffMs(3, 1_000, 10_000)).toBe(4_000);
   });
+
+  it('defers dependent status updates when create_booking fails transiently and drops them on permanent conflict', async () => {
+    const outbox = new MemoryOutboxRepository();
+    await outbox.enqueue(makeCreateMutation(1_000));
+    await outbox.enqueue({
+      id: createOutboxId('cancel_booking', sampleBooking.id),
+      action: 'cancel_booking',
+      bookingId: sampleBooking.id,
+      payload: { status: 'cancelled' },
+      status: 'pending',
+      attempts: 0,
+      createdAt: 1_500,
+      nextRetryAt: 1_500,
+    });
+
+    const remoteBookings = {
+      add: jest.fn(async () => {
+        throw new Error('temporary drop');
+      }),
+      update: jest.fn(async () => undefined),
+    };
+    const useCase = new SyncOutboxUseCase({
+      outbox,
+      remoteBookings,
+      connectivity: { isOnline: async () => true, subscribe: () => () => undefined },
+      now: () => new Date(2_000),
+      backoffBaseMs: 1_000,
+    });
+
+    const transient = await useCase.execute();
+    expect(transient.deferred).toBe(2);
+    expect(remoteBookings.update).not.toHaveBeenCalled();
+
+    remoteBookings.add.mockRejectedValueOnce(new BookingConflictError('overlap'));
+    const permanent = await useCase.execute({ force: true });
+    expect(permanent.conflicts).toBe(1);
+    expect(remoteBookings.update).not.toHaveBeenCalled();
+    expect((await outbox.getAll()).map((m) => [m.action, m.status])).toEqual([['create_booking', 'conflict']]);
+  });
 });

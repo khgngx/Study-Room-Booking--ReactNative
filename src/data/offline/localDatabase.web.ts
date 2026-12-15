@@ -11,6 +11,14 @@ const OUTBOX_KEY = 'vku-offline-outbox';
  * Avoids requiring COOP/COEP SharedArrayBuffer headers for expo-sqlite WASM on web deployments.
  */
 class AsyncStorageLocalDatabase implements LocalDatabase {
+  private outboxWriteChain: Promise<void> = Promise.resolve();
+
+  private serializeOutboxWrite(work: () => Promise<void>): Promise<void> {
+    const run = this.outboxWriteChain.then(work);
+    this.outboxWriteChain = run.catch(() => undefined);
+    return run;
+  }
+
   async getCache<T>(key: string): Promise<T | null> {
     const raw = await AsyncStorage.getItem(`${CACHE_PREFIX}${key}`);
     if (!raw) return null;
@@ -36,16 +44,20 @@ class AsyncStorageLocalDatabase implements LocalDatabase {
     }
   }
 
-  async upsertOutboxMutation(mutation: OutboxMutation): Promise<void> {
-    const all = await this.getOutboxMutations();
-    const index = all.findIndex((item) => item.id === mutation.id);
-    const next = index === -1 ? [...all, mutation] : all.map((item, i) => (i === index ? mutation : item));
-    await AsyncStorage.setItem(OUTBOX_KEY, JSON.stringify(next));
+  upsertOutboxMutation(mutation: OutboxMutation): Promise<void> {
+    return this.serializeOutboxWrite(async () => {
+      const all = await this.getOutboxMutations();
+      const index = all.findIndex((item) => item.id === mutation.id);
+      const next = index === -1 ? [...all, mutation] : all.map((item, i) => (i === index ? mutation : item));
+      await AsyncStorage.setItem(OUTBOX_KEY, JSON.stringify(next));
+    });
   }
 
-  async deleteOutboxMutation(id: string): Promise<void> {
-    const all = await this.getOutboxMutations();
-    await AsyncStorage.setItem(OUTBOX_KEY, JSON.stringify(all.filter((item) => item.id !== id)));
+  deleteOutboxMutation(id: string): Promise<void> {
+    return this.serializeOutboxWrite(async () => {
+      const all = await this.getOutboxMutations();
+      await AsyncStorage.setItem(OUTBOX_KEY, JSON.stringify(all.filter((item) => item.id !== id)));
+    });
   }
 }
 

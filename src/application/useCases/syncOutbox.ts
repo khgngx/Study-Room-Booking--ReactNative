@@ -65,9 +65,25 @@ export class SyncOutboxUseCase {
       return summary;
     }
 
+    const blockedBookingIds = new Set<string>();
+    const abortedCreateBookingIds = new Set<string>();
+
     for (const mutation of pending) {
+      // If the booking creation permanently failed, drop any dependent follow-up status mutations.
+      if (abortedCreateBookingIds.has(mutation.bookingId)) {
+        await this.deps.outbox.remove(mutation.id);
+        continue;
+      }
+
+      // Preserve per-booking causal ordering: wait if an earlier mutation for this booking is deferred.
+      if (blockedBookingIds.has(mutation.bookingId)) {
+        summary.deferred += 1;
+        continue;
+      }
+
       const currentMs = this.now().getTime();
       if (!force && mutation.nextRetryAt > currentMs) {
+        blockedBookingIds.add(mutation.bookingId);
         summary.deferred += 1;
         continue;
       }
@@ -100,6 +116,8 @@ export class SyncOutboxUseCase {
             attempts: updated.attempts,
             lastError: updated.lastError,
           });
+          if (mutation.action === 'create_booking') abortedCreateBookingIds.add(mutation.bookingId);
+          else blockedBookingIds.add(mutation.bookingId);
           await this.deps.onConflict?.(updated);
           summary.conflicts += 1;
           continue;
@@ -117,6 +135,8 @@ export class SyncOutboxUseCase {
             attempts: updated.attempts,
             lastError: updated.lastError,
           });
+          if (mutation.action === 'create_booking') abortedCreateBookingIds.add(mutation.bookingId);
+          else blockedBookingIds.add(mutation.bookingId);
           await this.deps.onPermissionDenied?.(updated);
           summary.failed += 1;
           continue;
@@ -131,6 +151,7 @@ export class SyncOutboxUseCase {
           nextRetryAt: this.now().getTime() + delayMs,
           lastError: error instanceof Error ? error.message : 'Network error',
         });
+        blockedBookingIds.add(mutation.bookingId);
         summary.deferred += 1;
       }
     }
