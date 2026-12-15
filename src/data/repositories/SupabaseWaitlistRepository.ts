@@ -166,6 +166,9 @@ export class SupabaseWaitlistRepository implements ManagedWaitlistRepository {
     if ('notifiedAt' in changes) {
       patch.notified_at = changes.notifiedAt ? new Date(changes.notifiedAt).toISOString() : null;
     }
+    if (Object.keys(patch).length === 0) {
+      return this.box.getSnapshot().entries.find((item) => item.id === id);
+    }
 
     const { data, error } = await this.client
       .from('waitlist')

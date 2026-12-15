@@ -135,9 +135,9 @@ export class SupabaseBookingRepository implements ManagedBookingRepository {
     }
 
     const dbPatch = bookingPatchToRow(changes);
-    const current = this.box.getSnapshot();
 
     if (Object.keys(dbPatch).length === 0) {
+      const current = this.box.getSnapshot();
       let updated: Booking | undefined;
       const bookings = current.bookings.map((item) => {
         if (item.id !== id) return item;
@@ -159,7 +159,8 @@ export class SupabaseBookingRepository implements ManagedBookingRepository {
     if (error) throw toDomainError(error);
 
     const saved = bookingFromRow(data as DbBookingRow, this.notificationIds.get(id));
-    this.box.setState({ ...current, bookings: upsertBooking(current.bookings, saved) });
+    const latest = this.box.getSnapshot();
+    this.box.setState({ ...latest, bookings: upsertBooking(latest.bookings, saved) });
     return saved;
   }
 

@@ -360,6 +360,62 @@ describe('Supabase repositories, conflict handling, RLS errors, and Realtime', (
     expect(state.removedChannels).toContain('public:bookings');
   });
 
+  it('preserves concurrent realtime bookings during SupabaseBookingRepository.update', async () => {
+    const first: Booking = {
+      id: 'b-1',
+      code: 'CONC01',
+      roomId: SEED_ROOMS[0].id,
+      userId: '11111111-1111-1111-1111-111111111111',
+      dateKey: tomorrow,
+      startMinutes: 450,
+      endMinutes: 570,
+      status: 'confirmed',
+      createdAt: now.getTime(),
+    };
+    const concurrent: Booking = {
+      id: 'b-2',
+      code: 'CONC02',
+      roomId: SEED_ROOMS[0].id,
+      userId: '22222222-2222-2222-2222-222222222222',
+      dateKey: tomorrow,
+      startMinutes: 570,
+      endMinutes: 690,
+      status: 'confirmed',
+      createdAt: now.getTime() + 1,
+    };
+
+    const { client, state } = createFakeSupabase({ bookings: [bookingToInsertRow(first)] });
+    const bookings = new SupabaseBookingRepository(client);
+    await bookings.rehydrate();
+    const stop = bookings.startRealtime();
+
+    let resolveUpdate!: (res: { data: DbBookingRow; error: null }) => void;
+    const origFrom = client.from as jest.Mock;
+    origFrom.mockImplementationOnce(() => ({
+      update: () => ({
+        eq: () => ({
+          select: () => ({
+            single: () =>
+              new Promise((resolve) => {
+                resolveUpdate = resolve;
+              }),
+          }),
+        }),
+      }),
+    }));
+
+    const updatePromise = bookings.update('b-1', { status: 'cancelled' });
+    // Another booking arrives via Realtime while the update request is still in flight.
+    state.realtimeHandlers.bookings({ eventType: 'INSERT', new: bookingToInsertRow(concurrent) });
+    resolveUpdate({ data: bookingToInsertRow({ ...first, status: 'cancelled' }), error: null });
+    await updatePromise;
+
+    const all = await bookings.getAll();
+    expect(all.map((item) => item.id).sort()).toEqual(['b-1', 'b-2']);
+    expect(all.find((item) => item.id === 'b-1')?.status).toBe('cancelled');
+    stop();
+  });
+
   it('throws PermissionDeniedError when RLS rejects room or policy writes', async () => {
     const { client } = createFakeSupabase({
       insertErrorByTable: { rooms: { code: PG_INSUFFICIENT_PRIVILEGE, message: 'denied' } },

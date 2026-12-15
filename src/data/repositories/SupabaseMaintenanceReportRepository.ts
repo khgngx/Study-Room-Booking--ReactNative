@@ -152,6 +152,9 @@ export class SupabaseMaintenanceReportRepository implements ManagedMaintenanceRe
     if ('resolvedAt' in changes) {
       patch.resolved_at = changes.resolvedAt ? new Date(changes.resolvedAt).toISOString() : null;
     }
+    if (Object.keys(patch).length === 0) {
+      return this.box.getSnapshot().reports.find((item) => item.id === id);
+    }
 
     const { data, error } = await this.client
       .from('maintenance_reports')
