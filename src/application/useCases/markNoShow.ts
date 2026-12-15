@@ -1,10 +1,12 @@
+import { canVerifyInBuilding } from '../../domain/checkin';
 import { can, getPresence } from '../../domain/permissions';
-import type { BookingRepository, UserRepository } from '../../domain/repositories';
+import type { BookingRepository, RoomRepository, UserRepository } from '../../domain/repositories';
 import { dateFromKey } from '../../domain/time';
 import { defaultClock, type Clock, type StaffActionResult } from './types';
 
 export interface MarkNoShowDeps {
   bookings: BookingRepository;
+  rooms: RoomRepository;
   users: UserRepository;
   now?: Clock;
 }
@@ -28,6 +30,9 @@ export class MarkNoShowUseCase {
 
     const booking = await this.deps.bookings.findById(bookingId);
     if (!booking) return { ok: false, reason: 'not_found' };
+    const room = await this.deps.rooms.findById(booking.roomId);
+    if (!room) return { ok: false, reason: 'not_found' };
+    if (!canVerifyInBuilding(staff, room)) return { ok: false, reason: 'out_of_area' };
     if (booking.status !== 'confirmed') {
       return { ok: false, reason: booking.status === 'checked_in' ? 'already_checked_in' : booking.status };
     }

@@ -171,6 +171,7 @@ export const useCases = {
   }),
   markNoShow: new MarkNoShowUseCase({
     bookings: bookingRepository,
+    rooms: roomRepository,
     users: userRepository,
   }),
   changePresence: new ChangePresenceUseCase({

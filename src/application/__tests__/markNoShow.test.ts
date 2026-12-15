@@ -1,7 +1,7 @@
 import { toDateKey } from '../../domain/time';
 import type { Booking } from '../../domain/types';
 import { MarkNoShowUseCase } from '../useCases/markNoShow';
-import { InMemoryBookingRepository, InMemoryUserRepository } from './fixtures';
+import { InMemoryBookingRepository, InMemoryRoomRepository, InMemoryUserRepository } from './fixtures';
 
 const BEFORE_START = new Date(2026, 9, 12, 7, 20);
 const AFTER_START = new Date(2026, 9, 12, 7, 45);
@@ -23,8 +23,9 @@ describe('MarkNoShowUseCase', () => {
   it('marks a confirmed booking as no-show only after it starts', async () => {
     let now = BEFORE_START;
     const bookings = new InMemoryBookingRepository([booking]);
+    const rooms = new InMemoryRoomRepository();
     const users = new InMemoryUserRepository();
-    const useCase = new MarkNoShowUseCase({ bookings, users, now: () => now });
+    const useCase = new MarkNoShowUseCase({ bookings, rooms, users, now: () => now });
 
     expect(await useCase.execute({ staffUserId: 'staff-1', bookingId: 'booking-1' })).toEqual({
       ok: false,
@@ -40,10 +41,28 @@ describe('MarkNoShowUseCase', () => {
     });
   });
 
+  it('rejects lab staff marking bookings outside their assigned buildings while allowing managers', async () => {
+    const outOfAreaBooking: Booking = { ...booking, id: 'booking-v', roomId: 'room-v' };
+    const bookings = new InMemoryBookingRepository([outOfAreaBooking]);
+    const rooms = new InMemoryRoomRepository();
+    const users = new InMemoryUserRepository();
+    const useCase = new MarkNoShowUseCase({ bookings, rooms, users, now: () => AFTER_START });
+
+    expect(await useCase.execute({ staffUserId: 'staff-1', bookingId: 'booking-v' })).toEqual({
+      ok: false,
+      reason: 'out_of_area',
+    });
+    expect((await bookings.findById('booking-v'))?.status).toBe('confirmed');
+
+    expect(await useCase.execute({ staffUserId: 'manager-1', bookingId: 'booking-v' })).toEqual({ ok: true });
+    expect((await bookings.findById('booking-v'))?.status).toBe('no_show');
+  });
+
   it('rejects students, inactive staff, missing bookings, and already checked-in bookings', async () => {
     const bookings = new InMemoryBookingRepository([{ ...booking, id: 'checked', status: 'checked_in' }]);
+    const rooms = new InMemoryRoomRepository();
     const users = new InMemoryUserRepository();
-    const useCase = new MarkNoShowUseCase({ bookings, users, now: () => AFTER_START });
+    const useCase = new MarkNoShowUseCase({ bookings, rooms, users, now: () => AFTER_START });
 
     expect(await useCase.execute({ staffUserId: 'student-1', bookingId: 'checked' })).toEqual({ ok: false, reason: 'forbidden' });
     expect(await useCase.execute({ staffUserId: 'staff-1', bookingId: 'missing' })).toEqual({ ok: false, reason: 'not_found' });
